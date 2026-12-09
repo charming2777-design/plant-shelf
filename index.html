@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 식물 선반</title>
+<meta name="claude:search" content="반려식물 물주기 기록장과 초보 식집사용 관리 도감. 알로카시아, 필로덴드론, 고무나무, 다육, 허브, 난 등 77종 도감에서 검색해(목록에 없으면 직접 추가) 키우는 식물을 선반 카드로 등록하고 물 준 날을 기록하면 다음 물 줄 날과 흙 수분 예상치를 보여 주고, 월별 달력에서 물 준 날과 앞으로 물 줄 날을 한눈에 보며 지난 기록을 채울 수 있습니다. 환경 설정에서 햇빛, 습도, 실내 온도, 통풍, 화분 재질을 고르면 물 주기 간격이 집에 맞게 보정됩니다. 식물별 빛, 온도, 습도, 흙 배합, 습성 안내와 과습·물 부족·햇빛 부족·해충을 가려내는 증상 진단표, 응애·깍지벌레·총채벌레·뿌리파리 등 해충별 알아보는 법과 없애는 법을 담은 해충 도감이 함께 있습니다. 머스타드색 하늘 아래 화분에서 큰 열대 잎이 자라는 일러스트 헤더와 잉크 외곽선을 두른 카드로 꾸며져 있습니다. 식물 물주기 알림판, 플랜트 케어 트래커와 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, playful: an illustrated plant picture book that is also a working care tool
+   IDEA a rooftop planter seen from above, drawn in flat colour with ink outlines; every card is a little framed pot illustration
+   PICTURE header: oversized tropical leaves (lime, green, coral caladium, polka-dot begonia, cactus) bursting from a planter under a mustard sky
+   COLOUR mustard sky #f6d55c, cream ground, ink #1c2a1f outlines, leaf greens + lime, coral #f2604b for "water now", sky blue for water
+   TYPE Black Han Sans for big titles (signboard feel) + Do Hyeon for tags + IBM Plex Sans KR for text
+   LAYOUT laptop: hero band title left / leaves right; shelf grid + sticky care card; green symptom band; yellow pest band. Phone: title, leaves strip, shelf, card */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#111a14);--ink:light-dark(#1c2a1f,#f2eedb);--stroke:light-dark(#1c2a1f,#020403);--muted:light-dark(#5b6450,#aab59d);--sky:light-dark(#f6d55c,#2b3a24);--skyL:light-dark(#fdf0bd,#182315);--band:light-dark(#1e5a34,#13301f);--bandInk:#f6f1dc;--card:light-dark(#ffffff,#1a271e);--cardArt:light-dark(#fbe7a0,#25351f);--selBg:light-dark(#eef8cf,#22361f);--line:light-dark(#e4d9bd,#2f4033);--soil:light-dark(#ead6b0,#3a2c20);--water:light-dark(#2a86c9,#6cbcf0);--waterBg:light-dark(#d6ecfa,#183247);--warn:light-dark(#c93a22,#ff8a6e);--coral:#f2604b;--warnBg:light-dark(#ffe0d6,#40201a);--soon:light-dark(#946200,#f0c060);--pot:#f4e6c6;--leaf:light-dark(#237a37,#5bbd62);--leafD:light-dark(#1e6b36,#2f8a45);--leafL:light-dark(#9fd84a,#a6d64e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,.tag{font-family:"Do Hyeon","IBM Plex Sans KR",sans-serif;font-weight:400;letter-spacing:-.01em}
+h1,h2{font-family:"Black Han Sans","Do Hyeon",sans-serif}
+h1{font-size:clamp(42px,6vw,64px);line-height:1;margin:0}
+h2{font-size:32px;line-height:1.1;margin:0 0 6px}
+h3{font-size:22px;line-height:1.15;margin:0}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--sky);color:var(--ink);border-bottom:2.5px solid var(--stroke);overflow:hidden}
+.hg{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;align-items:stretch;padding-inline:max(4vw,16px)}
+.ht{padding-block:clamp(28px,4vw,52px);align-self:center}
+.hfig{position:relative;min-height:300px;margin-right:calc(-1*max(4vw,16px))}
+.hfig svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.planter{height:46px;border-top:2.5px solid var(--stroke);background:#f4e6c6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Crect width='46' height='12' fill='%237a5236'/%3E%3Cpath d='M0 13H46' stroke='%231c2a1f' stroke-width='2.5'/%3E%3Crect x='12' y='22' width='22' height='13' rx='1' fill='%239fd6f2' stroke='%231c2a1f' stroke-width='1.8'/%3E%3C/svg%3E") repeat-x}
+.sum{display:flex;flex-wrap:wrap;gap:10px}
+.pill{background:var(--card);color:var(--ink);border:2px solid var(--stroke);border-radius:14px;padding:8px 14px;line-height:1.3;box-shadow:3px 3px 0 var(--stroke);flex:none;white-space:nowrap}
+.pill b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:30px}
+.pill.hot{background:var(--coral);color:#fff}
+.sub{margin:10px 0 18px}
+.lead{font-size:18px;font-weight:600;margin:14px 0 8px}
+.does{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:5px}
+.does li{position:relative;padding-inline-start:26px}
+.does li::before{content:"";position:absolute;left:2px;top:.42em;width:12px;height:12px;background:var(--leafL);border:2px solid var(--stroke);border-radius:0 10px 0 10px}
+.does a{color:inherit;font-weight:600;text-decoration-thickness:2px;text-underline-offset:3px}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--stroke);background:var(--card);color:var(--ink);padding:0 16px;white-space:nowrap}
+.acts>*{flex:none}
+button:hover{box-shadow:2px 2px 0 var(--stroke)}
+button:active{transform:translate(1px,1px);box-shadow:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+button.pri{background:var(--water);border-color:var(--stroke);color:#fff;font-weight:600}
+input,select{font:inherit;font-size:16px;min-height:44px;border:2px solid var(--stroke);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink);width:100%}
+.main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;align-items:start}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.note{font-size:14px;color:var(--muted);margin:0 0 12px}
+.exb{background:var(--skyL);border:2px dashed var(--stroke);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pc{background:var(--card);border:2px solid var(--stroke);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:start;box-shadow:4px 4px 0 var(--stroke);transition:transform .15s}
+.pc:hover{transform:translate(-1px,-2px)}
+.pc.sel{background:var(--selBg);outline:3px solid var(--leaf);outline-offset:3px}
+.pa{background:var(--cardArt);border:2px solid var(--stroke);border-radius:12px;overflow:hidden}
+.now .pa{background:var(--warnBg)}
+.pa svg{width:100%;height:118px;display:block}
+.tag{font-size:22px;line-height:1.1}
+.sp{font-size:13px;color:var(--muted)}
+.gauge{height:12px;border-radius:7px;background:var(--soil);border:1.5px solid var(--stroke);overflow:hidden}
+.gauge i{display:block;height:100%;background:var(--water);transition:width .5s}
+.st{font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.st span{white-space:nowrap}
+.now .st{color:var(--warn)}.now .gauge i{background:var(--warn)}
+.soon .st{color:var(--soon)}
+.pc button{min-height:40px}
+.now button.w{background:var(--coral);color:#fff}
+aside{background:var(--card);border:2px solid var(--stroke);border-radius:20px;padding:20px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;box-shadow:5px 5px 0 var(--stroke)}
+.ah{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+.ah svg{width:96px;height:96px;background:var(--cardArt);border:2px solid var(--stroke);border-radius:14px}
+.due{margin:14px 0;padding:12px 14px;border-radius:14px;background:var(--waterBg);border:2px solid var(--stroke)}
+.now .due{background:var(--warnBg)}
+.due b{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:24px;display:block}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.care{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 14px;margin:16px 0;font-size:15px}
+.care dt{font-weight:600;color:var(--leaf);white-space:nowrap}
+.care dd{margin:0}
+.bad{color:var(--warn)}
+.log{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.log li{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:3px 10px;white-space:nowrap}
+.ed{display:grid;gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.ed label{font-size:14px;font-weight:600}
+input[type=range]{accent-color:var(--water);padding:0;border:0}
+.diag{background:var(--band);color:var(--bandInk)}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgb(255 255 255/.08);color:var(--bandInk);border-color:rgb(255 255 255/.35);text-align:start;padding:8px 14px;line-height:1.35;white-space:normal}
+.chip:hover{box-shadow:2px 2px 0 #0b1f12}
+.chip[aria-pressed=true]{background:#f6d55c;color:#1c2a1f;border-color:#1c2a1f;font-weight:600;box-shadow:3px 3px 0 #0b1f12}
+.res{background:var(--card);color:var(--ink);border:2px solid var(--stroke);border-radius:18px;padding:18px;box-shadow:5px 5px 0 #0b1f12}
+.bar>span:first-child{white-space:nowrap}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px;margin:6px 0}
+.bar .t{height:14px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--water);transition:width .4s}
+.bar.top .t i{background:var(--warn)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.fix{margin-top:14px}
+.fix ol{margin:6px 0 0;padding-inline-start:1.2em}
+.scroll{overflow-x:auto;margin-top:26px;background:var(--card);border:2px solid var(--stroke);border-radius:16px;box-shadow:5px 5px 0 #0b1f12}
+table{border-collapse:collapse;width:100%;font-size:15px;color:var(--ink)}
+th{background:var(--sky);color:#1c2a1f;border-bottom:2px solid var(--stroke)}
+.stack td:first-child{white-space:nowrap;font-weight:600}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:18px}
+.check{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+.check div{background:var(--card);color:var(--ink);border:2px solid var(--stroke);border-radius:14px;padding:14px;font-size:15px;box-shadow:4px 4px 0 #0b1f12}
+.check b{display:block;font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:20px}
+dialog{border:2.5px solid var(--stroke);border-radius:20px;padding:0;width:min(640px,calc(100vw - 24px));background:var(--bg);color:var(--ink);box-shadow:6px 6px 0 var(--stroke)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+dialog form{padding:20px;display:grid;gap:12px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;max-height:300px;overflow:auto;padding:2px}
+.pick button{display:flex;flex-direction:column;align-items:center;padding:6px;height:auto;font-size:14px;line-height:1.25;border:1.5px solid var(--line);white-space:normal}
+.pick button svg{width:56px;height:56px}
+.pick button[aria-pressed=true]{border:2px solid var(--stroke);background:var(--selBg);font-weight:600;box-shadow:3px 3px 0 var(--stroke)}
+dialog.setd{width:min(760px,calc(100vw - 24px))}
+.setw{padding:20px;display:grid;gap:14px}
+.seg{border:0;padding:0;margin:0 0 14px;min-width:0}
+.seg legend{font-weight:600;margin-bottom:6px;padding:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.opts button{height:auto;min-height:64px;padding:8px 12px;text-align:start;display:flex;flex-direction:column;justify-content:center;gap:2px;line-height:1.3;border:1.5px solid var(--line);white-space:normal}
+.opts small{font-size:13px;color:var(--muted)}
+.opts button[aria-pressed=true]{border:2px solid var(--stroke);background:var(--selBg);font-weight:600;box-shadow:3px 3px 0 var(--stroke)}
+.opts button[aria-pressed=true]::after{content:"선택됨";font-size:13px;color:var(--leaf)}
+.prev{background:var(--skyL);border:2px solid var(--stroke);border-radius:14px;padding:12px 14px}
+.prev b.big{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:28px;margin-inline-end:8px}
+.prev ul{margin:6px 0 0;padding-inline-start:1.1em;font-size:15px}
+.envl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--card);border:2px solid var(--stroke);border-radius:12px;padding:8px 8px 8px 14px;margin-bottom:12px;font-size:14px}
+.envl span{flex:1 1 16em}
+.envl button{min-height:36px;font-size:14px}
+dialog.cald{width:min(900px,calc(100vw - 24px))}
+.calw{padding:20px;display:grid;gap:12px}
+.calh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.calh h3{font-size:28px;min-width:7.5em;text-align:center}
+.calh button{min-width:44px}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:var(--muted);align-items:center}
+.legend>span{flex:none;white-space:nowrap;display:inline-flex;align-items:center}
+.sw{display:inline-block;flex:none;width:14px;height:14px;border-radius:4px;margin-inline-end:6px}
+.sw.done,.ev.done{background:var(--waterBg)}
+.sw.done{background:var(--water)}
+.sw.due,.ev.due{background:var(--warnBg)}
+.sw.due{background:var(--warn)}
+.sw.plan{border:1.5px dashed var(--water)}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow{text-align:center;font-size:13px;color:var(--muted);padding:2px 0}
+.dow.sun{color:var(--warn)}.dow.sat{color:var(--water)}
+.cd{white-space:normal;min-height:88px;height:auto;padding:4px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;text-align:start;border-radius:10px;background:var(--card);border:1.5px solid var(--line);font-size:13px;line-height:1.4}
+.cd .dn{font-weight:600;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;flex:none}
+.cd.sun .dn{color:var(--warn)}.cd.sat .dn{color:var(--water)}
+.cd.td .dn{background:var(--leaf);color:#fff}
+.cd.sel{border:2px solid var(--stroke);box-shadow:3px 3px 0 var(--stroke);background:var(--selBg)}
+.cd.past{opacity:.85}
+.evs{display:flex;flex-direction:column;gap:2px}
+.ev{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:6px;padding:0 5px;font-size:13px}
+.ev.due{color:var(--warn);font-weight:600}
+.ev.plan{border:1px dashed var(--water);color:var(--water)}
+.more{font-size:13px;color:var(--muted)}
+.dayd{border-top:1px solid var(--line);padding-top:12px}
+.dayd h3{margin-bottom:8px}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.dr .lb{font-size:14px;white-space:nowrap}
+.dr button[aria-pressed=true]{background:var(--water);border-color:var(--water);color:#fff;font-weight:600}
+@media(max-width:600px){.calw{padding:14px}.calh h3{font-size:22px;min-width:6em}.cd{min-height:54px;padding:3px}.evs{flex-direction:row;flex-wrap:wrap}.ev{font-size:0;width:8px;height:8px;padding:0;border-radius:50%}.ev.done{background:var(--water)}.ev.due{background:var(--warn)}.more{font-size:0}.dr{grid-template-columns:minmax(0,1fr) auto}.dr .lb{grid-column:1/-1;grid-row:2}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tabs button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff;font-weight:600}
+.pick .own{grid-column:1/-1;flex-direction:row;justify-content:center;min-height:48px;border-style:dashed;font-weight:600}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;z-index:9;max-width:calc(100vw - 32px)}
+.toast button{min-height:36px;background:transparent;color:inherit;border-color:currentColor}
+.toast[hidden]{display:none}
+footer{font-size:13px;color:var(--muted)}
+.empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--muted)}
+.pests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.pe{background:var(--card);border:2px solid var(--stroke);border-radius:18px;padding:16px;scroll-margin-top:16px;font-size:15px;box-shadow:4px 4px 0 var(--stroke)}
+#pests-band{background:var(--skyL);border-top:2.5px solid var(--stroke)}
+footer.band{background:var(--sky);color:var(--ink);border-top:2.5px solid var(--stroke)}
+.pe:target{outline:3px solid var(--warn);outline-offset:2px}
+.peh{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:8px}
+.peh svg{width:76px;height:57px;background:var(--cardArt);border:2px solid var(--stroke);border-radius:12px}
+.pe p{margin:6px 0}
+.pe b.k{color:var(--leaf)}
+.pe ol{margin:4px 0 6px;padding-inline-start:1.2em}
+.pe .mine{background:var(--warnBg);border-radius:10px;padding:6px 10px;margin-top:8px;font-size:14px}
+.care a{color:var(--water);font-weight:600}
+@media(max-width:900px){.main,.dg{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}.pests{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.pests{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.does{font-size:15px}.hg{grid-template-columns:minmax(0,1fr);gap:0}.ht{padding-bottom:4px}.hfig{min-height:190px;margin-inline:calc(-1*max(4vw,16px))}.planter{height:38px}}
+@media(max-width:600px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pa svg{height:92px}.pc{box-shadow:3px 3px 0 var(--stroke)}.tag{font-size:19px}.check{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:3px 10px}.stack td::before{content:attr(data-l);display:block;font-weight:600;color:var(--leaf);font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hg">
+  <div class="ht"><h1>내 식물 선반</h1><p class="lead">초보 식집사를 위한 물 주기 도우미예요.</p>
+  <ul class="does">
+    <li>물 줄 날을 계산해서 목마른 식물부터 앞에 놓아요</li>
+    <li>카드를 누르면 빛·흙·습성·<a href="#pests-band">해충</a> 안내가 열려요</li>
+    <li>잎 상태를 고르면 <a href="#signs">과습인지 물 부족인지</a> 가려 줘요</li>
+    <li>달력과 우리 집 환경 설정으로 물 주기를 맞춰요</li>
+  </ul><div class="sum" id="sum"></div></div>
+  <div class="hfig"><svg id="heroSvg" viewBox="0 0 600 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg></div>
+</div><div class="planter" aria-hidden="true"></div></header>
+
+<section class="band"><div class="wrap main">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap">
+      <h2 style="margin:0">선반</h2>
+      <div class="acts"><button id="calBtn"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:6px"><rect x="2" y="4" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 8.5H18M6 2V6M14 2V6" stroke="currentColor" stroke-width="1.8"/><circle cx="13.5" cy="13" r="2" fill="var(--water)"/></svg>달력</button><button id="setBtn"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:6px"><path d="M3 10.5L10 4L17 10.5M5 9V17H15V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 15.5C8 15.5 7.5 13.5 8 12C9 12.2 10.5 12.5 10 15.5Z" fill="var(--leaf)"/></svg>환경 설정</button><button class="pri" id="addBtn">+ 식물 추가</button></div>
+    </div>
+    <div class="envl" id="envL"></div>
+    <div id="exb"></div>
+    <div class="shelf" id="shelf"></div>
+    <p class="note" style="margin-top:14px">물 주는 날은 예상일이에요. 주기 전에 손가락으로 흙 2~3cm가 말랐는지 확인하세요.<br>12~2월은 간격이 자동으로 길어져요(환경 설정에서 끌 수 있어요).</p>
+  </div>
+  <aside id="det" aria-live="polite"></aside>
+</div></section>
+
+<section class="band diag" id="signs"><div class="wrap">
+  <h2>잎이 보내는 신호 읽기</h2>
+  <p class="sub">지금 보이는 증상을 모두 눌러 보세요. 과습인지, 물이 부족한지, 빛이 부족한지 가능성을 견줘 드려요.</p>
+  <div class="dg">
+    <div class="chips" id="chips"></div>
+    <div class="res" id="res"></div>
+  </div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>구분</th><th>과습</th><th>물 부족</th><th>햇빛 부족</th></tr></thead>
+    <tbody>
+      <tr><td>흙</td><td>며칠째 축축, 화분이 무거움, 쉰내·곰팡이</td><td>바싹 말라 화분 벽에서 떨어짐, 화분이 가벼움</td><td>마르는 속도가 유난히 느림</td></tr>
+      <tr><td>잎</td><td>아래 잎부터 노랗고 물렁, 흙이 젖었는데 처짐</td><td>잎 끝이 갈색으로 바삭, 말리거나 쭈글, 처짐</td><td>새 잎이 작고 색이 연함, 무늬가 흐려짐</td></tr>
+      <tr><td>줄기·뿌리</td><td>밑동이 검고 무름, 뿌리가 갈색으로 녹음</td><td>줄기가 쪼그라듦, 뿌리는 하얗지만 바짝 마름</td><td>줄기가 가늘고 길게 웃자람, 창 쪽으로 기울어짐</td></tr>
+      <tr><td>바로 할 일</td><td>물 끊기, 통풍, 심하면 무른 뿌리 잘라 마른 흙에 다시 심기</td><td>화분을 물에 20~30분 담가 저면관수, 흙이 다시 마르면 정상 주기로</td><td>창가 1m 이내로 옮기기, 한 번에 직사광으로 보내지 말고 일주일에 걸쳐 적응</td></tr>
+    </tbody>
+  </table></div>
+  <h3 style="margin-top:28px">물 주기 전 확인하는 세 가지 방법</h3>
+  <div class="check">
+    <div><b>손가락</b>흙에 두 마디(2~3cm) 넣어 보송하면 물 줄 때. 다육·산세베리아는 화분 바닥까지 말라야 해요.</div>
+    <div><b>나무젓가락</b>꽂아 두었다가 빼서 젖은 흙이 묻어나면 아직이에요. 큰 화분 속 확인에 좋아요.</div>
+    <div><b>화분 무게</b>물 준 직후 무게를 기억해 두고, 확연히 가벼워졌을 때 주세요. 줄 때는 배수구로 흘러나올 만큼 흠뻑.</div>
+  </div>
+</div></section>
+
+<section class="band" id="pests-band"><div class="wrap">
+  <h2>해충 도감</h2>
+  <p class="sub" style="margin-bottom:8px">실내 식물에 자주 생기는 해충 여섯 가지예요. 발견하면 다른 식물과 떨어뜨리고 순한 방법부터 써 보세요.</p>
+  <p class="note" style="margin:0">약을 쓸 땐: 라벨의 희석 비율과 횟수 지키기 · 환기되는 곳에서 뿌리기 · 반려동물과 아이는 멀리</p>
+  <div class="pests" id="pests"></div>
+</div></section>
+
+<footer class="band" style="padding-block:18px"><div class="wrap" id="foot">저장 방식을 확인하는 중…</div></footer>
+
+<dialog id="dlg"><form method="dialog" id="addForm">
+  <h3>어떤 식물인가요?</h3>
+  <input id="q" type="search" placeholder="이름으로 찾기 (예: 프라이덱, 버킨, 율마)" autocomplete="off">
+  <div class="tabs" role="group" aria-label="보기"><button type="button" id="tabF" aria-pressed="true">기본 식물</button><button type="button" id="tabA" aria-pressed="false">전체 보기</button><span class="note" id="cnt" style="margin:0"></span></div>
+  <div class="pick" id="pick"></div>
+  <div id="custom" hidden class="row">
+    <div><label for="cn" style="font-size:14px;font-weight:600">식물 이름</label><input id="cn" maxlength="30" placeholder="예: 몬스테라 타이컨스텔레이션"></div>
+    <div><label for="cg" style="font-size:14px;font-weight:600">가장 비슷한 관리 유형</label><select id="cg"></select></div>
+  </div>
+  <div class="row">
+    <div><label for="nick" style="font-size:14px;font-weight:600">부르는 이름 (선택)</label><input id="nick" maxlength="20" placeholder="예: 거실 몬몬이"></div>
+    <div><label for="last" style="font-size:14px;font-weight:600">마지막으로 물 준 날</label><input id="last" type="date"></div>
+  </div>
+  <p class="note" id="pickNote" style="margin:0"></p>
+  <div class="acts" style="justify-content:flex-end"><button type="button" id="cancel">취소</button><button class="pri" id="save" value="ok">선반에 올리기</button></div>
+</form></dialog>
+
+<dialog id="cal" class="cald" aria-labelledby="calT"><div class="calw">
+  <div class="calh"><button type="button" id="calP" aria-label="이전 달">‹</button><h3 id="calT"></h3><button type="button" id="calN" aria-label="다음 달">›</button><button type="button" id="calToday">오늘</button><button type="button" id="calX" aria-label="달력 닫기" style="margin-inline-start:auto">닫기</button></div>
+  <div class="legend"><span><i class="sw done"></i>물 준 날</span><span><i class="sw due"></i>물 줄 날</span><span><i class="sw plan"></i>그 뒤 예정 (계절 반영)</span><span id="calSum"></span></div>
+  <div class="grid7" id="calG"></div>
+  <div class="dayd" id="calD"></div>
+</div></dialog>
+
+<dialog id="set" class="setd" aria-labelledby="setT"><div class="setw">
+  <div><h3 id="setT">우리 집 환경</h3><p class="note" style="margin:6px 0 0">집 환경을 고르면 모든 식물의 물 주기 간격에 보정값이 곱해져요. 식물마다 정한 기본 간격은 그대로예요. 고르는 즉시 저장돼요.</p></div>
+  <div id="setG"></div>
+  <div class="prev" id="setP"></div>
+  <div class="acts" style="justify-content:flex-end"><button type="button" id="setR">기본값으로</button><button class="pri" type="button" id="setX">완료</button></div>
+</div></dialog>
+
+<div class="toast" id="toast" hidden><span id="tmsg"></span><button id="undo">되돌리기</button></div>
+
+<script>
+{
+const DAY=864e5;
+const SP={
+ monstera:{n:'몬스테라',l:'Monstera deliciosa',k:'mon',d:7,light:'밝은 간접광. 창가 커튼 너머가 좋고 한여름 직사광은 잎이 타요.',temp:'18~27℃, 12℃ 아래로 내려가면 성장이 멈춰요.',hum:'50% 이상 좋아함. 가끔 잎에 분무.',soil:'배양토 5 : 펄라이트 3 : 바크 2. 물이 잘 빠지게.',water:'겉흙 3~5cm가 마르면 흠뻑.',habit:'공중뿌리(기근)를 내며 자라요. 새 잎이 갈라져 나오면 빛이 충분하다는 신호.',warn:'빛이 부족하면 잎이 안 갈라지고 줄기가 길어져요.',pet:'반려동물에게 유독해요(옥살산칼슘).',safe:0},
+ pothos:{n:'스킨답서스',l:'Epipremnum aureum',k:'vine',d:7,light:'밝은 간접광~반그늘. 어두운 곳도 견디지만 무늬가 옅어져요.',temp:'18~29℃',hum:'보통 실내 습도면 충분.',soil:'일반 배양토 7 : 펄라이트 3.',water:'겉흙 2~3cm가 마르면.',habit:'잎이 살짝 처지면 물 달라는 신호라 초보에게 좋은 선생님이에요. 줄기를 잘라 물꽂이로 쉽게 번식.',warn:'흙이 젖었는데 잎이 노래지면 과습.',pet:'반려동물에게 유독해요.',safe:0},
+ sansevieria:{n:'산세베리아·스투키',l:'Dracaena trifasciata 외',k:'sword',d:21,light:'밝은 곳을 좋아하지만 반그늘도 견뎌요.',temp:'15~30℃, 10℃ 아래는 위험.',hum:'건조해도 괜찮아요.',soil:'배양토 4 : 마사토 6. 선인장 흙도 좋아요.',water:'화분 속까지 완전히 마르면. 겨울엔 한 달에 한 번 정도.',habit:'잎에 물을 저장하는 다육성 식물. 물을 자주 주는 게 가장 큰 적이에요.',warn:'밑동이 물렁하고 잎이 쓰러지면 과습으로 인한 무름병.',pet:'반려동물이 먹으면 구토할 수 있어요.',safe:0},
+ zz:{n:'금전수',l:'Zamioculcas zamiifolia',k:'zz',d:18,light:'간접광~반그늘. 사무실 형광등 아래도 견뎌요.',temp:'18~28℃',hum:'건조에 강해요.',soil:'배양토 5 : 마사토 3 : 펄라이트 2.',water:'흙이 거의 다 마르면 흠뻑.',habit:'땅속 덩이줄기에 물을 저장해서 몇 주 잊어도 버텨요.',warn:'줄기 밑이 노랗고 물러지면 과습.',pet:'반려동물에게 유독해요.',safe:0},
+ rubber:{n:'고무나무',l:'Ficus elastica',k:'round',d:10,light:'밝은 빛. 창가 바로 옆이 좋아요.',temp:'16~27℃',hum:'보통. 잎 먼지를 닦아 주면 광합성에 좋아요.',soil:'배양토 7 : 펄라이트 3.',water:'겉흙 3cm가 마르면.',habit:'자리를 옮기거나 온도가 갑자기 변하면 잎을 떨궈요. 한 자리에 두는 게 좋아요.',warn:'자를 때 나오는 흰 수액은 피부 자극이 있어요.',pet:'반려동물에게 유독해요.',safe:0},
+ schefflera:{n:'홍콩야자',l:'Schefflera arboricola',k:'round',d:8,light:'밝은 간접광. 빛이 부족하면 잎 사이가 벌어져요.',temp:'15~27℃',hum:'보통.',soil:'배양토 7 : 펄라이트 3.',water:'겉흙 2~3cm가 마르면.',habit:'튼튼하고 가지치기를 잘 견뎌요.',warn:'잎이 우수수 떨어지면 과습이나 찬바람.',pet:'반려동물에게 유독해요.',safe:0},
+ chamaedorea:{n:'테이블야자',l:'Chamaedorea elegans',k:'palm',d:6,light:'반그늘. 직사광은 잎이 타요.',temp:'18~27℃',hum:'높은 습도를 좋아해요.',soil:'배양토 8 : 펄라이트 2.',water:'겉흙이 마르면. 완전히 마르게 두지 마세요.',habit:'천천히 자라고 그늘에 강해요.',warn:'잎 끝 갈변은 건조한 공기나 수돗물 염소 때문인 경우가 많아요.',pet:'반려동물에게 비교적 안전해요.',safe:1},
+ areca:{n:'아레카야자',l:'Dypsis lutescens',k:'palm',d:5,light:'밝은 간접광.',temp:'18~27℃',hum:'50% 이상. 건조하면 응애가 생겨요.',soil:'배양토 7 : 펄라이트 3.',water:'겉흙이 마르면 흠뻑. 물을 많이 먹는 편.',habit:'증산작용이 활발해 가습 효과가 있어요.',warn:'잎 끝이 마르면 습도 부족, 아래 잎이 노래지면 과습.',pet:'반려동물에게 비교적 안전해요.',safe:1},
+ strelitzia:{n:'극락조화',l:'Strelitzia nicolai·reginae',k:'paddle',d:8,light:'직사광도 좋아해요. 빛이 많을수록 잘 자라요.',temp:'18~30℃',hum:'보통.',soil:'배양토 6 : 펄라이트 2 : 바크 2.',water:'겉흙 3~5cm가 마르면 흠뻑.',habit:'큰 잎이 결을 따라 찢어지는 건 자연스러운 현상이에요.',warn:'잎이 세로로 말리면 물 부족이나 습도 부족.',pet:'반려동물이 먹으면 탈이 날 수 있어요.',safe:0},
+ olive:{n:'올리브나무',l:'Olea europaea',k:'tree',d:7,light:'하루 6시간 이상 직사광. 실내라면 가장 밝은 창가.',temp:'생육기 15~30℃, 겨울엔 5~12℃ 서늘하게 두면 좋아요.',hum:'건조에 강하고 통풍이 꼭 필요해요.',soil:'배양토 5 : 마사토 3 : 펄라이트 2.',water:'겉흙 3cm가 마르면 흠뻑. 겨울엔 줄여요.',habit:'지중해 식물이라 빛과 바람이 핵심이에요.',warn:'실내에서 잎이 떨어지면 대부분 빛과 통풍 부족.',pet:'반려동물에게 안전해요.',safe:1},
+ calathea:{n:'칼라데아',l:'Goeppertia spp.',k:'oval',d:5,light:'간접광. 강한 빛에 잎 무늬가 바래요.',temp:'18~27℃, 찬바람에 약해요.',hum:'60% 이상. 가습기 근처가 좋아요.',soil:'배양토 7 : 펄라이트 2 : 바크 1. 촉촉하게 유지.',water:'겉흙 1~2cm만 마르면. 완전히 말리면 안 돼요.',habit:'밤에 잎을 접어 올리는 기도하는 식물. 수돗물은 하루 받아 두었다 주세요.',warn:'잎이 말리면 습도·물 부족, 가장자리 갈변은 건조한 공기.',pet:'반려동물에게 안전해요.',safe:1},
+ succulent:{n:'다육식물',l:'Echeveria 외',k:'succ',d:14,light:'하루 4시간 이상 직사광. 빛이 가장 중요해요.',temp:'10~28℃, 여름 고온다습에 약해요.',hum:'건조하게.',soil:'마사토 6 : 배양토 3 : 펄라이트 1.',water:'흙이 바닥까지 마르고 잎이 살짝 쭈글해지면.',habit:'잎에 물을 저장해요. 종류마다 여름형·겨울형 생육기가 달라요.',warn:'잎이 투명하고 물렁하면 과습, 줄기가 길게 늘어나면 빛 부족.',pet:'에케베리아는 대체로 안전, 일부 종은 유독.',safe:1},
+ peperomia:{n:'페페로미아',l:'Peperomia obtusifolia 외',k:'pep',d:10,light:'밝은 간접광.',temp:'18~27℃',hum:'보통.',soil:'배양토 6 : 펄라이트 4. 가볍고 배수 좋게.',water:'흙이 절반쯤 마르면.',habit:'잎이 두꺼워 물을 저장해요. 작은 화분을 좋아해요.',warn:'잎이 물렁하게 떨어지면 과습.',pet:'반려동물에게 안전해요.',safe:1},
+ dracaena:{n:'행운목',l:'Dracaena fragrans',k:'cane',d:10,light:'밝은 간접광~반그늘.',temp:'16~27℃',hum:'보통. 잎 끝 갈변이 잦으면 가습.',soil:'배양토 7 : 펄라이트 3.',water:'겉흙 3cm가 마르면.',habit:'굵은 줄기 위로 잎이 모여 나요. 수경재배도 돼요.',warn:'잎 끝 갈변은 건조, 수돗물 불소, 물 부족.',pet:'반려동물에게 유독해요.',safe:0}
+};
+const G={
+ tropical:{label:'열대 관엽 (보통)',k:'mon',d:7,light:'밝은 간접광. 창가 커튼 너머가 좋아요. 한여름 직사광은 잎이 타요.',temp:'18~27℃, 13℃ 아래로 내려가지 않게.',hum:'50% 이상이면 좋아요.',soil:'배양토 6 : 펄라이트 2 : 바크 2. 물이 잘 빠지게.',water:'겉흙 2~3cm가 마르면 흠뻑.',p:['mite','mealy','scale'],warn:'흙이 젖었는데 잎이 노래지면 과습이에요.'},
+ humid:{label:'습도 좋아하는 열대',k:'oval',d:5,light:'밝은 간접광. 직사광에 잎이 쉽게 타요.',temp:'18~27℃, 찬바람과 15℃ 아래를 싫어해요.',hum:'60% 이상. 가습기 근처나 욕실 앞이 좋아요.',soil:'배양토 6 : 펄라이트 2 : 바크 2. 촉촉하되 질척이지 않게.',water:'겉흙 1~2cm가 마르면. 바싹 말리지 마세요.',p:['mite','thrips'],warn:'잎 가장자리가 마르거나 말리면 습도 부족이에요.'},
+ dry:{label:'건조에 강한 다육성 관엽',k:'sword',d:18,light:'밝은 빛이 좋지만 반그늘도 견뎌요.',temp:'15~30℃, 10℃ 아래는 위험.',hum:'건조해도 괜찮아요.',soil:'배양토 4 : 마사토 4 : 펄라이트 2.',water:'흙이 거의 다 마르면 흠뻑.',p:['mealy','gnat'],warn:'밑동이 물렁해지면 과습으로 인한 무름병이에요.'},
+ succ:{label:'다육·선인장',k:'succ',d:14,light:'하루 4시간 이상 직사광.',temp:'10~28℃, 여름 고온다습에 약해요.',hum:'건조하게.',soil:'마사토 6 : 배양토 3 : 펄라이트 1.',water:'흙이 바닥까지 마르면 흠뻑.',p:['mealy','aphid'],warn:'잎이 투명하고 물렁하면 과습, 줄기가 길게 웃자라면 빛 부족.'},
+ palm:{label:'야자류',k:'palm',d:6,light:'밝은 간접광~반그늘.',temp:'16~27℃',hum:'50% 이상. 건조하면 응애가 생겨요.',soil:'배양토 8 : 펄라이트 2.',water:'겉흙이 마르면 흠뻑.',p:['mite','scale'],warn:'잎 끝 갈변은 건조한 공기나 수돗물 염소 때문인 경우가 많아요.'},
+ tree:{label:'실내 나무',k:'round',d:10,light:'밝은 빛. 창가 가까이가 좋아요.',temp:'16~27℃',hum:'보통. 잎 먼지를 가끔 닦아 주세요.',soil:'배양토 7 : 펄라이트 3.',water:'겉흙 3cm가 마르면 흠뻑.',p:['scale','mite','thrips'],warn:'자리를 자주 옮기면 잎을 떨궈요.'},
+ sun:{label:'햇빛 좋아하는 나무·허브',k:'tree',d:5,light:'하루 6시간 이상 직사광. 실내라면 가장 밝은 남향 창가.',temp:'15~30℃',hum:'건조에 강하고 통풍이 꼭 필요해요.',soil:'배양토 5 : 마사토 3 : 펄라이트 2.',water:'겉흙이 마르면 흠뻑.',p:['aphid','mite','scale'],warn:'실내에서 시들면 대부분 빛과 통풍 부족이에요.'},
+ fern:{label:'고사리류',k:'palm',d:4,light:'반그늘. 직사광은 피해요.',temp:'16~25℃',hum:'60% 이상. 자주 분무해 주세요.',soil:'배양토 7 : 펄라이트 2 : 피트모스 1. 촉촉하게.',water:'겉흙이 살짝 마르면 바로. 흙을 말리면 잎이 바스러져요.',p:['mealy','scale'],warn:'잎이 바삭하게 마르면 물이나 습도 부족이에요.'},
+ orchid:{label:'난·착생식물',k:'orchid',d:8,light:'밝은 간접광. 동쪽 창가가 좋아요.',temp:'18~28℃',hum:'50~70%.',soil:'흙 대신 바크나 수태에 심어요.',water:'뿌리가 은회색으로 변하고 바크가 마르면 화분째 물에 15~20분 담가요.',p:['mealy','scale'],warn:'뿌리가 갈색으로 물러지면 과습이에요.'},
+ flower:{label:'꽃 피는 실내식물',k:'flower',d:6,light:'밝은 간접광. 빛이 부족하면 꽃이 안 펴요.',temp:'16~25℃',hum:'보통.',soil:'배양토 7 : 펄라이트 3.',water:'겉흙이 마르면 흙에만. 잎과 꽃에 물이 닿지 않게.',p:['aphid','mite','gnat'],warn:'꽃봉오리가 떨어지면 자리 이동이나 온도 변화 때문인 경우가 많아요.'}
+};
+const TOX='반려동물에게 유독해요(옥살산칼슘).',UNK='독성 자료가 많지 않아요. 먹지 않게 주의하세요.',OK='반려동물에게 안전한 편이에요.';
+Object.assign(SP,{
+ frydek:{n:'알로카시아 프라이덱',a:'프라이댁,알로카시아,그린벨벳,frydek',l:'Alocasia micholitziana ‘Frydek’',g:'humid',k:'arrow',c:['#24472f','#163020','#eef3ea'],d:6,habit:'벨벳 같은 짙은 잎에 흰 잎맥이 특징이에요. 새 잎이 나면 오래된 잎 하나가 지는 게 보통이고, 겨울엔 잎을 거의 떨구고 쉬기도(휴면) 해요. 그때는 알줄기가 살아 있으니 버리지 말고 물만 줄이세요.',warn:'응애가 아주 잘 생겨요. 잎이 늘어지면 물 부족, 노래지며 물러지면 과습.',pet:TOX,safe:0},
+ polly:{n:'알로카시아 폴리',a:'아마조니카,폴리,알로카시아',l:'Alocasia × amazonica ‘Polly’',g:'humid',k:'arrow',c:['#1d3b2a','#122719','#e9f1e4'],d:6,habit:'광택 있는 화살촉 잎에 흰 잎맥. 프라이덱처럼 겨울에 쉬기도 해요.',warn:'응애가 잘 생겨요. 잎 뒷면을 자주 보세요.',pet:TOX,safe:0},
+ blackvelvet:{n:'알로카시아 블랙벨벳',a:'블랙벨벳,레기눌라,알로카시아',l:'Alocasia reginula',g:'humid',k:'arrow',c:['#1b2a22','#0f1a14','#b9c9bd'],d:7,water:'겉흙 2~3cm가 마르면. 다른 알로카시아보다 건조하게.',habit:'작고 두꺼운 검은 벨벳 잎. 천천히 자라요.',warn:'과습에 특히 약해요. 큰 화분에 심지 마세요.',pet:TOX,safe:0},
+ dragonscale:{n:'알로카시아 드래곤스케일',a:'드래곤스케일,바긴다,알로카시아',l:'Alocasia baginda ‘Dragon Scale’',g:'humid',k:'arrow',c:['#5f7f6a','#3c5646','#24382c'],d:6,habit:'용 비늘처럼 울퉁불퉁한 은녹색 두꺼운 잎.',warn:'잎이 처지며 흙이 젖어 있으면 과습. 응애도 조심하세요.',pet:TOX,safe:0},
+ odora:{n:'알로카시아 오도라',a:'오도라,코끼리귀,알로카시아',l:'Alocasia odora',g:'tropical',k:'arrow',d:6,habit:'잎이 크고 시원하게 자라는 대형종. 알로카시아 중 가장 튼튼해요.',warn:'잎 끝에 물방울이 맺히는 건 정상(일액 현상)이에요.',pet:TOX,safe:0},
+ birkin:{n:'필로덴드론 버킨',a:'버킨,필로덴드론',l:'Philodendron ‘Birkin’',g:'tropical',k:'oval',c:['#2e6b3c','#1d4d2b','#f2f2e6'],habit:'짙은 잎에 흰 줄무늬가 새겨져요. 새 잎은 연하게 나와 점점 진해져요.',warn:'무늬 없이 초록 잎만 나오면 빛 부족이에요.',pet:TOX,safe:0},
+ pinkprincess:{n:'필로덴드론 핑크프린세스',a:'핑크프린세스,핑프,필로덴드론',l:'Philodendron erubescens ‘Pink Princess’',g:'tropical',k:'oval',c:['#2a3b2e','#1a261d','#f3a3bf'],habit:'짙은 잎에 분홍 무늬. 무늬는 빛이 충분해야 유지돼요. 전부 분홍인 잎은 엽록소가 없어 오래 못 가요.',warn:'분홍 부분이 갈색으로 타면 직사광이나 건조 때문이에요.',pet:TOX,safe:0},
+ congo:{n:'필로덴드론 콩고',a:'콩고,레드콩고,필로덴드론',l:'Philodendron ‘Congo’',g:'tropical',k:'paddle',habit:'덩굴 없이 굵은 줄기에서 큰 잎이 사방으로 나요. 튼튼하고 키우기 쉬워요.',pet:TOX,safe:0},
+ selloum:{n:'셀로움',a:'셀렘,셀로움,필로덴드론 셀로움',l:'Thaumatophyllum bipinnatifidum',g:'tropical',k:'mon',light:'밝은 빛. 반나절 햇빛도 잘 견뎌요.',habit:'깊게 갈라진 큰 잎이 퍼지듯 자라 자리를 넓게 차지해요.',pet:TOX,safe:0},
+ brasil:{n:'필로덴드론 브라질',a:'브라질,하트필로덴드론,옥시카르디움,필로덴드론',l:'Philodendron hederaceum ‘Brasil’',g:'tropical',k:'vine',c:['#4f9a46','#2e6e30','#e3d75a'],habit:'하트 잎에 노란 줄무늬, 길게 늘어지며 자라요. 스킨답서스만큼 쉬워요.',pet:TOX,safe:0},
+ adansonii:{n:'몬스테라 아단소니',a:'아단소니,구멍몬스테라,몬스테라',l:'Monstera adansonii',g:'tropical',k:'vine',habit:'잎에 구멍이 숭숭 뚫린 덩굴성 몬스테라. 지지대를 타고 오르게 하면 잎이 커져요.',pet:TOX,safe:0},
+ albo:{n:'몬스테라 알보',a:'알보,무늬몬스테라,바리에가타,몬스테라',l:'Monstera deliciosa ‘Albo Variegata’',g:'tropical',k:'mon',c:['#3d7f4a','#2a5e35','#f4f4ec'],habit:'흰 무늬는 엽록소가 없어 일반 몬스테라보다 느리게 자라요.',warn:'흰 부분 갈변은 직사광·건조 때문이에요. 습도를 높여 주세요.',pet:TOX,safe:0},
+ syngonium:{n:'싱고니움',a:'싱고니움,싱고니엄,네온싱고니움',l:'Syngonium podophyllum',g:'tropical',k:'arrow',c:['#7fb07a','#4f8a4f','#e8f2e4'],habit:'화살촉 잎이 자라면서 갈라진 모양으로 변해요. 덩굴처럼 뻗어요.',pet:TOX,safe:0},
+ aglaonema:{n:'아글라오네마',a:'아글라,레드아글라오네마,시암오로라,스노우사파이어',l:'Aglaonema spp.',g:'tropical',k:'oval',c:['#5a8a50','#c4486a','#f0c0cc'],light:'반그늘~밝은 간접광. 붉은 무늬 품종은 빛이 더 필요해요.',habit:'잎 무늬가 화려하고 그늘에 강한 편. 따뜻한 곳을 좋아해요.',pet:TOX,safe:0},
+ dieffenbachia:{n:'디펜바키아',a:'디펜바키아,디펜바끼아',l:'Dieffenbachia spp.',g:'tropical',k:'paddle',c:['#4f9a52','#2f6e38','#e6f0d8'],habit:'큰 잎에 흰 반점 무늬. 줄기가 굵게 자라요.',warn:'수액이 입에 닿으면 혀가 붓고 아파요. 만진 뒤 손을 씻으세요.',pet:'반려동물과 아이에게 유독해요. 입이 붓는 증상이 생겨요.',safe:0},
+ spathiphyllum:{n:'스파티필룸',a:'스파티필름,스파트필름,평화백합,스파티',l:'Spathiphyllum spp.',g:'tropical',k:'flower',c:['#2e7a3f','#1d5a2c','#62a862','#f7f7f2'],d:5,light:'반그늘~밝은 간접광. 그늘에서도 자라지만 꽃은 덜 펴요.',habit:'흰 꽃(불염포)이 피어요. 물이 부족하면 잎이 축 처졌다가 물을 주면 금방 일어나요.',pet:TOX,safe:0},
+ anthurium:{n:'안스리움',a:'안스리움,안수리움,앤슈리엄',l:'Anthurium andraeanum',g:'humid',k:'flower',c:['#2e7a3f','#1d5a2c','#62a862','#d8283a'],d:6,soil:'배양토 5 : 바크 3 : 펄라이트 2. 굵은 바크를 섞어요.',habit:'광택 있는 빨간 꽃(불염포)이 오래가요. 공중뿌리를 내는 착생 식물이에요.',pet:TOX,safe:0},
+ maranta:{n:'마란타',a:'마란타,레우코네우라,레몬라임,기도식물',l:'Maranta leuconeura',g:'humid',k:'oval',c:['#5b8f4a','#2e5a2a','#c94b5b'],habit:'밤이면 잎을 세워 접어요. 늘어지듯 자라 걸이 화분에 어울려요.',pet:OK,safe:1},
+ stromanthe:{n:'스트로만테 트리오스타',a:'트리오스타,스트로만테',l:'Stromanthe sanguinea ‘Triostar’',g:'humid',k:'oval',c:['#4b7a4a','#e7b9c8','#c9506a'],habit:'잎에 분홍·흰 무늬, 뒷면은 자주색이에요.',pet:OK,safe:1},
+ pilea:{n:'필레아 페페로미오이데스',a:'필레아,동전풀,팬케이크,페페로미오이데스',l:'Pilea peperomioides',g:'tropical',k:'pep',d:7,habit:'동전 같은 둥근 잎. 빛 쪽으로 기우니 일주일에 한 번 화분을 돌려 주세요. 밑에서 새끼를 잘 쳐요.',pet:OK,safe:1},
+ fittonia:{n:'피토니아',a:'피토니아,핑크피토니아,화이트피토니아',l:'Fittonia albivenis',g:'humid',k:'pep',c:['#3f7d4a','#2a5e35','#f2b4c4'],d:4,habit:'잎맥 무늬가 선명해요. 물이 마르면 쓰러지듯 처졌다가 물을 주면 몇 시간 안에 일어나요.',pet:OK,safe:1},
+ spider:{n:'접란',a:'스파이더플랜트,클로로피텀,접란',l:'Chlorophytum comosum',g:'tropical',k:'grass',c:['#6aa65a','#3f7d3f','#f2f4e4'],d:6,habit:'통통한 뿌리에 물을 저장해요. 줄기 끝에 새끼 포기가 달려 쉽게 번식해요.',warn:'잎 끝 갈변은 수돗물 불소나 건조 때문이에요.',pet:OK,safe:1},
+ tradescantia:{n:'트라데스칸티아',a:'자주달개비,제브리나,트라데스칸티아,난욱',l:'Tradescantia spp.',g:'tropical',k:'vine',c:['#7a5a8a','#4a3560','#d8c8e8'],habit:'빨리 자라 길게 늘어져요. 잘라 꽂으면 금방 뿌리가 나요.',warn:'무늬 색이 흐려지면 빛 부족이에요.',pet:'반려동물 피부에 자극을 줄 수 있어요.',safe:0},
+ ivy:{n:'아이비',a:'헤데라,잉글리시아이비,아이비',l:'Hedera helix',g:'tropical',k:'vine',light:'밝은 빛. 서늘한 곳을 좋아해요.',temp:'10~24℃. 덥고 건조하면 응애가 생겨요.',habit:'담쟁이처럼 기어오르거나 늘어져요.',pet:'반려동물에게 유독해요.',safe:0},
+ hoya:{n:'호야',a:'호야,카르노사,하트호야,케리,호야 카르노사',l:'Hoya spp.',g:'dry',k:'vine',c:['#4a8a50','#2e6a36','#f3c9d4'],d:10,light:'밝은 간접광. 빛이 충분해야 꽃이 펴요.',habit:'두꺼운 잎에 물을 저장하는 덩굴. 꽃이 핀 짧은 꽃대는 자르지 마세요. 거기서 또 펴요.',pet:OK,safe:1},
+ dischidia:{n:'디시디아',a:'디시디아,누물라리아,단추디시디아',l:'Dischidia spp.',g:'dry',k:'vine',c:['#7aa86a','#4f7a45','#cfe0c0'],d:7,soil:'수태나 바크 위주의 가벼운 재료.',habit:'작은 동전 잎이 줄줄이 늘어지는 착생 식물이에요.',pet:UNK,safe:0},
+ rhipsalis:{n:'립살리스',a:'립살리스,정글선인장,카수타',l:'Rhipsalis spp.',g:'tropical',k:'grass',c:['#8ab06a','#5f8a4a','#cfe0b8'],d:8,habit:'가시 없는 숲속 선인장. 가는 줄기가 폭포처럼 늘어져요. 일반 선인장보다 물과 습도를 더 좋아해요.',pet:OK,safe:1},
+ luckybamboo:{n:'개운죽',a:'개운죽,럭키대나무,행운죽',l:'Dracaena sanderiana',g:'tree',k:'cane',d:7,water:'수경재배가 흔해요. 물은 일주일에 한 번 갈아 주고 뿌리가 잠길 만큼만.',habit:'대나무처럼 보이지만 드라세나 종류예요.',pet:'반려동물에게 유독해요.',safe:0},
+ pachira:{n:'파키라',a:'파키라,머니트리,돈나무',l:'Pachira aquatica',g:'tree',k:'round',d:12,water:'굵은 줄기에 물을 저장해요. 겉흙 3~5cm가 마르면.',habit:'줄기를 땋아 파는 경우가 많아요. 그늘도 견디지만 빛이 있어야 단단하게 자라요.',pet:OK,safe:1},
+ marginata:{n:'드라세나 마지나타',a:'마지나타,드라세나,레드에지',l:'Dracaena marginata',g:'tree',k:'cane',c:['#3f7a40','#8a2f3a','#c86070'],habit:'가는 잎에 붉은 테두리. 줄기 위로 잎이 모여 나요.',pet:'반려동물에게 유독해요.',safe:0},
+ compacta:{n:'드라세나 콤팩타',a:'콤팩타,콤팩타드라세나,자넷크레이그',l:'Dracaena ‘Janet Craig Compacta’',g:'tree',k:'cane',light:'반그늘~밝은 간접광. 그늘에 강해요.',habit:'짙은 녹색 잎이 촘촘히 모여 나요.',pet:'반려동물에게 유독해요.',safe:0},
+ nokbosu:{n:'녹보수',a:'녹보수,차이나돌',l:'Radermachera sinica',g:'tree',k:'round',habit:'작고 반짝이는 잎이 촘촘해요. 환경이 바뀌거나 흙이 마르면 잎을 많이 떨궈요.',pet:OK,safe:1},
+ happytree:{n:'해피트리',a:'해피트리,행복나무',l:'Heteropanax fragrans',g:'tree',k:'round',d:7,habit:'녹보수와 닮았지만 잎이 조금 더 크고 둥근 편. 물을 좋아해요.',pet:UNK,safe:0},
+ lyrata:{n:'떡갈잎고무나무',a:'떡갈,떡갈잎,피들리프,리라타,피쿠스',l:'Ficus lyrata',g:'tree',k:'paddle',d:9,habit:'바이올린 모양 큰 잎. 자리 이동, 찬바람, 물 주기 변화에 예민해요.',warn:'아래 잎부터 갈색 반점이 번지면 과습이에요.',pet:'반려동물에게 유독해요.',safe:0},
+ bengal:{n:'뱅갈고무나무',a:'벵갈,벵갈고무나무,뱅갈,벵골,피쿠스',l:'Ficus benghalensis',g:'tree',k:'round',habit:'벨벳 느낌의 잎에 연한 잎맥. 고무나무 중 튼튼하고 키우기 쉬워요.',pet:'반려동물에게 유독해요.',safe:0},
+ umbellata:{n:'움벨라타',a:'움벨라타,움벨라타고무나무,피쿠스',l:'Ficus umbellata',g:'tree',k:'paddle',d:7,habit:'얇고 큰 하트 잎. 물을 좋아하고 마르면 잎이 금방 처져요.',pet:'반려동물에게 유독해요.',safe:0},
+ benjamina:{n:'벤자민고무나무',a:'벤자민,벤저민,피쿠스',l:'Ficus benjamina',g:'tree',k:'tree',c:['#3f8a45','#2a6a32','#6aa862'],habit:'작은 잎이 촘촘해요. 자리를 옮기면 잎을 우수수 떨궈요.',pet:'반려동물에게 유독해요.',safe:0},
+ cycas:{n:'소철',a:'소철,사고야자',l:'Cycas revoluta',g:'sun',k:'palm',d:10,water:'겉흙 3~5cm가 마르면. 과습에 약해요.',habit:'야자처럼 보이지만 아주 오래된 겉씨식물이에요. 새 잎은 1년에 한두 번 한꺼번에 나와요.',pet:'반려동물에게 매우 유독해요. 특히 씨앗은 적은 양도 위험해요.',safe:0},
+ kentia:{n:'켄차야자',a:'켄차,켄챠,켄티아',l:'Howea forsteriana',g:'palm',light:'반그늘에서도 잘 버텨요.',habit:'느리게 자라고 그늘과 건조한 실내에 강한 야자예요.',pet:OK,safe:1},
+ rhapis:{n:'관음죽',a:'관음죽,종려죽',l:'Rhapis excelsa',g:'palm',habit:'부채꼴 잎이 대나무 같은 줄기에 달려요. 그늘에 강하고 튼튼해요.',pet:OK,safe:1},
+ jade:{n:'염자',a:'염좌,크라슐라,오바타,돈나무',l:'Crassula ovata',g:'succ',k:'round',c:['#5f8f5a','#3e6e3f','#c95a4a'],habit:'통통한 잎, 나무처럼 줄기가 굵어져요. 빛을 많이 받으면 잎 가장자리가 붉어져요.',pet:'반려동물에게 유독해요.',safe:0},
+ aloe:{n:'알로에',a:'알로에베라,알로에',l:'Aloe vera',g:'succ',k:'sword',c:['#7fa88a','#5f8a6a','#c8dccb'],habit:'잎 속 젤에 물을 저장해요. 잎이 얇아지고 휘면 물 부족이에요.',pet:'반려동물에게 유독해요(구토·설사).',safe:0},
+ haworthia:{n:'하월시아',a:'하월시아,오브투사,십이지권',l:'Haworthia spp.',g:'succ',c:['#4f8a5a','#2f6a3f','#d8ead8'],light:'밝은 간접광~부드러운 직사광. 다른 다육보다 그늘을 잘 견뎌요.',habit:'잎 끝이 창처럼 투명한 종류도 있어요.',pet:OK,safe:1},
+ cactus:{n:'선인장',a:'선인장,기둥선인장,금호,백섬',l:'Cactaceae',g:'succ',k:'cactus',d:21,water:'봄~가을엔 흙이 완전히 마르면 흠뻑, 겨울엔 거의 주지 않아요.',habit:'겨울에 서늘하고 건조하게 쉬어야 이듬해 잘 자라고 꽃이 펴요.',pet:'독성은 낮지만 가시에 다칠 수 있어요.',safe:1},
+ xmascactus:{n:'게발선인장',a:'게발선인장,크리스마스선인장,가재발선인장',l:'Schlumbergera spp.',g:'tropical',k:'flower',c:['#4f8a45','#2e6a30','#7ab060','#e0407a'],d:8,habit:'숲속 선인장이라 일반 선인장보다 물을 자주 줘요. 가을에 밤이 길고 서늘해지면 꽃눈이 생겨 겨울에 펴요.',warn:'꽃봉오리가 생기면 자리를 옮기지 마세요. 떨어져요.',pet:OK,safe:1},
+ kalanchoe:{n:'칼랑코에',a:'칼란코에,칼랑코에',l:'Kalanchoe blossfeldiana',g:'succ',k:'flower',c:['#3f7d40','#2a5e2e','#6aa860','#f05a3a'],d:10,light:'밝은 빛, 직사광도 좋아요.',habit:'꽃이 오래가는 다육성 꽃식물이에요.',pet:'반려동물에게 유독해요.',safe:0},
+ lemon:{n:'레몬나무',a:'레몬,귤나무,시트러스',l:'Citrus limon',g:'sun',habit:'꽃이 피면 붓으로 꽃가루를 옮겨 주면 열매가 잘 달려요. 겨울에도 밝게 두세요.',warn:'잎이 노래지면 영양 부족인 경우가 많아요. 봄~가을엔 시트러스용 비료를 주세요.',pet:'반려동물에게 유독해요.',safe:0},
+ rosemary:{n:'로즈마리',a:'로즈마리,허브',l:'Salvia rosmarinus',g:'sun',d:4,water:'겉흙이 마르면 바로 흠뻑. 한 번 바싹 마르면 회복이 어려워요.',habit:'통풍이 나쁘면 잎이 갈색으로 마르며 죽어요. 베란다 창가가 좋아요.',pet:OK,safe:1},
+ goldcrest:{n:'율마',a:'율마,골드크레스트',l:'Cupressus macrocarpa ‘Goldcrest’',g:'sun',k:'tree',c:['#a7c44a','#7a9a2a','#d8e88a'],d:3,water:'물을 아주 좋아해요. 겉흙만 말라도 흠뻑. 한 번 말라 갈변한 잎은 돌아오지 않아요.',habit:'빛과 통풍과 물, 셋 다 많이 필요해요.',pet:UNK,safe:0},
+ eucalyptus:{n:'유칼립투스',a:'유칼립투스,폴리안,블랙잭,구니',l:'Eucalyptus spp.',g:'sun',k:'tree',c:['#8aa8a0','#6a8a84','#c0d4ce'],d:4,habit:'물을 많이 먹어요. 흙이 마르면 잎이 바로 처지고 끝이 말라요.',pet:'반려동물에게 유독해요.',safe:0},
+ lavender:{n:'라벤더',a:'라벤더,허브',l:'Lavandula spp.',g:'sun',k:'flower',c:['#8aa880','#6a8a62','#b0c8a8','#8a6ad0'],d:6,water:'겉흙이 충분히 마르면. 과습에 약해요.',soil:'마사토를 많이 섞어 배수 좋게.',habit:'실내에서는 빛이 부족해 키우기 어려운 편. 베란다나 실외 창가가 좋아요.',pet:'반려동물에게 가벼운 독성이 있어요.',safe:0},
+ basil:{n:'바질',a:'바질,스위트바질,허브',l:'Ocimum basilicum',g:'sun',k:'pep',c:['#5aa040','#3a7a2a','#8ac060'],d:3,temp:'18~30℃. 추위에 약해요.',habit:'꽃대가 올라오면 잘라 줘야 잎이 계속 나요. 윗순을 따면 옆으로 풍성해져요.',pet:OK,safe:1},
+ boston:{n:'보스턴고사리',a:'보스톤고사리,네프롤레피스,고사리',l:'Nephrolepis exaltata',g:'fern',habit:'풍성하게 늘어지는 잎. 걸이 화분에 잘 어울려요.',pet:OK,safe:1},
+ adiantum:{n:'아디안텀',a:'아디안텀,공작고사리,고사리',l:'Adiantum spp.',g:'fern',k:'pep',c:['#7ab060','#4f8a40','#a8d088'],d:3,habit:'가는 검은 줄기에 작은 잎. 한 번 바싹 마르면 잎이 다 말라요. 줄기를 밑동까지 자르면 새 잎이 다시 나요.',pet:OK,safe:1},
+ asplenium:{n:'아비스',a:'아스플레니움,아비스,새둥지고사리,고사리',l:'Asplenium nidus',g:'fern',k:'grass',c:['#6ab040','#3f8a2a','#9ad070'],d:5,water:'겉흙이 마르면. 잎 가운데(둥지)에 물이 고이지 않게 흙에 줘요.',habit:'넓고 윤기 있는 잎이 새둥지처럼 모여 나요.',pet:OK,safe:1},
+ platycerium:{n:'박쥐란',a:'박쥐란,플라티케리움',l:'Platycerium spp.',g:'fern',k:'paddle',c:['#7a9a80','#5a7a62','#b0c8b4'],d:6,soil:'수태와 함께 나무판에 붙여 키워요.',water:'수태가 마르면 물에 10~20분 담가요.',habit:'아래 둥근 갈색 잎(저수엽)은 원래 마르는 잎이니 떼지 마세요.',pet:OK,safe:1},
+ phalaenopsis:{n:'호접란',a:'팔레놉시스,서양란,난,호접난',l:'Phalaenopsis spp.',g:'orchid',habit:'꽃이 지면 꽃대를 아래에서 두 번째 마디 위에서 자르면 다시 필 수 있어요. 가을에 밤 기온이 18℃ 아래로 내려가면 꽃대가 올라와요.',pet:OK,safe:1},
+ dendrobium:{n:'덴드로비움',a:'덴드로비움,석곡,난',l:'Dendrobium spp.',g:'orchid',c:['#4f8a45','#2e6a30','#7ab060','#f2f2f7'],light:'밝은 빛. 아침 햇빛이 좋아요.',habit:'굵은 줄기에 물을 저장해요. 가을엔 서늘하게 두고 물을 줄여야 꽃눈이 생겨요.',pet:OK,safe:1},
+ tillandsia:{n:'틸란드시아',a:'이오난사,수염틸란드시아,에어플랜트,틸란',l:'Tillandsia spp.',g:'orchid',k:'grass',c:['#9ab0a4','#7a9488','#c8d8d0'],d:5,soil:'흙이 필요 없어요. 공기 중 수분을 흡수해요.',water:'주 1~2회 물에 20분~1시간 담갔다가 거꾸로 털어 4시간 안에 완전히 말려요.',habit:'통풍이 핵심이에요. 속에 물이 고여 있으면 썩어요.',pet:OK,safe:1},
+ violet:{n:'아프리칸바이올렛',a:'세인트폴리아,바이올렛,아프리칸 바이올렛',l:'Saintpaulia spp.',g:'flower',c:['#3f7d40','#2a5e2e','#6aa860','#8a4ad0'],water:'겉흙이 마르면 받침에 물을 부어 아래에서 빨아들이게 해요. 잎에 찬물이 닿으면 얼룩이 생겨요.',habit:'빛만 충분하면 일 년 내내 꽃이 펴요.',pet:OK,safe:1},
+ begonia:{n:'베고니아',a:'목베고니아,렉스베고니아,마큘라타,물방울베고니아',l:'Begonia spp.',g:'flower',k:'oval',c:['#4a6a5a','#2a4a3a','#d8e0e0'],habit:'잎이 화려한 품종이 많아요. 습도는 좋아하지만 과습에 약해요.',warn:'잎에 분무하면 곰팡이병이 생기기 쉬워요. 습도는 가습기로.',pet:'반려동물에게 유독해요(특히 뿌리).',safe:0},
+ cyclamen:{n:'시클라멘',a:'시클라멘,씨클라멘',l:'Cyclamen persicum',g:'flower',c:['#3a6a40','#2a4a2e','#9ab8a0','#e0407a'],d:5,temp:'10~18℃. 서늘해야 꽃이 오래가요.',water:'알뿌리 위에 물이 닿지 않게 받침으로 주세요.',habit:'겨울에 피는 꽃. 여름엔 잎이 지며 쉬어요.',pet:'반려동물에게 유독해요(특히 알뿌리).',safe:0},
+ geranium:{n:'제라늄',a:'제라늄,펠라고늄,제라니움',l:'Pelargonium spp.',g:'sun',k:'flower',c:['#4f8a3f','#2e6a2a','#7ab060','#e0403a'],d:5,water:'겉흙이 충분히 마르면.',habit:'햇빛만 많으면 사계절 꽃이 펴요. 시든 꽃은 바로 따 주세요.',pet:'반려동물에게 유독해요.',safe:0}
+});
+const EX={monstera:['tropical','델리시오사,몬스테라'],pothos:['tropical','포토스,스킨,엔조이,마블퀸,골든포토스,에피프레넘'],sansevieria:['dry','스투키,산세베리아,산세비에리아,문샤인,하니,로렌티'],zz:['dry','자미오쿨카스,돈나무,레이븐,zz플랜트'],rubber:['tree','인도고무나무,엘라스티카,버건디,티네케,피쿠스'],schefflera:['tree','쉐플레라,세플레라,홍콩야자수'],chamaedorea:['palm','테이블야자수,파러팜'],areca:['palm','아레카,황야자'],strelitzia:['tree','극락조,여인초,니콜라이,스트렐리치아'],olive:['sun','올리브'],calathea:['humid','오르나타,마코야나,퓨전화이트,화이트스타,진저,루피바르바,메달리온'],succulent:['succ','에케베리아,다육,다육이,세덤,그랍토'],peperomia:['tropical','페페,청페페로미아,수박페페,호프'],dracaena:['tree','드라세나,프라그란스,맛상게아나,행운나무']};
+for(const k in EX){SP[k].g=EX[k][0];SP[k].a=EX[k][1]}
+const FEAT=['monstera','pothos','sansevieria','zz','frydek','rubber','lyrata','schefflera','chamaedorea','areca','strelitzia','olive','calathea','succulent','peperomia','dracaena','spathiphyllum','pilea','hoya','phalaenopsis'];
+function S(k){const s=SP[k];if(!s)return null;const g=G[s.g||'tropical'];return {...g,...s,warn:s.warn||g.warn,p:PS[k]||s.p||g.p,k:s.k||g.k}}
+function spOf(p){if(p.sp==='custom'){const g=G[p.cg]||G.tropical;return {...g,n:p.cn||'직접 추가한 식물',l:'목록에 없어 직접 추가한 식물',g:p.cg,habit:`목록에 없는 식물이라 ‘${g.label}’ 유형의 일반 안내를 보여 드려요.`,pet:'반려동물 독성 정보가 없어요. 먹지 않게 주의하세요.',safe:0,c:null}}return S(p.sp)||S('monstera')}
+const nameOf=p=>p.name||spOf(p).n;
+const SY=[
+ ['아래쪽 잎부터 노랗게 변해요',{over:3,under:1,dark:1}],
+ ['흙이 젖어 있는데 잎이 축 처져요',{over:3}],
+ ['흙이 바싹 말랐고 잎이 축 처져요',{under:3}],
+ ['며칠이 지나도 흙이 축축하고 화분이 무거워요',{over:3,dark:1}],
+ ['밑동·줄기가 검게 무르거나 물렁해요',{over:3,cold:1}],
+ ['흙에서 쉰내가 나거나 곰팡이가 펴요',{over:3}],
+ ['흙 위로 작은 검은 날파리가 날아다녀요',{over:2,pest:3}],
+ ['잎에 바늘로 찍은 듯한 작은 점, 잎 뒷면에 가는 거미줄',{pest:3,air:1}],
+ ['잎에 은빛으로 긁힌 자국과 작은 검은 점',{pest:3}],
+ ['줄기·잎에 하얀 솜이나 갈색 딱지, 끈적한 액체',{pest:3}],
+ ['잎 끝·가장자리가 갈색으로 바삭해요',{under:2,air:3}],
+ ['잎이 말리거나 쭈글쭈글해요',{under:3,air:2}],
+ ['줄기가 가늘고 길게 늘어나요(웃자람)',{dark:3}],
+ ['새 잎이 작고 색이 연하거나 무늬가 흐려요',{dark:3}],
+ ['식물이 창 쪽으로 기울어요',{dark:2}],
+ ['햇빛 닿는 면에 하얗거나 갈색으로 탄 자국',{burn:3}],
+ ['잎이 갑자기 한꺼번에 떨어져요',{cold:3,over:1,dark:1}],
+ ['겨울 창가에서 잎에 검게 데친 듯한 얼룩',{cold:3}]
+];
+const CA={over:['과습',['물 주기를 멈추고 흙이 마를 때까지 기다려요.','창문을 열거나 선풍기로 통풍을 시켜요.','받침에 고인 물은 바로 버려요.','밑동이 무르면 화분에서 꺼내 검고 물렁한 뿌리를 잘라 내고 마른 새 흙에 심어요.','다음부턴 손가락으로 흙을 확인하고 줘요.']],
+ under:['물 부족',['화분째 물에 20~30분 담가 흙 전체를 적셔요(저면관수).','물은 배수구로 흘러나올 만큼 흠뻑, 조금씩 자주는 금물.','이 식물의 물 주기 간격을 하루이틀 줄여 보세요.']],
+ dark:['햇빛 부족',['창가 1m 안쪽으로 옮겨요. 북향이면 식물등도 좋아요.','어둡던 식물을 바로 직사광에 두면 잎이 타요. 일주일에 걸쳐 조금씩.','빛이 늘면 물도 더 빨리 마르니 흙을 자주 확인해요.','웃자란 줄기는 다시 짧아지지 않아요. 봄에 잘라 정리해요.']],
+ burn:['햇빛 과다·잎 탐',['한낮 직사광이 드는 자리면 얇은 커튼으로 걸러 줘요.','탄 자국은 회복되지 않아요. 보기 싫으면 그 부분만 잘라요.','유리창에 잎이 닿지 않게 해요.']],
+ cold:['추위·찬바람',['겨울 창가에서 30cm 이상 떨어뜨리고, 밤엔 커튼 안쪽으로.','에어컨·히터 바람이 직접 닿지 않게 해요.','추위 피해 뒤엔 물을 줄이고 따뜻하게 두면 새 잎이 나요.']],
+ air:['건조한 공기',['가습기를 켜거나 물 담은 자갈 받침 위에 올려요.','식물끼리 모아 두면 서로 습도를 높여 줘요.','난방기 근처를 피해요.']],
+ pest:['해충',['다른 식물로 옮지 않게 바로 떨어뜨려 놓아요.','잎 앞뒤, 잎겨드랑이, 흙 표면을 밝은 곳에서 살펴봐요.','아래 해충 도감에서 생김새를 맞춰 보고 그 방법대로 없애요.','초기라면 샤워기로 잎을 씻어 내는 것만으로도 많이 줄어요.']]};
+const PE={
+ mite:{n:'응애',size:'0.5mm, 점처럼 작아요',see:'잎에 바늘로 찍은 듯한 노랗거나 흰 점이 퍼지고, 심하면 잎 뒷면과 잎자루에 가는 거미줄이 쳐져요. 흰 휴지로 잎 뒷면을 닦으면 붉거나 누런 얼룩이 묻어나요.',when:'건조하고 따뜻할 때, 특히 겨울 난방철.',fix:['샤워기로 잎 앞뒷면을 세게 씻어 내요. 사흘 간격으로 몇 번 반복해요.','습도를 높여요. 응애는 습한 환경을 싫어해요.','심하면 응애 전용 살비제를 써요. 일반 살충제는 잘 안 들어요.','알까지 잡으려면 5~7일 간격으로 2~3번 뿌려요.'],stop:'잎 뒷면을 주 1회 살피고, 가끔 샤워로 잎을 씻어 주세요.'},
+ scale:{n:'깍지벌레',size:'2~5mm, 갈색 딱지',see:'줄기와 잎맥을 따라 붙은 갈색·회색 딱지. 손톱으로 밀면 떨어져요. 잎과 바닥이 끈적이고 검은 그을음이 끼기도 해요.',when:'통풍이 안 되는 곳. 새로 들인 식물에 묻어 와요.',fix:['칫솔이나 면봉으로 하나씩 긁어 떼어 내요.','소독용 알코올을 묻힌 면봉으로 닦아요. 먼저 잎 한 장에 시험해 보세요.','많이 붙은 가지는 잘라 버려요.','딱지가 약을 막아서, 흙에 뿌려 뿌리로 흡수시키는 침투이행성 살충제가 잘 들어요.'],stop:'새 식물은 1~2주 떨어뜨려 두고 살핀 뒤 합쳐요.'},
+ mealy:{n:'가루깍지벌레',size:'2~4mm, 하얀 솜뭉치',see:'잎겨드랑이, 줄기 마디, 잎 사이에 하얀 솜 같은 덩어리가 붙어요. 다육과 산세베리아는 뿌리에도 생겨요. 끈적한 분비물이 묻어나요.',when:'건조하고 통풍이 나쁠 때, 비료를 많이 줬을 때.',fix:['알코올 면봉으로 하나씩 닦아 내요.','틈새 깊이 숨으니 붓이나 이쑤시개로 꺼내요.','다육·산세베리아는 화분에서 꺼내 뿌리까지 확인하고 흙을 새로 갈아요.','심하면 침투이행성 살충제를 써요.'],stop:'잎 사이와 마디를 자주 들여다봐요.'},
+ thrips:{n:'총채벌레',size:'1~2mm, 가늘고 길쭉',see:'잎에 은빛으로 긁힌 자국과 작은 검은 점(배설물)이 생기고, 새 잎이 일그러져 나와요. 흰 종이 위에서 잎을 털면 움직이는 가는 벌레가 보여요.',when:'따뜻하고 건조할 때. 열린 창문으로 날아 들어와요.',fix:['샤워기로 잎을 씻어 내요.','파란색이나 노란색 끈끈이 트랩을 화분에 꽂아요.','번데기가 흙 속에 있어서 겉흙을 걷어 내고 새 흙으로 바꾸면 도움이 돼요.','총채벌레용 살충제를 5~7일 간격으로 2~3번 뿌려요.'],stop:'끈끈이 트랩을 늘 꽂아 두면 일찍 알아챌 수 있어요.'},
+ gnat:{n:'뿌리파리',size:'2~3mm, 검은 날파리',see:'흙 위와 화분 주변을 날아다니는 작은 검은 날파리. 흙 속 하얀 애벌레가 어린 뿌리를 갉아 먹어요.',when:'흙이 늘 축축할 때, 퇴비가 많은 흙.',fix:['물 주기를 멈추고 겉흙을 바싹 말려요. 알과 애벌레가 말라 죽어요.','노란 끈끈이 트랩으로 날아다니는 파리를 잡아요.','겉흙 2~3cm를 걷어 내고 마사토로 덮어요.','애벌레는 물에 타서 흙에 주는 뿌리파리 전용 약이나 비티(BT) 제제로 잡아요.'],stop:'겉흙이 마른 뒤에 물을 주고, 받침에 고인 물은 바로 버려요.'},
+ aphid:{n:'진딧물',size:'1~3mm, 초록·검정',see:'새순, 꽃대, 여린 잎 뒷면에 작은 벌레가 모여 붙어요. 새 잎이 오그라들고 끈적여요.',when:'봄에 새순이 날 때. 베란다나 실외에서 잘 옮아요.',fix:['젖은 휴지로 닦아 내거나 샤워기로 씻어 내요.','님오일을 제품 설명대로 희석해서 뿌려요.','심하면 진딧물용 살충제를 써요.'],stop:'새순을 자주 살피고, 밖에 두었던 식물은 들일 때 씻어 주세요.'}
+};
+const PS={monstera:['mite','scale','thrips'],pothos:['mealy','mite','gnat'],sansevieria:['mealy','gnat'],zz:['mealy','mite'],rubber:['scale','mite','thrips'],schefflera:['mite','scale','mealy'],chamaedorea:['mite','mealy'],areca:['mite','scale'],strelitzia:['mealy','scale','mite'],olive:['scale','mite','aphid'],calathea:['mite','thrips'],succulent:['mealy','aphid'],peperomia:['mealy','gnat'],dracaena:['scale','mealy','thrips']};
+function bug(k){
+ const legs=(n,cx,cy,rx)=>{let s='';for(let i=0;i<n;i++){const x=cx-rx*.6+i%(n/2)*(rx*1.2/(n/2-1||1)),d=i<n/2?-1:1;s+=`<path d="M${x} ${cy}l${d*-2} ${d*12}" stroke="#3b2f25" stroke-width="1.4" fill="none"/>`}return s};
+ const leafG='<path d="M0 52Q40 40 80 50V60H0Z" fill="var(--leafL)" opacity=".5"/>';
+ if(k==='mite')return `<svg viewBox="0 0 80 60" aria-hidden="true">${leafG}<path d="M6 8L40 30L74 6M10 40L40 30L70 44M40 30V4" stroke="var(--muted)" stroke-width=".7" opacity=".6"/>${legs(8,40,32,12)}<ellipse cx="40" cy="32" rx="13" ry="10" fill="#d4a62e"/><circle cx="34" cy="31" r="3.4" fill="#4a3a1a"/><circle cx="46" cy="31" r="3.4" fill="#4a3a1a"/><ellipse cx="38" cy="27" rx="6" ry="2.5" fill="#fff" opacity=".35"/></svg>`;
+ if(k==='scale')return `<svg viewBox="0 0 80 60" aria-hidden="true"><path d="M0 34Q40 26 80 30" stroke="var(--leafD)" stroke-width="10" fill="none"/>${[[22,30,1],[42,27,1.3],[61,28,.9]].map(([x,y,s])=>`<ellipse cx="${x}" cy="${y}" rx="${8*s}" ry="${6*s}" fill="#8a5a2b"/><ellipse cx="${x}" cy="${y-1}" rx="${4.5*s}" ry="${3*s}" fill="#a87442"/><ellipse cx="${x-2*s}" cy="${y-3*s}" rx="${2*s}" ry="${1.2*s}" fill="#fff" opacity=".35"/>`).join('')}</svg>`;
+ if(k==='mealy')return `<svg viewBox="0 0 80 60" aria-hidden="true">${leafG}${Array.from({length:14},(_,i)=>{const a=i/14*Math.PI*2;return `<path d="M${40+Math.cos(a)*15} ${30+Math.sin(a)*10}l${Math.cos(a)*6} ${Math.sin(a)*5}" stroke="#e8e2d2" stroke-width="2" stroke-linecap="round"/>`}).join('')}<ellipse cx="40" cy="30" rx="16" ry="11" fill="#f4f0e6" stroke="#cfc6b2"/>${[-8,-3,2,7].map(x=>`<path d="M${40+x} 20Q${41+x} 30 ${40+x} 40" stroke="#cfc6b2" fill="none"/>`).join('')}</svg>`;
+ if(k==='thrips')return `<svg viewBox="0 0 80 60" aria-hidden="true">${leafG}${[0,1,2,3,4,5,6].map(i=>`<circle cx="${12+i*9}" cy="${48-i%3*3}" r="1.6" fill="#3b2f25" opacity=".6"/>`).join('')}<path d="M34 24L22 12M38 24L30 8M42 36L30 46M46 36L38 50" stroke="#9a8a7a" stroke-width="3" stroke-dasharray="1 1.4"/>${legs(6,42,32,14)}<ellipse cx="42" cy="30" rx="22" ry="4.2" fill="#3b2f25"/><circle cx="20" cy="30" r="3.4" fill="#3b2f25"/><path d="M18 28l-6 -6M18 31l-7 3" stroke="#3b2f25" stroke-width="1.2"/></svg>`;
+ if(k==='gnat')return `<svg viewBox="0 0 80 60" aria-hidden="true"><path d="M0 50Q40 44 80 50V60H0Z" fill="#6b4a32"/><ellipse cx="30" cy="20" rx="13" ry="6" fill="#cfe3f2" opacity=".8" transform="rotate(-25 30 20)"/><ellipse cx="48" cy="18" rx="13" ry="6" fill="#cfe3f2" opacity=".8" transform="rotate(20 48 18)"/>${legs(6,40,30,9)}<ellipse cx="44" cy="30" rx="12" ry="4" fill="#222"/><circle cx="31" cy="28" r="3.5" fill="#222"/><path d="M29 26l-6 -10M30 26l-2 -11" stroke="#222" stroke-width="1"/></svg>`;
+ return `<svg viewBox="0 0 80 60" aria-hidden="true">${leafG}${legs(6,40,34,10)}<path d="M26 32C26 22 50 20 56 30C58 38 44 44 34 42C28 40 26 36 26 32Z" fill="#7fb04a"/><circle cx="25" cy="31" r="5" fill="#6a9a3a"/><path d="M50 27l8 -7M53 30l9 -4" stroke="#4e7a28" stroke-width="2" stroke-linecap="round"/><path d="M22 28l-8 -10M22 30l-10 -4" stroke="#4e7a28" stroke-width="1.2"/><ellipse cx="38" cy="28" rx="7" ry="2.5" fill="#fff" opacity=".3"/></svg>`;
+}
+function renderPests(){
+ const mine=list();
+ $('#pests').innerHTML=Object.entries(PE).map(([k,p])=>{
+  const all=Object.keys(SP).filter(s=>S(s).p.includes(k)).map(s=>SP[s].n),hosts=all.slice(0,8).concat(all.length>8?[`외 ${all.length-8}종`]:[]);
+  const my=mine.filter(x=>spOf(x).p.includes(k)).map(x=>esc(nameOf(x)));
+  return `<article class="pe" id="pest-${k}"><div class="peh">${bug(k)}<div><h3>${p.n}</h3><div class="sp">${p.size}</div></div></div><p><b class="k">이렇게 알아봐요</b> ${p.see}</p><p><b class="k">잘 생길 때</b> ${p.when}</p><b class="k">없애는 법</b><ol>${p.fix.map(t=>`<li>${t}</li>`).join('')}</ol><p><b class="k">예방</b> ${p.stop}</p><p class="sp">잘 붙는 식물: ${hosts.join(', ')}</p>${my.length?`<div class="mine">내 선반에서 살펴볼 식물: ${my.join(', ')}</div>`:''}</article>`}).join('');
+}
+const LS='plant-shelf-v1';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sod=t=>{const d=new Date(t);return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()};
+const fmt=t=>{const d=new Date(t);return `${d.getMonth()+1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})`};
+const short=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()}`};
+const ymd=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ENV={
+ light:{label:'햇빛',opts:[['bright','밝음 (남향)','창가에 해가 반나절 이상 들어요',.85],['normal','보통 (동·서향)','오전이나 오후에 잠깐 해가 들어요',1],['dim','어두움 (북향)','직사광이 거의 들지 않아요',1.2]]},
+ hum:{label:'습도',opts:[['dry','건조함','40% 미만. 난방이나 에어컨을 자주 켜요',.9],['normal','보통','40~60%',1],['wet','습함','60% 이상. 가습기를 쓰거나 습한 편이에요',1.1]]},
+ temp:{label:'실내 온도',opts:[['warm','따뜻함','23℃ 이상',.9],['normal','보통','18~22℃',1],['cool','서늘함','17℃ 이하. 베란다나 난방을 약하게 해요',1.15]]},
+ air:{label:'통풍',opts:[['windy','잘 통함','자주 환기하거나 서큘레이터를 틀어요',.93],['normal','보통','하루 한두 번 환기해요',1],['still','잘 안 통함','창문을 잘 열지 않아요',1.07]]},
+ pot:{label:'주로 쓰는 화분',opts:[['plastic','플라스틱·유약 도자기','가장 흔한 화분. 물이 천천히 말라요',1],['clay','토분','흙으로 구운 화분. 벽으로도 물이 날아가 빨리 말라요',.9]]},
+ season:{label:'계절 자동 조정',opts:[['auto','켜기 (추천)','12~2월은 간격을 1.5배, 다육·건조형은 2배로 늘려요'],['off','끄기','계절과 상관없이 같은 간격을 써요']]}
+};
+const HDEF={light:'normal',hum:'normal',temp:'normal',air:'normal',pot:'plastic',season:'auto'};
+let home={...HDEF};
+const hf=()=>{let f=1;for(const k in ENV){const o=ENV[k].opts.find(x=>x[0]===home[k]);if(o&&typeof o[3]==='number')f*=o[3]}return Math.min(1.5,Math.max(.65,Math.round(f*100)/100))};
+const sf=(s,t)=>{if(home.season==='off')return 1;const m=new Date(t||Date.now()).getMonth(),dry=['dry','succ'].includes(s.g)||['succ','sword','zz'].includes(s.k);if([11,0,1].includes(m))return dry?2:1.5;if([10,2].includes(m))return dry?1.5:1.25;return 1};
+const effDays=(s,p,t)=>Math.max(1,Math.round(p.base*sf(s,t)*hf()));
+let plants=[],mode='wait',sel=null,col=null,picked='monstera',undoFn=null,sympt=new Set(),delArm=false;
+
+function hashN(s){let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))%2147483647;return h||1}
+const INK='stroke="var(--stroke)" stroke-width=".9" stroke-linejoin="round"';
+function leaf(x,y,len,w,a,fill,rib){return `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0C${w} ${-len*.3} ${w*.6} ${-len*.9} 0 ${-len}C${-w*.6} ${-len*.9} ${-w} ${-len*.3} 0 0Z" fill="${fill}" ${w>=5?INK:''}/>${rib?`<path d="M0 -2L0 ${-len*.88}" stroke="${rib}" stroke-width="1.2" fill="none"/>`:''}${w>=10?`<circle cx="${w*.3}" cy="${-len*.35}" r=".9" fill="#fff" opacity=".85"/><circle cx="${-w*.32}" cy="${-len*.55}" r=".8" fill="#fff" opacity=".85"/><circle cx="${w*.18}" cy="${-len*.72}" r=".7" fill="#fff" opacity=".85"/>`:''}</g>`}
+function art(k,seed,c){
+ let s=hashN(seed);const r=()=>(s=s*16807%2147483647)/2147483647;
+ const L=c?c[0]:'var(--leaf)',D=c?c[1]:'var(--leafD)',Li=c?c[2]:'var(--leafL)',F=c&&c[3]||'#f3c4dc';let g='';
+ if(k==='arrow'){[[-38,46],[-6,56],[30,48],[52,34]].forEach(([a,l],i)=>{const ex=60+Math.sin(a*Math.PI/180)*l*.75,ey=86-Math.cos(a*Math.PI/180)*l*.75;g+=`<path d="M60 86Q${60+a*.15} 64 ${ex} ${ey}" stroke="${D}" stroke-width="2.4" fill="none"/><g transform="translate(${ex} ${ey}) rotate(${a<0?a*1.3-60:a*1.3+60}) scale(.8)"><path d="M0 -3L-10 5C-19 -6 -13 -24 0 -40C13 -24 19 -6 10 5Z" fill="${i%2?D:L}" ${INK}/><path d="M0 -3V-37M0 -10L-12 -2M0 -10L12 -2M0 -18L-11 -24M0 -18L11 -24M0 -27L-7 -31M0 -27L7 -31" stroke="${Li}" stroke-width="1.3" fill="none"/></g>`})}
+ else if(k==='cactus'){g+=`<rect x="48" y="26" width="24" height="60" rx="12" fill="${L}" ${INK}/><rect x="60" y="26" width="12" height="60" rx="6" fill="${D}" opacity=".5"/><path d="M48 58H40V40" stroke="${L}" stroke-width="9" stroke-linecap="round" fill="none"/>`;for(let i=0;i<9;i++)g+=`<path d="M${52+i%3*8} ${32+Math.floor(i/3)*16}l-3 -3M${52+i%3*8} ${32+Math.floor(i/3)*16}l3 -3" stroke="#f4f0dc" stroke-width="1"/>`;g+=`<path d="M53 30V82M60 27V84M67 30V82" stroke="${D}" stroke-width=".8" opacity=".6"/>`}
+ else if(k==='orchid'){g+=`<path d="M60 82C62 50 74 26 96 20" stroke="#6a7a4a" stroke-width="1.8" fill="none"/>`;[[70,44],[78,32],[88,24],[98,20]].forEach(([x,y],i)=>{const rr=9-i;for(let j=0;j<5;j++)g+=`<ellipse cx="${x+Math.cos(j*1.26)*rr*.55}" cy="${y+Math.sin(j*1.26)*rr*.55}" rx="${rr*.55}" ry="${rr*.4}" fill="${F}" transform="rotate(${j*72} ${x+Math.cos(j*1.26)*rr*.55} ${y+Math.sin(j*1.26)*rr*.55})"/>`;g+=`<circle cx="${x}" cy="${y}" r="2" fill="#e0a030"/>`});[-70,-30,25,65].forEach((a,i)=>g+=leaf(60,84,26,12,a,i%2?D:L,Li))}
+ else if(k==='flower'){for(let i=0;i<9;i++)g+=leaf(60,84,24+r()*6,10,-80+i*20,i%2?D:L,Li);[[46,48],[60,40],[74,48],[53,56],[67,56]].forEach(([x,y])=>{g+=`<path d="M60 80L${x} ${y}" stroke="${D}" stroke-width="1.2"/>`;for(let j=0;j<5;j++)g+=`<circle cx="${x+Math.cos(j*1.26)*4}" cy="${y+Math.sin(j*1.26)*4}" r="3.6" fill="${F}"/>`;g+=`<circle cx="${x}" cy="${y}" r="2" fill="#f0c040"/>`})}
+ else if(k==='grass'){for(let i=0;i<12;i++){const a=-1+i/11*2,ex=60+a*48,ey=30+Math.abs(a)*52+r()*8;g+=`<path d="M60 84Q${60+a*18} ${40+Math.abs(a)*10} ${ex} ${ey}" stroke="${i%2?D:L}" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M60 84Q${60+a*18} ${40+Math.abs(a)*10} ${ex} ${ey}" stroke="${Li}" stroke-width="1.2" fill="none"/>`}}
+ else
+ if(k==='sword'){[-14,-6,2,9,16].forEach((a,i)=>g+=leaf(60+(i-2)*5,84,58+r()*16,8,a+r()*4,i%2?D:L,Li))}
+ else if(k==='mon'){[[-48,42],[-8,50],[38,44]].forEach(([a,l],i)=>{const ex=60+Math.sin(a*Math.PI/180)*l*.6,ey=84-Math.cos(a*Math.PI/180)*l*.6;g+=`<path d="M60 84Q${60+a*.2} 60 ${ex} ${ey}" stroke="${D}" stroke-width="2.5" fill="none"/>`+`<g transform="translate(${ex} ${ey}) rotate(${a})"><path d="M0 0C26 -8 24 -34 0 -40C-24 -34 -26 -8 0 0Z" fill="${i==1?D:L}" ${INK}/><path d="M0 -4V-36M0 -12L-18 -18M0 -20L-19 -27M0 -12L18 -18M0 -20L19 -27" stroke="var(--cardArt)" stroke-width="2.4"/></g>`})}
+ else if(k==='vine'){[[40,-1],[80,1]].forEach(([x,d])=>{g+=`<path d="M60 82Q${x+d*20} 70 ${x+d*28} 108" stroke="${D}" stroke-width="2" fill="none"/>`;for(let i=0;i<5;i++){const t=i/4;g+=leaf(60+(x+d*28-60)*t+d*4,82+(108-82)*t*t-6,14,8,d*(70+i*15),i%2?Li:L,D)}});for(let i=0;i<5;i++)g+=leaf(48+i*6,84,20+r()*6,10,-40+i*20,i%2?D:L,Li)}
+ else if(k==='palm'){[-60,-30,0,30,60].forEach(a=>{const ex=60+a*.7,ey=30+Math.abs(a)*.4;g+=`<path d="M60 84Q${60+a*.3} 40 ${ex} ${ey}" stroke="${D}" stroke-width="1.8" fill="none"/>`;for(let i=1;i<7;i++){const t=i/7,px=60+(ex-60)*t,py=84+(ey-84)*t-(1-t)*t*20;g+=leaf(px,py,12,2.6,a-70,L)+leaf(px,py,12,2.6,a+70,Li)}})}
+ else if(k==='round'){g+=`<path d="M60 84V28" stroke="${D}" stroke-width="3"/>`;for(let i=0;i<6;i++){const y=78-i*9,d=i%2?1:-1;g+=leaf(60,y,24-i,13-i*.6,d*(55-i*6),i%2?D:L,Li)}g+=leaf(60,30,16,7,0,Li)}
+ else if(k==='zz'){[-35,-14,8,30].forEach(a=>{const ex=60+a*.9,ey=24+Math.abs(a)*.5;g+=`<path d="M60 84Q${60+a*.2} 50 ${ex} ${ey}" stroke="${D}" stroke-width="2.4" fill="none"/>`;for(let i=1;i<6;i++){const t=i/6,px=60+(ex-60)*t,py=84+(ey-84)*t;g+=leaf(px,py,11,5,a-55,L,Li)+leaf(px,py,11,5,a+55,D,Li)}})}
+ else if(k==='tree'){g+=`<path d="M60 84C58 66 62 56 58 40M59 56Q70 46 76 36M59 50Q48 42 44 34" stroke="#7a5a3c" stroke-width="3" fill="none"/>`;for(let i=0;i<46;i++){const x=34+r()*52,y=16+r()*34;g+=leaf(x,y+8,9,2.6,r()*360,c?(i%3?c[0]:c[1]):(i%3?'#8a9d74':'#6f845c'))}}
+ else if(k==='succ'){for(let j=0;j<3;j++)for(let i=0;i<7;i++){const a=-90+i*30+j*10;g+=leaf(60,84,26-j*7,11-j*2,a,c?c[j]:(j==1?'#9cc1b0':j?'#b8d6c6':'#7fa89a'),c?c[2]:'#cfe4d8')}}
+ else if(k==='oval'){[-30,-12,6,24].forEach((a,i)=>{g+=`<path d="M60 84L${60+a*.8} ${50-i%2*6}" stroke="${D}" stroke-width="1.6"/>`+`<g transform="translate(${60+a*.8} ${50-i%2*6}) rotate(${a})"><path d="M0 0C15 -6 14 -32 0 -38C-14 -32 -15 -6 0 0Z" fill="${L}" ${INK}/><path d="M0 -3C7 -8 7 -28 0 -34C-7 -28 -7 -8 0 -3Z" fill="${D}"/><path d="M0 -4V-35" stroke="${c?c[2]:'#e7a6b4'}" stroke-width="1.4"/></g>`})}
+ else if(k==='paddle'){[-26,0,22].forEach((a,i)=>{const ex=60+a*.9,ey=46-i%2*10;g+=`<path d="M60 84L${ex} ${ey}" stroke="${D}" stroke-width="2.4"/>`+leaf(ex,ey,40,15,a*.6,i==1?D:L,Li)})}
+ else if(k==='pep'){for(let i=0;i<11;i++){const a=-75+i*15;g+=leaf(60,84,20+r()*10,10,a,i%2?D:L,Li)}}
+ else if(k==='cane'){g+=`<rect x="56" y="44" width="8" height="40" rx="2" fill="#8b6a48"/><path d="M56 56H64M56 68H64" stroke="#6c4f33"/>`;for(let i=0;i<9;i++)g+=leaf(60,46,30+r()*8,5,-80+i*20,i%2?D:L,Li)}
+ const band=['#f2604b','#f39ab0','#8fd0f0','#f6d55c','#9fd84a'][hashN(seed)%5],PI='stroke="var(--stroke)" stroke-width="1.6" stroke-linejoin="round"';
+ return `<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="62" cy="116" rx="30" ry="3" fill="var(--stroke)" opacity=".16"/>${g}<path d="M38 84H82L77 115H43Z" fill="var(--pot)" ${PI}/><path d="M40.2 95H79.8L78.9 102H41.1Z" fill="${band}" stroke="var(--stroke)" stroke-width="1.2"/><path d="M63 85H81L76.5 114H62Z" fill="#1c2a1f" opacity=".1"/><rect x="35" y="79" width="50" height="8" rx="2" fill="var(--pot)" ${PI}/></svg>`;
+}
+function hero(){
+ let s=97;const r=()=>(s=s*16807%2147483647)/2147483647,K='#1c2a1f';
+ const P=L=>`M0 0C${-.25*L} ${.15*L} ${-.62*L} ${.1*L} ${-.56*L} ${-.22*L}C${-.5*L} ${-.56*L} ${-.2*L} ${-.82*L} 0 ${-L}C${.2*L} ${-.82*L} ${.5*L} ${-.56*L} ${.56*L} ${-.22*L}C${.62*L} ${.1*L} ${.25*L} ${.15*L} 0 0Z`;
+ const SC={lime:['#b5e04a','#f4fbd8',1],green:['#3fa34d','#c6eb8a',1],dark:['#1f7a3a','#8fd06a',1],cal:['#f2604b','#ffd0bf',1,'#c8e85a'],pink:['#c2e88a','#f2604b',2],beg:['#1f6b36',null,3]};
+ const lf=(x,y,L,rot,k)=>{const [f,v,d,rim]=SC[k];let o=`<g transform="translate(${x} ${y}) rotate(${rot})">`;
+  if(rim)o+=`<path d="${P(L*1.1)}" transform="translate(0 ${L*.04})" fill="${rim}" stroke="${K}" stroke-width="2.4"/>`;
+  o+=`<path d="${P(L)}" fill="${f}" stroke="${K}" stroke-width="2.4" stroke-linejoin="round"/>`;
+  if(v){o+=`<path d="M0 -2V${-L*.93}" stroke="${v}" stroke-width="2.6" stroke-linecap="round"/>`;for(let i=1;i<=4;i++){const yy=-L*.2*i+L*.05,w=L*(.5-i*.07);o+=`<path d="M0 ${yy}Q${w*.5} ${yy-L*.06} ${w} ${yy-L*.16}M0 ${yy}Q${-w*.5} ${yy-L*.06} ${-w} ${yy-L*.16}" stroke="${v}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`}}
+  const n=d==3?26:d==2?14:10;
+  for(let i=0;i<n;i++){const u=(r()-.5)*.8*L,vv=-(.12+r()*.75)*L;if((u/(.5*L))**2+((vv+.5*L)/(.48*L))**2<.75)o+=`<circle cx="${u.toFixed(1)}" cy="${vv.toFixed(1)}" r="${(d==3?1.6+r()*1.6:1+r()*1.2).toFixed(1)}" fill="${d==2?'#f2604b':'#fff'}" opacity=".9"/>`}
+  return o+'</g>'};
+ const st=(b,x,y)=>{const d=`M${b} 304Q${b+(x-b)*.25} ${(300+y)/2} ${x} ${y}`;return `<path d="${d}" stroke="${K}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#7cbf4a" stroke-width="3.6" fill="none" stroke-linecap="round"/>`};
+ const cac=(x,w,top)=>{let o=`<rect x="${x}" y="${top}" width="${w}" height="${310-top}" rx="${w/2}" fill="#2f8f43" stroke="${K}" stroke-width="2.4"/><path d="M${x+w/2} ${top+8}V290" stroke="#1e6b36" stroke-width="2"/>`;for(let yy=top+12;yy<285;yy+=14)o+=`<circle cx="${x+w*.28}" cy="${yy}" r="1.8" fill="#f6d55c"/><circle cx="${x+w*.72}" cy="${yy+7}" r="1.8" fill="#f6d55c"/>`;return o};
+ const PL=[[205,230,110,118,-14,'lime'],[340,350,80,112,16,'green'],[440,470,120,105,34,'dark'],[120,120,150,88,-38,'pink'],[290,300,180,96,-2,'cal'],[515,548,175,80,56,'pink'],[175,190,215,68,-55,'green'],[385,395,215,62,24,'lime']];
+ let g=cac(18,32,140)+cac(58,26,190)+[[64,186],[74,193],[32,136]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#f2604b" stroke="${K}" stroke-width="1.8"/>`).join('');
+ PL.forEach(p=>g+=st(p[0],p[1],p[2]));
+ PL.forEach(p=>g+=lf(p[1],p[2],p[3],p[4],p[5]));
+ [[560,262,46,70],[525,272,40,20],[594,242,42,110],[578,288,36,150]].forEach(([x,y,L,rt])=>g+=lf(x,y,L,rt,'beg'));
+ return g;
+}
+$('#heroSvg').innerHTML=hero();
+function calc(p){
+ const s=spOf(p),eff=effDays(s,p),last=p.log&&p.log.length?p.log[0]:p.created;
+ let due=sod(last)+eff*DAY;if(p.snooze&&p.snooze>due)due=p.snooze;
+ const left=Math.round((due-sod(Date.now()))/DAY);
+ return {s,eff,last,due,left,cls:left<=0?'now':left<=2?'soon':'ok',frac:Math.max(0,Math.min(1,left/eff))};
+}
+const label=c=>c.left<0?`${-c.left}일 지남`:c.left===0?'오늘 물 주기':c.left===1?'내일':`${c.left}일 후`;
+function examples(){const n=Date.now();return [['monstera','거실 몬몬이',8],['pothos','책상 스킨',3],['sansevieria','현관 스투키',12],['calathea','욕실 앞 칼라',5]].map(([sp,name,ago],i)=>({id:'ex'+i,ex:1,sp,name,base:SP[sp].d,log:[n-ago*DAY],created:n-40*DAY,snooze:0}))}
+function list(){return plants.length?plants:(mode==='wait'?[]:exCur())}
+function render(){
+ const L=list().map(p=>({p,c:calc(p)})).sort((a,b)=>a.c.left-b.c.left);
+ if(!sel||!L.find(x=>x.p.id===sel))sel=L[0]?L[0].p.id:null;
+ const nNow=L.filter(x=>x.c.left<=0).length,nWeek=L.filter(x=>x.c.left>0&&x.c.left<=7).length;
+ $('#sum').innerHTML=`<div class="pill ${nNow?'hot':''}"><b>${nNow}</b>오늘 물 줄 식물</div><div class="pill"><b>${nWeek}</b>이번 주 안에</div><div class="pill"><b>${L.length}</b>선반 위 식물</div>`;
+ $('#exb').innerHTML=!plants.length&&mode!=='wait'?'<div class="exb">아래는 예시 식물이에요. ‘식물 추가’로 내 식물을 올리면 예시는 사라져요.</div>':'';
+ $('#shelf').innerHTML=L.length?L.map(({p,c})=>`<div class="pc ${c.cls} ${p.id===sel?'sel':''}" data-id="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(p.name||c.s.n)} 자세히 보기"><div class="pa">${art(c.s.k,p.id,c.s.c)}</div><div><div class="tag">${esc(p.name||c.s.n)}</div><div class="sp">${esc(c.s.n)} · ${c.eff}일 간격</div></div><div class="gauge" title="흙 수분 예상"><i style="width:${Math.round(c.frac*100)}%"></i></div><div class="st"><span>${label(c)}</span><span style="font-weight:400;color:var(--muted)">${short(c.due)}</span></div><button class="w" data-w="${esc(p.id)}">물 줬어요</button></div>`).join(''):'<div class="empty">불러오는 중…</div>';
+ renderDet(L.find(x=>x.p.id===sel));
+ renderPests();
+ renderEnv();
+ if($('#cal').open)renderCal();
+ if($('#set').open)renderSet();
+}
+// home environment
+const LH='plant-shelf-home-v1';let homeDoc=null;
+const optOf=k=>ENV[k].opts.find(o=>o[0]===home[k])||ENV[k].opts[0];
+function fWord(f){return f<.95?'평소보다 더 자주 (흙이 빨리 말라요)':f>1.05?'평소보다 덜 자주 (흙이 천천히 말라요)':'도감 기본 간격 그대로'}
+function renderEnv(){
+ const ch=Object.keys(ENV).filter(k=>home[k]!==HDEF[k]).map(k=>`${ENV[k].label} ${optOf(k)[1]}`),f=hf();
+ $('#envL').innerHTML=`<span>${ch.length?`우리 집: ${ch.join(' · ')} → 물 주기 간격 ×${f}, ${fWord(f)}`:'우리 집 환경을 설정하면 물 주기 간격이 집에 맞춰져요.'}</span><button type="button" data-openset>${ch.length?'바꾸기':'설정하기'}</button>`;
+}
+function renderSet(){
+ $('#setG').innerHTML=Object.entries(ENV).map(([k,e])=>`<fieldset class="seg"><legend>${e.label}</legend><div class="opts">${e.opts.map(o=>`<button type="button" data-hk="${k}" data-hv="${o[0]}" aria-pressed="${home[k]===o[0]}">${o[1]}<small>${o[2]}</small></button>`).join('')}</div></fieldset>`).join('');
+ const f=hf(),L=list().slice(0,5);
+ $('#setP').innerHTML=`<b class="big">×${f}</b>${fWord(f)}${L.length?`<ul>${L.map(p=>{const s=spOf(p);return `<li>${esc(nameOf(p))}: 기본 ${p.base}일 → 지금 ${effDays(s,p)}일마다</li>`}).join('')}</ul>`:''}<p class="note" style="margin:6px 0 0">보정은 대략적인 값이에요. 물 주기 전에 흙을 만져 보는 습관이 가장 정확해요.</p>`;
+}
+function applyHome(o){const h={...HDEF};if(o&&typeof o==='object')for(const k in ENV)if(ENV[k].opts.some(x=>x[0]===o[k]))h[k]=o[k];home=h}
+function saveHome(){try{localStorage.setItem(LH,JSON.stringify(home))}catch(e){}if(homeDoc)homeDoc.set({...home}).catch(()=>toast('환경 설정을 저장하지 못했어요.'))}
+try{applyHome(JSON.parse(localStorage.getItem(LH)||'null'))}catch(e){}
+document.addEventListener('click',e=>{if(e.target.closest('[data-openset]')){renderSet();$('#set').showModal()}});
+$('#setBtn').onclick=()=>{renderSet();$('#set').showModal()};
+$('#setX').onclick=()=>$('#set').close();
+$('#setR').onclick=()=>{home={...HDEF};saveHome();render();toast('환경 설정을 기본값으로 되돌렸어요.')};
+$('#setG').onclick=e=>{const b=e.target.closest('[data-hk]');if(!b)return;home={...home,[b.dataset.hk]:b.dataset.hv};saveHome();render()};
+// calendar
+let calY=0,calM=0,calSel=0;
+const step=(s,p,t)=>sod(t+effDays(s,p,t)*DAY+3*36e5);
+function evMap(y,m){
+ const start=new Date(y,m,1).getTime(),end=new Date(y,m+1,1).getTime(),today=sod(Date.now()),E={};
+ const add=(t,o)=>{if(t>=start&&t<end)(E[t]||(E[t]=[])).push(o)};
+ list().forEach(p=>{
+  const c=calc(p);(p.log||[]).forEach(t=>add(sod(t),{p,t:'done'}));
+  let d=c.due;
+  if(d<=today){add(today,{p,t:'due',late:Math.round((today-d)/DAY)});d=today}else add(d,{p,t:'due'});
+  for(let i=0;i<500;i++){d=step(c.s,p,d);if(d>=end)break;add(d,{p,t:'plan'})}
+ });
+ const ord={due:0,done:1,plan:2};for(const k in E)E[k].sort((a,b)=>ord[a.t]-ord[b.t]);
+ return E;
+}
+function renderCal(){
+ const E=evMap(calY,calM),today=sod(Date.now()),days=new Date(calY,calM+1,0).getDate(),lead=new Date(calY,calM,1).getDay();
+ $('#calT').textContent=`${calY}년 ${calM+1}월`;
+ let nd=0,np=0;Object.values(E).forEach(a=>a.forEach(e=>e.t==='done'?nd++:np++));
+ $('#calSum').textContent=`이번 달 물 준 기록 ${nd}번 · 물 줄 예정 ${np}번`;
+ let h='일월화수목금토'.split('').map((w,i)=>`<div class="dow ${i==0?'sun':i==6?'sat':''}">${w}</div>`).join('');
+ for(let i=0;i<lead;i++)h+='<div></div>';
+ for(let d=1;d<=days;d++){
+  const t=new Date(calY,calM,d).getTime(),ev=E[t]||[],w=(lead+d-1)%7;
+  h+=`<button type="button" class="cd ${w==0?'sun':w==6?'sat':''} ${t===today?'td':''} ${t===calSel?'sel':''} ${t<today?'past':''}" data-day="${t}" aria-label="${calM+1}월 ${d}일, 일정 ${ev.length}개"><span class="dn">${d}</span><span class="evs">${ev.slice(0,3).map(e=>`<span class="ev ${e.t}">${esc(nameOf(e.p))}</span>`).join('')}${ev.length>3?`<span class="more">+${ev.length-3}</span>`:''}</span></button>`;
+ }
+ $('#calG').innerHTML=h;
+ const ev=E[calSel]||[],past=calSel<=today,L=list();
+ let rows;
+ if(past){rows=L.map(p=>{const done=(p.log||[]).some(t=>sod(t)===calSel),due=ev.find(e=>e.p===p&&e.t==='due');return `<div class="dr"><span class="tag" style="font-size:19px">${esc(nameOf(p))}</span><span class="lb" style="color:${due?'var(--warn)':'var(--muted)'}">${due?(due.late?`물 줄 날 ${due.late}일 지남`:'오늘 물 줄 날'):done?'물 줬어요':''}</span><button type="button" data-tg="${esc(p.id)}" aria-pressed="${done}">${done?'물 줌 ✓':'물 준 걸로 기록'}</button></div>`}).join('')}
+ else rows=ev.map(e=>`<div class="dr"><span class="tag" style="font-size:19px">${esc(nameOf(e.p))}</span><span class="lb" style="color:${e.t==='due'?'var(--warn)':'var(--water)'}">${e.t==='due'?'물 줄 날':'예정 (지난번에 제때 주면)'}</span><span></span></div>`).join('');
+ $('#calD').innerHTML=`<h3>${fmt(calSel)}</h3>`+(L.length?(rows||'<p class="note" style="margin:0">이 날은 물 줄 식물이 없어요.</p>'):'<p class="note" style="margin:0">선반에 식물을 올리면 여기에 일정이 생겨요.</p>')+(past&&L.length?'<p class="note" style="margin:8px 0 0">물 준 걸 깜빡하고 기록하지 않았다면 여기서 그 날짜로 기록할 수 있어요. 다시 누르면 취소돼요.</p>':'');
+}
+function calGo(dm){const d=new Date(calY,calM+dm,1);calY=d.getFullYear();calM=d.getMonth();const today=sod(Date.now()),n=new Date(today);calSel=(n.getFullYear()===calY&&n.getMonth()===calM)?today:d.getTime();renderCal()}
+$('#calBtn').onclick=()=>{const n=new Date();calY=n.getFullYear();calM=n.getMonth();calSel=sod(Date.now());renderCal();$('#cal').showModal()};
+$('#calP').onclick=()=>calGo(-1);
+$('#calN').onclick=()=>calGo(1);
+$('#calToday').onclick=()=>{const n=new Date();calY=n.getFullYear();calM=n.getMonth();calGo(0)};
+$('#calX').onclick=()=>$('#cal').close();
+$('#cal').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')calGo(-1);if(e.key==='ArrowRight')calGo(1)});
+$('#calG').onclick=e=>{const b=e.target.closest('[data-day]');if(b){calSel=+b.dataset.day;renderCal()}};
+$('#calD').onclick=e=>{const b=e.target.closest('[data-tg]');if(!b)return;const day=calSel,isToday=day===sod(Date.now());
+ upd(b.dataset.tg,p=>{if(p.log.some(t=>sod(t)===day))p.log=p.log.filter(t=>sod(t)!==day);else{p.log=[...p.log,isToday?Date.now():day+12*36e5].sort((a,b)=>b-a).slice(0,30);p.snooze=0}})};
+function renderDet(x){
+ const el=$('#det');if(!x){el.innerHTML='<p class="note">식물을 추가하면 여기에 돌봄 안내가 나와요.</p>';return}
+ const {p,c}=x,s=c.s,f=sf(s);el.className=c.cls;
+ el.innerHTML=`<div class="ah">${art(s.k,p.id,s.c)}<div><h3>${esc(p.name||s.n)}</h3><div class="sp">${esc(s.n)} · <i>${esc(s.l)}</i></div></div></div>
+ <div class="due"><b>${c.left<=0?(c.left<0?`물 줄 날이 ${-c.left}일 지났어요`:'오늘 물 줄 차례예요'):`${fmt(c.due)}에 물 주기`}</b>마지막으로 준 날 ${fmt(c.last)}<br>지금 간격 ${c.eff}일${f!==1||hf()!==1?` (기본 ${p.base}일${f!==1?` × 계절 ${f}`:''}${hf()!==1?` × 우리 집 ${hf()}`:''})`:''}</div>
+ <div class="acts"><button class="pri" data-w="${esc(p.id)}">물 줬어요</button><button data-z="${esc(p.id)}">흙이 아직 촉촉해요 · 2일 미루기</button></div>
+ <dl class="care"><dt>빛</dt><dd>${s.light}</dd><dt>온도</dt><dd>${s.temp}</dd><dt>습도</dt><dd>${s.hum}</dd><dt>흙</dt><dd>${s.soil}</dd><dt>물 주는 법</dt><dd>${s.water}</dd><dt>습성</dt><dd>${s.habit}</dd><dt>이럴 땐</dt><dd>${s.warn}</dd><dt>반려동물</dt><dd class="${s.safe?'':'bad'}">${s.pet}</dd><dt>해충</dt><dd>${s.p.map(k=>`<a href="#pest-${k}">${PE[k].n}</a>`).join(', ')}. 잎 뒷면과 잎겨드랑이를 주 1회 살펴보세요.</dd></dl>
+ <div><b style="font-size:15px">물 준 기록</b><ul class="log">${(p.log||[]).slice(0,12).map(t=>`<li>${short(t)}</li>`).join('')||'<li>아직 없어요</li>'}</ul></div>
+ ${p.ex?'':`<div class="ed"><div class="row"><div><label for="eName">부르는 이름</label><input id="eName" maxlength="20" value="${esc(p.name||'')}"></div><div><label for="eBase">기본 간격 <span id="eBv">${p.base}</span>일</label><input id="eBase" type="range" min="2" max="40" value="${p.base}"></div></div><p class="note" style="margin:0">집 환경은 ‘환경 설정’에서 모든 식물에 한 번에 반영돼요. 이 식물만 유난히 빨리 마르거나 늦게 마르면 기본 간격을 직접 맞춰 주세요. 도감 기본값은 ${s.d}일이에요.</p><div class="acts"><button id="del">${delArm?'정말 삭제할까요?':'선반에서 빼기'}</button></div></div>`}`;
+}
+function persist(p){
+ if(p&&p.ex)return;
+ if(mode==='db'&&col){const o={sp:p.sp,name:p.name||'',base:p.base,log:(p.log||[]).slice(0,30),created:p.created,snooze:p.snooze||0};if(p.cn){o.cn=p.cn;o.cg=p.cg}col.doc(p.id).set(o).catch(()=>toast('저장하지 못했어요. 잠시 후 다시 시도해 주세요.'))}
+ else{try{localStorage.setItem(LS,JSON.stringify(plants))}catch(e){}}
+}
+function removeP(id){plants=plants.filter(p=>p.id!==id);if(mode==='db'&&col)col.doc(id).delete().catch(()=>{});else persist({});render()}
+function upd(id,fn){
+ const src=plants.length?plants:exCur(),i=src.findIndex(p=>p.id===id);if(i<0)return;
+ const old={...src[i],log:[...(src[i].log||[])]},nw={...old,log:[...old.log]};fn(nw);src[i]=nw;
+ persist(nw);render();return old;
+}
+let exList=null;const exCur=()=>{if(!exList)exList=examples();return exList};
+function water(id){const old=upd(id,p=>{p.log=[Date.now(),...p.log].slice(0,30);p.snooze=0});if(old){const n=nameOf(old);toast(`${n}에게 물을 줬어요.`,()=>{upd(id,p=>{p.log=old.log;p.snooze=old.snooze})})}}
+function snooze(id){const old=upd(id,p=>{p.snooze=sod(Date.now())+2*DAY});if(old)toast('이틀 뒤에 다시 알려 드릴게요.',()=>upd(id,p=>{p.snooze=old.snooze}))}
+let tt;function toast(m,u){$('#tmsg').textContent=m;undoFn=u||null;$('#undo').hidden=!u;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,6000)}
+$('#undo').onclick=()=>{if(undoFn)undoFn();undoFn=null;$('#toast').hidden=true};
+document.addEventListener('click',e=>{
+ const w=e.target.closest('[data-w]');if(w){e.stopPropagation();water(w.dataset.w);return}
+ const z=e.target.closest('[data-z]');if(z){snooze(z.dataset.z);return}
+ if(e.target.closest('#del')){if(!delArm){delArm=true;render();return}delArm=false;const id=sel;removeP(id);toast('선반에서 뺐어요.');return}
+ const c=e.target.closest('.pc');if(c){sel=c.dataset.id;delArm=false;render();if(innerWidth<=900)$('#det').scrollIntoView({behavior:'smooth',block:'start'})}
+});
+document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.pc');if(c&&(e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();c.click()}});
+document.addEventListener('change',e=>{
+ if(e.target.id==='eName')upd(sel,p=>p.name=e.target.value.trim().slice(0,20));
+ if(e.target.id==='eBase')upd(sel,p=>p.base=+e.target.value);
+});
+document.addEventListener('input',e=>{if(e.target.id==='eBase')$('#eBv').textContent=e.target.value});
+// add dialog
+let tab='feat';
+const norm=v=>String(v).toLowerCase().replace(/[\s·‘’'()-]/g,'');
+const ALLK=Object.keys(SP).sort((a,b)=>SP[a].n.localeCompare(SP[b].n,'ko'));
+$('#cg').innerHTML=Object.entries(G).map(([k,g])=>`<option value="${k}">${g.label}</option>`).join('');
+function renderPick(){
+ const q=norm($('#q').value.trim());
+ const keys=q?ALLK.filter(k=>{const s=SP[k];return norm(s.n+','+(s.a||'')+','+s.l).includes(q)}):tab==='feat'?FEAT:ALLK;
+ $('#tabF').setAttribute('aria-pressed',!q&&tab==='feat');$('#tabA').setAttribute('aria-pressed',!q&&tab==='all');
+ $('#cnt').textContent=q?`검색 결과 ${keys.length}종 (전체 ${ALLK.length}종 중)`:tab==='feat'?`많이 키우는 ${FEAT.length}종`:`전체 ${ALLK.length}종, 가나다순`;
+ const raw=$('#q').value.trim();
+ $('#pick').innerHTML=keys.map(k=>{const s=S(k);return `<button type="button" data-p="${k}" aria-pressed="${k===picked}">${art(s.k,k,s.c)}${s.n}</button>`}).join('')+(q?`${keys.length?'':'<p class="note" style="grid-column:1/-1;margin:0">찾는 식물이 목록에 없어요. 아래에서 직접 추가할 수 있어요.</p>'}<button type="button" class="own" data-p="custom" aria-pressed="${picked==='custom'}">‘${esc(raw)}’ 직접 추가하기</button>`:'');
+ $('#custom').hidden=picked!=='custom';
+ if(picked==='custom'){const g=G[$('#cg').value]||G.tropical;$('#pickNote').textContent=`${g.label} 유형으로 기본 ${g.d}일 간격 · ${g.water}`}
+ else{const s=S(picked);$('#pickNote').textContent=`${s.n}: 기본 ${s.d}일 간격 · ${s.water}`}
+}
+$('#tabF').onclick=()=>{tab='feat';$('#q').value='';renderPick()};
+$('#tabA').onclick=()=>{tab='all';$('#q').value='';renderPick()};
+$('#cg').onchange=renderPick;
+$('#addBtn').onclick=()=>{$('#q').value='';$('#nick').value='';$('#cn').value='';tab='feat';if(picked==='custom')picked='monstera';$('#last').value=ymd(Date.now());$('#last').max=ymd(Date.now());renderPick();$('#dlg').showModal()};
+$('#q').oninput=renderPick;
+$('#q').onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};
+$('#pick').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;picked=b.dataset.p;if(picked==='custom'&&!$('#cn').value)$('#cn').value=$('#q').value.trim().slice(0,30);renderPick();if(picked==='custom')$('#cn').focus()};
+$('#cancel').onclick=()=>$('#dlg').close();
+$('#addForm').onsubmit=e=>{
+ e.preventDefault();const v=$('#last').value;let t=Date.now();
+ if(v&&v!==ymd(t)){const [y,m,d]=v.split('-').map(Number);t=new Date(y,m-1,d,12).getTime()}
+ const p={id:'p'+Date.now().toString(36)+Math.floor(Math.random()*1e4),sp:picked,name:$('#nick').value.trim().slice(0,20),log:[t],created:Date.now(),snooze:0};
+ if(picked==='custom'){const cn=$('#cn').value.trim().slice(0,30);if(!cn){$('#cn').focus();return}p.cn=cn;p.cg=$('#cg').value;p.base=G[p.cg].d}else p.base=SP[picked].d;
+ plants=[...plants,p];sel=p.id;persist(p);if(mode!=='db')persist({});render();$('#dlg').close();toast(`${nameOf(p)}을(를) 선반에 올렸어요.`);
+};
+// diagnosis
+function renderDiag(){
+ $('#chips').innerHTML=SY.map((x,i)=>`<button class="chip" data-s="${i}" aria-pressed="${sympt.has(i)}">${x[0]}</button>`).join('');
+ const sc={};Object.keys(CA).forEach(k=>sc[k]=0);let tot=0;sympt.forEach(i=>Object.entries(SY[i][1]).forEach(([k,v])=>{sc[k]+=v;tot+=v}));
+ if(!tot){$('#res').innerHTML='<h3>원인 견주기</h3><p class="note" style="margin-top:8px">왼쪽에서 증상을 하나 이상 고르면 가능성 높은 원인과 바로 할 일을 보여 드려요. 증상이 여러 개면 여러 개 다 눌러 주세요.</p>'+Object.values(CA).map(c=>`<div class="bar"><span>${c[0]}</span><div class="t"><i style="width:0"></i></div><span>–</span></div>`).join('');return}
+ const R=Object.entries(sc).sort((a,b)=>b[1]-a[1]),top=R[0];
+ $('#res').innerHTML=`<h3>가장 의심되는 원인: ${CA[top[0]][0]}</h3>`+R.map(([k,v],i)=>`<div class="bar ${i===0?'top':''}"><span>${CA[k][0]}</span><div class="t"><i style="width:${Math.round(v/tot*100)}%"></i></div><span>${Math.round(v/tot*100)}%</span></div>`).join('')+`<div class="fix"><b>지금 할 일</b><ol>${CA[top[0]][1].map(t=>`<li>${t}</li>`).join('')}</ol></div>`+(R[1][1]&&R[1][1]>=top[1]*.7?`<p class="note" style="margin:10px 0 0">${CA[R[1][0]][0]} 가능성도 비슷해요. 흙이 젖었는지 말랐는지부터 확인하면 둘을 가를 수 있어요.</p>`:'')+'<p class="note" style="margin:10px 0 0">증상 조합으로 본 추정이에요. 흙 상태를 함께 확인해 주세요.</p>';
+}
+$('#chips').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const i=+b.dataset.s;sympt.has(i)?sympt.delete(i):sympt.add(i);renderDiag()};
+renderDiag();
+// storage
+function loadLocal(){try{const a=JSON.parse(localStorage.getItem(LS)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function goLocal(){if(mode==='db')return;mode='local';plants=loadLocal();$('#foot').textContent='이 브라우저에만 저장돼요. 다른 기기에서는 보이지 않아요.';render()}
+render();
+(async()=>{
+ if(!window.claude||!window.claude.use){goLocal();return}
+ const timer=setTimeout(goLocal,10000);
+ try{
+  const db=await window.claude.use('db'),user=await window.claude.use('user');
+  if(!db||!user){clearTimeout(timer);goLocal();return}
+  const uid=await user.id();col=db.collection('data/users/'+uid);
+  const hd=db.collection('data/users/'+uid+'/lists/prefs').doc('home');
+  hd.get().then(snap=>{homeDoc=hd;if(snap.exists){applyHome(snap.data());try{localStorage.setItem(LH,JSON.stringify(home))}catch(e){}render()}else if(!(snap.metadata&&snap.metadata.fromCache)&&JSON.stringify(home)!==JSON.stringify(HDEF))hd.set({...home}).catch(()=>{})}).catch(()=>{});
+  col.onSnapshot(snap=>{
+   if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
+   clearTimeout(timer);const pending=mode==='local'?plants.slice():loadLocal();
+   mode='db';plants=snap.docs.map(d=>({...d.data(),id:d.id}));
+   if(!plants.length&&!(snap.metadata&&snap.metadata.fromCache)&&pending.length){plants=pending;pending.forEach(persist);try{localStorage.removeItem(LS)}catch(e){}}
+   $('#foot').textContent='내 계정에 저장돼요. 다른 기기에서 열어도 같은 선반이 보여요. 다른 사람에게는 보이지 않아요.';render();
+  },()=>{clearTimeout(timer);mode='wait';goLocal()});
+ }catch(e){clearTimeout(timer);goLocal()}
+})();
+}
+</script>
+</body>
+</html>
