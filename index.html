@@ -69,6 +69,7 @@ input,select{font:inherit;font-size:16px;min-height:44px;border:2px solid var(--
 .pc{background:var(--card);border:2px solid var(--stroke);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:start;box-shadow:4px 4px 0 var(--stroke);transition:transform .15s}
 .pc:hover{transform:translate(-1px,-2px)}
 .pc.sel{background:var(--selBg);outline:3px solid var(--leaf);outline-offset:3px}
+.app .pc.sel{background:var(--card);outline:0}
 .pa{background:#f0ddc7;border:2px solid var(--stroke);border-radius:12px;overflow:hidden;aspect-ratio:1}
 .now .pa{border:3px solid var(--warn)}
 .pa .pic{width:100%;height:100%;object-fit:cover;display:block}
@@ -182,6 +183,14 @@ dialog.cald{width:min(900px,calc(100vw - 24px))}
 .tabs button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff;font-weight:600}
 .pick .own{grid-column:1/-1;flex-direction:row;justify-content:center;min-height:48px;border-style:dashed;font-weight:600}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.dbar{display:none}
+.app .main{grid-template-columns:minmax(0,1fr)}
+.app aside#det{display:none}
+.app.detopen body{overflow:hidden}
+.app.detopen aside#det{display:block;position:fixed;inset:0;z-index:8;max-height:none;border:0;border-radius:0;box-shadow:none;background:var(--bg);overflow:auto;overscroll-behavior:contain;padding:0 max(4vw,16px) calc(28px + env(safe-area-inset-bottom))}
+.app.detopen aside#det>*{max-width:760px;margin-inline:auto}
+.app .dbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:1;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 0 10px;margin-bottom:14px;border-bottom:2px solid var(--line)}
+.dbar .back{font-weight:600}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;z-index:9;max-width:calc(100vw - 32px)}
 .toast button{min-height:36px;background:transparent;color:inherit;border-color:currentColor}
 .toast[hidden]{display:none}
@@ -478,6 +487,14 @@ const hf=()=>{let f=1;for(const k in ENV){const o=ENV[k].opts.find(x=>x[0]===hom
 const sf=(s,t)=>{if(home.season==='off')return 1;const m=new Date(t||Date.now()).getMonth(),dry=['dry','succ'].includes(s.g)||['succ','sword','zz'].includes(s.k);if([11,0,1].includes(m))return dry?2:1.5;if([10,2].includes(m))return dry?1.5:1.25;return 1};
 const effDays=(s,p,t)=>Math.max(1,Math.round(p.base*sf(s,t)*hf()));
 let plants=[],mode='wait',sel=null,col=null,picked='monstera',undoFn=null,sympt=new Set(),delArm=false;
+// 설치한 앱으로 열었을 때만: 카드를 누르면 상세 화면으로 넘어가요 (?app=1 로도 볼 수 있어요)
+const APP=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||/[?&]app=1\b/.test(location.search);
+if(APP)document.documentElement.classList.add('app');
+const detOpen=()=>document.documentElement.classList.contains('detopen');
+let goHash=null;
+function openDet(){document.documentElement.classList.add('detopen');$('#det').scrollTop=0;if(!(history.state&&history.state.det))history.pushState({det:1},'')}
+function closeDet(){if(!detOpen())return;if(history.state&&history.state.det)history.back();else document.documentElement.classList.remove('detopen')}
+addEventListener('popstate',()=>{document.documentElement.classList.remove('detopen');if(goHash){const t=document.querySelector(goHash);goHash=null;if(t)t.scrollIntoView({block:'start'})}});
 
 const KINDS=new Set(['mon','vine','sword','zz','round','palm','tree','succ','oval','paddle','pep','cane','arrow','cactus','orchid','flower','grass']);
 const pic=k=>`<img class="pic" src="img/k-${KINDS.has(k)?k:'mon'}.webp" alt="" loading="lazy" decoding="async" width="480" height="480">`;
@@ -568,9 +585,9 @@ $('#calG').onclick=e=>{const b=e.target.closest('[data-day]');if(b){calSel=+b.da
 $('#calD').onclick=e=>{const b=e.target.closest('[data-tg]');if(!b)return;const day=calSel,isToday=day===sod(Date.now());
  upd(b.dataset.tg,p=>{if(p.log.some(t=>sod(t)===day))p.log=p.log.filter(t=>sod(t)!==day);else{p.log=[...p.log,isToday?Date.now():day+12*36e5].sort((a,b)=>b-a).slice(0,30);p.snooze=0}})};
 function renderDet(x){
- const el=$('#det');if(!x){el.innerHTML='<p class="note">식물을 추가하면 여기에 돌봄 안내가 나와요.</p>';return}
+ const el=$('#det'),bar=APP?'<div class="dbar"><button type="button" class="back" data-back>← 선반으로</button></div>':'';if(!x){el.innerHTML=bar+'<p class="note">식물을 추가하면 여기에 돌봄 안내가 나와요.</p>';return}
  const {p,c}=x,s=c.s,f=sf(s);el.className=c.cls;
- el.innerHTML=`<div class="ah">${pic(s.k)}<div><h3>${esc(p.name||s.n)}</h3><div class="sp">${esc(s.n)} · <i>${esc(s.l)}</i></div></div></div>
+ el.innerHTML=bar+`<div class="ah">${pic(s.k)}<div><h3>${esc(p.name||s.n)}</h3><div class="sp">${esc(s.n)} · <i>${esc(s.l)}</i></div></div></div>
  <div class="due"><b>${c.left<=0?(c.left<0?`물 줄 날이 ${-c.left}일 지났어요`:'오늘 물 줄 차례예요'):`${fmt(c.due)}에 물 주기`}</b>마지막으로 준 날 ${fmt(c.last)}<br>지금 간격 ${c.eff}일${f!==1||hf()!==1?` (기본 ${p.base}일${f!==1?` × 계절 ${f}`:''}${hf()!==1?` × 우리 집 ${hf()}`:''})`:''}</div>
  <div class="acts"><button class="pri" data-w="${esc(p.id)}">물 줬어요</button><button data-z="${esc(p.id)}">흙이 아직 촉촉해요 · 2일 미루기</button></div>
  <dl class="care"><dt>빛</dt><dd>${s.light}</dd><dt>온도</dt><dd>${s.temp}</dd><dt>습도</dt><dd>${s.hum}</dd><dt>흙</dt><dd>${s.soil}</dd><dt>물 주는 법</dt><dd>${s.water}</dd><dt>습성</dt><dd>${s.habit}</dd><dt>이럴 땐</dt><dd>${s.warn}</dd><dt>반려동물</dt><dd class="${s.safe?'':'bad'}">${s.pet}</dd><dt>해충</dt><dd>${s.p.map(k=>`<a href="#pest-${k}">${PE[k].n}</a>`).join(', ')}. 잎 뒷면과 잎겨드랑이를 주 1회 살펴보세요.</dd></dl>
@@ -594,12 +611,14 @@ function snooze(id){const old=upd(id,p=>{p.snooze=sod(Date.now())+2*DAY});if(old
 let tt;function toast(m,u){$('#tmsg').textContent=m;undoFn=u||null;$('#undo').hidden=!u;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,6000)}
 $('#undo').onclick=()=>{if(undoFn)undoFn();undoFn=null;$('#toast').hidden=true};
 document.addEventListener('click',e=>{
+ if(e.target.closest('[data-back]')){closeDet();return}
+ const a=APP&&detOpen()&&e.target.closest('#det a[href^="#"]');if(a){e.preventDefault();goHash=a.getAttribute('href');closeDet();return}
  const w=e.target.closest('[data-w]');if(w){e.stopPropagation();water(w.dataset.w);return}
  const z=e.target.closest('[data-z]');if(z){snooze(z.dataset.z);return}
- if(e.target.closest('#del')){if(!delArm){delArm=true;render();return}delArm=false;const id=sel;removeP(id);toast('선반에서 뺐어요.');return}
- const c=e.target.closest('.pc');if(c){sel=c.dataset.id;delArm=false;render();if(innerWidth<=900)$('#det').scrollIntoView({behavior:'smooth',block:'start'})}
+ if(e.target.closest('#del')){if(!delArm){delArm=true;render();return}delArm=false;const id=sel;removeP(id);toast('선반에서 뺐어요.');if(APP)closeDet();return}
+ const c=e.target.closest('.pc');if(c){sel=c.dataset.id;delArm=false;render();if(APP)openDet();else if(innerWidth<=900)$('#det').scrollIntoView({behavior:'smooth',block:'start'})}
 });
-document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.pc');if(c&&(e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();c.click()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&APP&&detOpen()&&!document.querySelector('dialog[open]')){closeDet();return}const c=e.target.closest&&e.target.closest('.pc');if(c&&(e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();c.click()}});
 document.addEventListener('change',e=>{
  if(e.target.id==='eName')upd(sel,p=>p.name=e.target.value.trim().slice(0,20));
  if(e.target.id==='eBase')upd(sel,p=>p.base=+e.target.value);
