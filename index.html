@@ -2,7 +2,14 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7cc47">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="식물 선반">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>내 식물 선반</title>
 <meta name="claude:search" content="반려식물 물주기 기록장과 초보 식집사용 관리 도감. 알로카시아, 필로덴드론, 고무나무, 다육, 허브, 난 등 77종 도감에서 검색해(목록에 없으면 직접 추가) 키우는 식물을 선반 카드로 등록하고 물 준 날을 기록하면 다음 물 줄 날과 흙 수분 예상치를 보여 주고, 월별 달력에서 물 준 날과 앞으로 물 줄 날을 한눈에 보며 지난 기록을 채울 수 있습니다. 환경 설정에서 햇빛, 습도, 실내 온도, 통풍, 화분 재질을 고르면 물 주기 간격이 집에 맞게 보정됩니다. 식물별 빛, 온도, 습도, 흙 배합, 습성 안내와 과습·물 부족·햇빛 부족·해충을 가려내는 증상 진단표, 응애·깍지벌레·총채벌레·뿌리파리 등 해충별 알아보는 법과 없애는 법을 담은 해충 도감이 함께 있습니다. 머스타드색 하늘 아래 건물 옥상이 화분이 되어 큰 열대 식물이 자라는 일러스트로 꾸며져 있고, 식물 카드마다 작은 건물 화분 그림이 들어 있습니다. 식물 물주기 알림판, 플랜트 케어 트래커와 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +38,15 @@ h3{font-size:22px;line-height:1.15;margin:0}
 .hg{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;align-items:stretch;padding-inline:max(4vw,16px)}
 .ht{padding-block:clamp(28px,4vw,52px);align-self:center}
 .hero{background:#f7cc47;color:#1c2a1f;color-scheme:light}
-.ht{position:relative;z-index:1}
+.ht{position:relative;z-index:1;container-type:inline-size}
+.ht h1{white-space:nowrap;margin-bottom:22px;font-size:clamp(42px,6vw,64px);font-size:min(clamp(42px,6vw,64px),calc(100cqi/var(--tl,8)))}
+.inst[hidden]{display:none}
+.inst{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+.inst .note{margin:0;color:#3b3a22;font-size:14px}
+dialog.whod{width:min(440px,calc(100vw - 24px))}
+.whoP{font-family:"Black Han Sans",sans-serif;font-size:26px;line-height:1.2;background:#f7cc47;color:#1c2a1f;border:2px solid var(--stroke);border-radius:12px;padding:12px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nameRow{display:grid;gap:6px}
+.nameRow label{font-weight:600}
 .hfig{position:relative;min-height:clamp(380px,38vw,540px);margin-right:calc(-1*max(4vw,16px) - max(0px,(100vw - 1240px)/2))}
 .hfig img{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:none;display:block;-webkit-mask-image:linear-gradient(to right,transparent,#000 6%);mask-image:linear-gradient(to right,transparent,#000 6%)}
 .poster{background:#fcd046;border-top:2.5px solid var(--stroke);line-height:0}
@@ -41,11 +56,6 @@ h3{font-size:22px;line-height:1.15;margin:0}
 .pill b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:30px}
 .pill.hot{background:var(--coral);color:#fff}
 .sub{margin:10px 0 18px}
-.lead{font-size:18px;font-weight:600;margin:14px 0 8px}
-.does{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:5px}
-.does li{position:relative;padding-inline-start:26px}
-.does li::before{content:"";position:absolute;left:2px;top:.42em;width:12px;height:12px;background:var(--leafL);border:2px solid var(--stroke);border-radius:0 10px 0 10px}
-.does a{color:inherit;font-weight:600;text-decoration-thickness:2px;text-underline-offset:3px}
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--stroke);background:var(--card);color:var(--ink);padding:0 16px;white-space:nowrap}
@@ -195,20 +205,14 @@ footer.band{background:var(--sky);color:var(--ink);border-top:2.5px solid var(--
 .care a{color:var(--water);font-weight:600}
 @media(max-width:900px){.main,.dg{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}.pests{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.pests{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.does{font-size:15px}.hg{grid-template-columns:minmax(0,1fr);gap:0}.ht{padding-bottom:4px}.hfig{min-height:0;margin-inline:calc(-1*max(4vw,16px))}.hfig img{position:static;width:100%;height:260px;object-fit:cover;object-position:right bottom}}
+@media(max-width:760px){.hg{grid-template-columns:minmax(0,1fr);gap:0}.ht{padding-bottom:4px}.hfig{min-height:0;margin-inline:calc(-1*max(4vw,16px))}.hfig img{position:static;width:100%;height:260px;object-fit:cover;object-position:right bottom}}
 @media(max-width:600px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pc{box-shadow:3px 3px 0 var(--stroke)}.tag{font-size:19px}.check{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:3px 10px}.stack td::before{content:attr(data-l);display:block;font-weight:600;color:var(--leaf);font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="hero"><div class="hg">
-  <div class="ht"><h1>내 식물 선반</h1><p class="lead">초보 식집사를 위한 물 주기 도우미예요.</p>
-  <ul class="does">
-    <li>물 줄 날을 계산해서 목마른 식물부터 앞에 놓아요</li>
-    <li>카드를 누르면 빛·흙·습성·<a href="#pests-band">해충</a> 안내가 열려요</li>
-    <li>잎 상태를 고르면 <a href="#signs">과습인지 물 부족인지</a> 가려 줘요</li>
-    <li>달력과 우리 집 환경 설정으로 물 주기를 맞춰요</li>
-  </ul><div class="sum" id="sum"></div></div>
+  <div class="ht"><h1 id="ttl">내 식물 선반</h1><div class="sum" id="sum"></div><div class="inst" id="inst" hidden><button type="button" class="pri" id="instBtn">앱으로 설치</button><span class="note" id="instNote"></span></div></div>
   <div class="hfig"><img src="img/hero.webp" alt="옥상 화분마다 커다란 열대 식물이 자라는 건물 일러스트" width="1400" height="933"></div>
 </div></header>
 
@@ -285,7 +289,16 @@ footer.band{background:var(--sky);color:var(--ink);border-top:2.5px solid var(--
   <div class="dayd" id="calD"></div>
 </div></dialog>
 
+<dialog id="who" class="whod" aria-labelledby="whoT"><form method="dialog" id="whoF">
+  <h3 id="whoT">반가워요! 이름을 알려 주세요</h3>
+  <p class="note" style="margin:0">알려 주신 이름으로 나만의 식물 선반을 만들어 드려요.</p>
+  <input id="whoN" maxlength="10" placeholder="예: 유라" autocomplete="nickname" aria-label="이름">
+  <div class="whoP" id="whoP" aria-live="polite">내 식물 선반</div>
+  <div class="acts" style="justify-content:flex-end"><button type="button" id="whoSkip">그냥 둘래요</button><button class="pri" id="whoOk" value="ok">시작하기</button></div>
+</form></dialog>
+
 <dialog id="set" class="setd" aria-labelledby="setT"><div class="setw">
+  <div class="nameRow"><label for="setN">부르는 이름</label><input id="setN" maxlength="10" placeholder="예: 유라" autocomplete="nickname"><span class="note" style="margin:0">비워 두면 ‘내 식물 선반’으로 보여요.</span></div>
   <div><h3 id="setT">우리 집 환경</h3><p class="note" style="margin:6px 0 0">집 환경을 고르면 모든 식물의 물 주기 간격에 보정값이 곱해져요. 식물마다 정한 기본 간격은 그대로예요. 고르는 즉시 저장돼요.</p></div>
   <div id="setG"></div>
   <div class="prev" id="setP"></div>
@@ -667,9 +680,37 @@ function renderDiag(){
 }
 $('#chips').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const i=+b.dataset.s;sympt.has(i)?sympt.delete(i):sympt.add(i);renderDiag()};
 renderDiag();
+// name: 'OO네 식물 선반'
+const LN='plant-shelf-name-v1';let me={name:'',asked:false},meDoc=null;
+const cleanName=n=>String(n||'').replace(/\s+/g,' ').trim().slice(0,10);
+const titleOf=n=>n?n+'네 식물 선반':'내 식물 선반';
+function applyName(){const t=titleOf(me.name),el=$('#ttl');el.textContent=t;el.style.setProperty('--tl',[...t].reduce((a,c)=>a+(c===' '?.34:/[\x00-\x7f]/.test(c)?.62:1),0)+.3);document.title=t;$('#setN').value=me.name}
+function setMe(o,store){me={name:cleanName(o&&o.name),asked:!!(o&&o.asked)};try{localStorage.setItem(LN,JSON.stringify(me))}catch(e){}if(store&&meDoc)meDoc.set({...me}).catch(()=>{});applyName()}
+try{const o=JSON.parse(localStorage.getItem(LN)||'null');if(o&&typeof o==='object')me={name:cleanName(o.name),asked:!!o.asked}}catch(e){}
+applyName();
+function askName(){if(me.name||me.asked||$('#who').open)return;$('#whoN').value='';$('#whoP').textContent=titleOf('');$('#who').showModal()}
+$('#whoN').oninput=()=>$('#whoP').textContent=titleOf(cleanName($('#whoN').value));
+$('#whoF').onsubmit=e=>{const n=cleanName($('#whoN').value);if(!n){e.preventDefault();$('#whoN').focus();return}setMe({name:n,asked:true},true);toast(titleOf(n)+'에 오신 걸 환영해요')};
+$('#whoSkip').onclick=()=>{setMe({name:'',asked:true},true);$('#who').close()};
+let nameT;$('#setN').oninput=()=>{clearTimeout(nameT);nameT=setTimeout(()=>setMe({name:$('#setN').value,asked:true},true),400)};
+// app install (only outside Claude: GitHub Pages etc.)
+const inClaude=!!(window.claude&&window.claude.use),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let bip=null;
+if(!inClaude&&(location.protocol==='https:'||location.hostname==='localhost')){
+ const m=document.createElement('link');m.rel='manifest';m.href='manifest.webmanifest';document.head.appendChild(m);
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;if(!standalone)$('#inst').hidden=false});
+ addEventListener('appinstalled',()=>{bip=null;$('#inst').hidden=true;toast('앱으로 설치했어요. 바탕화면이나 홈 화면에서 열 수 있어요.')});
+ if(isIOS&&!standalone)$('#inst').hidden=false;
+}
+$('#instBtn').onclick=async()=>{
+ if(bip){bip.prompt();const r=await bip.userChoice.catch(()=>({}));bip=null;if(r.outcome==='accepted')$('#inst').hidden=true;return}
+ $('#instNote').textContent=isIOS?'Safari 아래 공유 버튼(네모에 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요.':'브라우저 주소창 오른쪽의 설치 아이콘이나 메뉴의 ‘앱 설치’를 눌러 주세요.';
+};
 // storage
 function loadLocal(){try{const a=JSON.parse(localStorage.getItem(LS)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
-function goLocal(){if(mode==='db')return;mode='local';plants=loadLocal();$('#foot').textContent='이 브라우저에만 저장돼요. 다른 기기에서는 보이지 않아요.';render()}
+function goLocal(){if(mode==='db')return;mode='local';plants=loadLocal();$('#foot').textContent='이 기기에만 저장돼요. 다른 기기에서는 보이지 않아요.';render();askName()}
 render();
 (async()=>{
  if(!window.claude||!window.claude.use){goLocal();return}
@@ -678,7 +719,8 @@ render();
   const db=await window.claude.use('db'),user=await window.claude.use('user');
   if(!db||!user){clearTimeout(timer);goLocal();return}
   const uid=await user.id();col=db.collection('data/users/'+uid);
-  const hd=db.collection('data/users/'+uid+'/lists/prefs').doc('home');
+  const hd=db.collection('data/users/'+uid+'/lists/prefs').doc('home'),md=db.collection('data/users/'+uid+'/lists/prefs').doc('me');
+  md.get().then(snap=>{meDoc=md;if(snap.exists){setMe(snap.data(),false)}else if(!(snap.metadata&&snap.metadata.fromCache)&&(me.name||me.asked))md.set({...me}).catch(()=>{});askName()}).catch(()=>askName());
   hd.get().then(snap=>{homeDoc=hd;if(snap.exists){applyHome(snap.data());try{localStorage.setItem(LH,JSON.stringify(home))}catch(e){}render()}else if(!(snap.metadata&&snap.metadata.fromCache)&&JSON.stringify(home)!==JSON.stringify(HDEF))hd.set({...home}).catch(()=>{})}).catch(()=>{});
   col.onSnapshot(snap=>{
    if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
