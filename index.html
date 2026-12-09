@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>내 식물 선반</title>
-<meta name="claude:search" content="반려식물 물주기 기록장과 초보 식집사용 관리 도감. 알로카시아, 필로덴드론, 고무나무, 다육, 허브, 난 등 77종 도감에서 검색해(목록에 없으면 직접 추가) 키우는 식물을 선반 카드로 등록하고 물 준 날을 기록하면 다음 물 줄 날과 흙 수분 예상치를 보여 주고, 월별 달력에서 물 준 날과 앞으로 물 줄 날을 한눈에 보며 지난 기록을 채울 수 있습니다. 환경 설정에서 햇빛, 습도, 실내 온도, 통풍, 화분 재질을 고르면 물 주기 간격이 집에 맞게 보정됩니다. 식물별 빛, 온도, 습도, 흙 배합, 습성 안내와 과습·물 부족·햇빛 부족·해충을 가려내는 증상 진단표, 응애·깍지벌레·총채벌레·뿌리파리 등 해충별 알아보는 법과 없애는 법을 담은 해충 도감이 함께 있습니다. 머스타드색 하늘 아래 화분에서 큰 열대 잎이 자라는 일러스트 헤더와 잉크 외곽선을 두른 카드로 꾸며져 있습니다. 식물 물주기 알림판, 플랜트 케어 트래커와 비슷합니다.">
+<meta name="claude:search" content="반려식물 물주기 기록장과 초보 식집사용 관리 도감. 알로카시아, 필로덴드론, 고무나무, 다육, 허브, 난 등 77종 도감에서 검색해(목록에 없으면 직접 추가) 키우는 식물을 선반 카드로 등록하고 물 준 날을 기록하면 다음 물 줄 날과 흙 수분 예상치를 보여 주고, 월별 달력에서 물 준 날과 앞으로 물 줄 날을 한눈에 보며 지난 기록을 채울 수 있습니다. 환경 설정에서 햇빛, 습도, 실내 온도, 통풍, 화분 재질을 고르면 물 주기 간격이 집에 맞게 보정됩니다. 식물별 빛, 온도, 습도, 흙 배합, 습성 안내와 과습·물 부족·햇빛 부족·해충을 가려내는 증상 진단표, 응애·깍지벌레·총채벌레·뿌리파리 등 해충별 알아보는 법과 없애는 법을 담은 해충 도감이 함께 있습니다. 머스타드색 하늘 아래 건물 옥상이 화분이 되어 큰 열대 식물이 자라는 일러스트로 꾸며져 있고, 식물 카드마다 작은 건물 화분 그림이 들어 있습니다. 식물 물주기 알림판, 플랜트 케어 트래커와 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, playful: an illustrated plant picture book that is also a working care tool
-   IDEA a rooftop planter seen from above, drawn in flat colour with ink outlines; every card is a little framed pot illustration
-   PICTURE header: oversized tropical leaves (lime, green, coral caladium, polka-dot begonia, cactus) bursting from a planter under a mustard sky
+   IDEA buildings as flower pots: every plant grows from the rooftop planter of a little isometric building, drawn in flat colour with ink outlines
+   PICTURE generated illustrations (ChatGPT image generation via Codex): rooftop-planter buildings in the header, one per plant type on the cards, a street poster at the end
    COLOUR mustard sky #f6d55c, cream ground, ink #1c2a1f outlines, leaf greens + lime, coral #f2604b for "water now", sky blue for water
    TYPE Black Han Sans for big titles (signboard feel) + Do Hyeon for tags + IBM Plex Sans KR for text
    LAYOUT laptop: hero band title left / leaves right; shelf grid + sticky care card; green symptom band; yellow pest band. Phone: title, leaves strip, shelf, card */
-:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#111a14);--ink:light-dark(#1c2a1f,#f2eedb);--stroke:light-dark(#1c2a1f,#020403);--muted:light-dark(#5b6450,#aab59d);--sky:light-dark(#f6d55c,#2b3a24);--skyL:light-dark(#fdf0bd,#182315);--band:light-dark(#1e5a34,#13301f);--bandInk:#f6f1dc;--card:light-dark(#ffffff,#1a271e);--cardArt:light-dark(#fbe7a0,#25351f);--selBg:light-dark(#eef8cf,#22361f);--line:light-dark(#e4d9bd,#2f4033);--soil:light-dark(#ead6b0,#3a2c20);--water:light-dark(#2a86c9,#6cbcf0);--waterBg:light-dark(#d6ecfa,#183247);--warn:light-dark(#c93a22,#ff8a6e);--coral:#f2604b;--warnBg:light-dark(#ffe0d6,#40201a);--soon:light-dark(#946200,#f0c060);--pot:#f4e6c6;--leaf:light-dark(#237a37,#5bbd62);--leafD:light-dark(#1e6b36,#2f8a45);--leafL:light-dark(#9fd84a,#a6d64e)}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#111a14);--ink:light-dark(#1c2a1f,#f2eedb);--stroke:light-dark(#1c2a1f,#020403);--muted:light-dark(#5b6450,#aab59d);--sky:light-dark(#fed145,#2b3a24);--skyL:light-dark(#fdf0bd,#182315);--band:light-dark(#1e5a34,#13301f);--bandInk:#f6f1dc;--card:light-dark(#ffffff,#1a271e);--cardArt:light-dark(#fbe7a0,#25351f);--selBg:light-dark(#eef8cf,#22361f);--line:light-dark(#e4d9bd,#2f4033);--soil:light-dark(#ead6b0,#3a2c20);--water:light-dark(#2a86c9,#6cbcf0);--waterBg:light-dark(#d6ecfa,#183247);--warn:light-dark(#c93a22,#ff8a6e);--coral:#f2604b;--warnBg:light-dark(#ffe0d6,#40201a);--soon:light-dark(#946200,#f0c060);--pot:#f4e6c6;--leaf:light-dark(#237a37,#5bbd62);--leafD:light-dark(#1e6b36,#2f8a45);--leafL:light-dark(#9fd84a,#a6d64e)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -30,9 +30,12 @@ h3{font-size:22px;line-height:1.15;margin:0}
 .hero{background:var(--sky);color:var(--ink);border-bottom:2.5px solid var(--stroke);overflow:hidden}
 .hg{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;align-items:stretch;padding-inline:max(4vw,16px)}
 .ht{padding-block:clamp(28px,4vw,52px);align-self:center}
-.hfig{position:relative;min-height:300px;margin-right:calc(-1*max(4vw,16px))}
-.hfig svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
-.planter{height:46px;border-top:2.5px solid var(--stroke);background:#f4e6c6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Crect width='46' height='12' fill='%237a5236'/%3E%3Cpath d='M0 13H46' stroke='%231c2a1f' stroke-width='2.5'/%3E%3Crect x='12' y='22' width='22' height='13' rx='1' fill='%239fd6f2' stroke='%231c2a1f' stroke-width='1.8'/%3E%3C/svg%3E") repeat-x}
+.hero{background:#f7cc47;color:#1c2a1f;color-scheme:light}
+.ht{position:relative;z-index:1}
+.hfig{position:relative;min-height:clamp(380px,38vw,540px);margin-right:calc(-1*max(4vw,16px) - max(0px,(100vw - 1240px)/2))}
+.hfig img{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:none;display:block;-webkit-mask-image:linear-gradient(to right,transparent,#000 6%);mask-image:linear-gradient(to right,transparent,#000 6%)}
+.poster{background:#fcd046;border-top:2.5px solid var(--stroke);line-height:0}
+.poster img{display:block;width:100%;height:clamp(260px,42vw,640px);object-fit:cover;object-position:center 45%}
 .sum{display:flex;flex-wrap:wrap;gap:10px}
 .pill{background:var(--card);color:var(--ink);border:2px solid var(--stroke);border-radius:14px;padding:8px 14px;line-height:1.3;box-shadow:3px 3px 0 var(--stroke);flex:none;white-space:nowrap}
 .pill b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:30px}
@@ -59,9 +62,11 @@ input,select{font:inherit;font-size:16px;min-height:44px;border:2px solid var(--
 .pc{background:var(--card);border:2px solid var(--stroke);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:start;box-shadow:4px 4px 0 var(--stroke);transition:transform .15s}
 .pc:hover{transform:translate(-1px,-2px)}
 .pc.sel{background:var(--selBg);outline:3px solid var(--leaf);outline-offset:3px}
-.pa{background:var(--cardArt);border:2px solid var(--stroke);border-radius:12px;overflow:hidden}
-.now .pa{background:var(--warnBg)}
-.pa svg{width:100%;height:118px;display:block}
+.pa{background:#fccd46;border:2px solid var(--stroke);border-radius:12px;overflow:hidden;aspect-ratio:4/3}
+.now .pa{border:3px solid var(--warn)}
+.pa .pic{width:100%;height:100%;object-fit:cover;display:block}
+.svgpic{display:grid;place-items:center;background:#fccd46}
+.svgpic svg{width:auto;height:100%;max-width:100%;display:block}
 .tag{font-size:22px;line-height:1.1}
 .sp{font-size:13px;color:var(--muted)}
 .gauge{height:12px;border-radius:7px;background:var(--soil);border:1.5px solid var(--stroke);overflow:hidden}
@@ -74,7 +79,7 @@ input,select{font:inherit;font-size:16px;min-height:44px;border:2px solid var(--
 .now button.w{background:var(--coral);color:#fff}
 aside{background:var(--card);border:2px solid var(--stroke);border-radius:20px;padding:20px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;box-shadow:5px 5px 0 var(--stroke)}
 .ah{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
-.ah svg{width:96px;height:96px;background:var(--cardArt);border:2px solid var(--stroke);border-radius:14px}
+.ah .pic{width:96px;height:96px;object-fit:cover;display:block;background:#fccd46;border:2px solid var(--stroke);border-radius:14px}
 .due{margin:14px 0;padding:12px 14px;border-radius:14px;background:var(--waterBg);border:2px solid var(--stroke)}
 .now .due{background:var(--warnBg)}
 .due b{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:24px;display:block}
@@ -117,7 +122,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 dialog form{padding:20px;display:grid;gap:12px}
 .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;max-height:300px;overflow:auto;padding:2px}
 .pick button{display:flex;flex-direction:column;align-items:center;padding:6px;height:auto;font-size:14px;line-height:1.25;border:1.5px solid var(--line);white-space:normal}
-.pick button svg{width:56px;height:56px}
+.pick .pic{width:64px;height:64px;object-fit:cover;display:block;border:1.5px solid var(--stroke);border-radius:10px;margin-bottom:4px}
 .pick button[aria-pressed=true]{border:2px solid var(--stroke);background:var(--selBg);font-weight:600;box-shadow:3px 3px 0 var(--stroke)}
 dialog.setd{width:min(760px,calc(100vw - 24px))}
 .setw{padding:20px;display:grid;gap:14px}
@@ -190,8 +195,8 @@ footer.band{background:var(--sky);color:var(--ink);border-top:2.5px solid var(--
 .care a{color:var(--water);font-weight:600}
 @media(max-width:900px){.main,.dg{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}.pests{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.pests{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.does{font-size:15px}.hg{grid-template-columns:minmax(0,1fr);gap:0}.ht{padding-bottom:4px}.hfig{min-height:190px;margin-inline:calc(-1*max(4vw,16px))}.planter{height:38px}}
-@media(max-width:600px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pa svg{height:92px}.pc{box-shadow:3px 3px 0 var(--stroke)}.tag{font-size:19px}.check{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:3px 10px}.stack td::before{content:attr(data-l);display:block;font-weight:600;color:var(--leaf);font-size:13px}}
+@media(max-width:760px){.does{font-size:15px}.hg{grid-template-columns:minmax(0,1fr);gap:0}.ht{padding-bottom:4px}.hfig{min-height:0;margin-inline:calc(-1*max(4vw,16px))}.hfig img{position:static;width:100%;height:260px;object-fit:cover;object-position:right bottom}}
+@media(max-width:600px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pc{box-shadow:3px 3px 0 var(--stroke)}.tag{font-size:19px}.check{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:3px 10px}.stack td::before{content:attr(data-l);display:block;font-weight:600;color:var(--leaf);font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -204,8 +209,8 @@ footer.band{background:var(--sky);color:var(--ink);border-top:2.5px solid var(--
     <li>잎 상태를 고르면 <a href="#signs">과습인지 물 부족인지</a> 가려 줘요</li>
     <li>달력과 우리 집 환경 설정으로 물 주기를 맞춰요</li>
   </ul><div class="sum" id="sum"></div></div>
-  <div class="hfig"><svg id="heroSvg" viewBox="0 0 600 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg></div>
-</div><div class="planter" aria-hidden="true"></div></header>
+  <div class="hfig"><img src="img/hero.webp" alt="옥상 화분마다 커다란 열대 식물이 자라는 건물 일러스트" width="1400" height="933"></div>
+</div></header>
 
 <section class="band"><div class="wrap main">
   <div>
@@ -251,6 +256,8 @@ footer.band{background:var(--sky);color:var(--ink);border-top:2.5px solid var(--
   <p class="note" style="margin:0">약을 쓸 땐: 라벨의 희석 비율과 횟수 지키기 · 환기되는 곳에서 뿌리기 · 반려동물과 아이는 멀리</p>
   <div class="pests" id="pests"></div>
 </div></section>
+
+<section class="poster"><img src="img/street.webp" alt="건물 옥상 화분에서 열대 식물이 넘쳐 자라고 아래 길로 사람과 차가 지나가는 거리 일러스트" loading="lazy" width="1600" height="1067"></section>
 
 <footer class="band" style="padding-block:18px"><div class="wrap" id="foot">저장 방식을 확인하는 중…</div></footer>
 
@@ -492,27 +499,9 @@ function art(k,seed,c){
  const band=['#f2604b','#f39ab0','#8fd0f0','#f6d55c','#9fd84a'][hashN(seed)%5],PI='stroke="var(--stroke)" stroke-width="1.6" stroke-linejoin="round"';
  return `<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="62" cy="116" rx="30" ry="3" fill="var(--stroke)" opacity=".16"/>${g}<path d="M38 84H82L77 115H43Z" fill="var(--pot)" ${PI}/><path d="M40.2 95H79.8L78.9 102H41.1Z" fill="${band}" stroke="var(--stroke)" stroke-width="1.2"/><path d="M63 85H81L76.5 114H62Z" fill="#1c2a1f" opacity=".1"/><rect x="35" y="79" width="50" height="8" rx="2" fill="var(--pot)" ${PI}/></svg>`;
 }
-function hero(){
- let s=97;const r=()=>(s=s*16807%2147483647)/2147483647,K='#1c2a1f';
- const P=L=>`M0 0C${-.25*L} ${.15*L} ${-.62*L} ${.1*L} ${-.56*L} ${-.22*L}C${-.5*L} ${-.56*L} ${-.2*L} ${-.82*L} 0 ${-L}C${.2*L} ${-.82*L} ${.5*L} ${-.56*L} ${.56*L} ${-.22*L}C${.62*L} ${.1*L} ${.25*L} ${.15*L} 0 0Z`;
- const SC={lime:['#b5e04a','#f4fbd8',1],green:['#3fa34d','#c6eb8a',1],dark:['#1f7a3a','#8fd06a',1],cal:['#f2604b','#ffd0bf',1,'#c8e85a'],pink:['#c2e88a','#f2604b',2],beg:['#1f6b36',null,3]};
- const lf=(x,y,L,rot,k)=>{const [f,v,d,rim]=SC[k];let o=`<g transform="translate(${x} ${y}) rotate(${rot})">`;
-  if(rim)o+=`<path d="${P(L*1.1)}" transform="translate(0 ${L*.04})" fill="${rim}" stroke="${K}" stroke-width="2.4"/>`;
-  o+=`<path d="${P(L)}" fill="${f}" stroke="${K}" stroke-width="2.4" stroke-linejoin="round"/>`;
-  if(v){o+=`<path d="M0 -2V${-L*.93}" stroke="${v}" stroke-width="2.6" stroke-linecap="round"/>`;for(let i=1;i<=4;i++){const yy=-L*.2*i+L*.05,w=L*(.5-i*.07);o+=`<path d="M0 ${yy}Q${w*.5} ${yy-L*.06} ${w} ${yy-L*.16}M0 ${yy}Q${-w*.5} ${yy-L*.06} ${-w} ${yy-L*.16}" stroke="${v}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`}}
-  const n=d==3?26:d==2?14:10;
-  for(let i=0;i<n;i++){const u=(r()-.5)*.8*L,vv=-(.12+r()*.75)*L;if((u/(.5*L))**2+((vv+.5*L)/(.48*L))**2<.75)o+=`<circle cx="${u.toFixed(1)}" cy="${vv.toFixed(1)}" r="${(d==3?1.6+r()*1.6:1+r()*1.2).toFixed(1)}" fill="${d==2?'#f2604b':'#fff'}" opacity=".9"/>`}
-  return o+'</g>'};
- const st=(b,x,y)=>{const d=`M${b} 304Q${b+(x-b)*.25} ${(300+y)/2} ${x} ${y}`;return `<path d="${d}" stroke="${K}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#7cbf4a" stroke-width="3.6" fill="none" stroke-linecap="round"/>`};
- const cac=(x,w,top)=>{let o=`<rect x="${x}" y="${top}" width="${w}" height="${310-top}" rx="${w/2}" fill="#2f8f43" stroke="${K}" stroke-width="2.4"/><path d="M${x+w/2} ${top+8}V290" stroke="#1e6b36" stroke-width="2"/>`;for(let yy=top+12;yy<285;yy+=14)o+=`<circle cx="${x+w*.28}" cy="${yy}" r="1.8" fill="#f6d55c"/><circle cx="${x+w*.72}" cy="${yy+7}" r="1.8" fill="#f6d55c"/>`;return o};
- const PL=[[205,230,110,118,-14,'lime'],[340,350,80,112,16,'green'],[440,470,120,105,34,'dark'],[120,120,150,88,-38,'pink'],[290,300,180,96,-2,'cal'],[515,548,175,80,56,'pink'],[175,190,215,68,-55,'green'],[385,395,215,62,24,'lime']];
- let g=cac(18,32,140)+cac(58,26,190)+[[64,186],[74,193],[32,136]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#f2604b" stroke="${K}" stroke-width="1.8"/>`).join('');
- PL.forEach(p=>g+=st(p[0],p[1],p[2]));
- PL.forEach(p=>g+=lf(p[1],p[2],p[3],p[4],p[5]));
- [[560,262,46,70],[525,272,40,20],[594,242,42,110],[578,288,36,150]].forEach(([x,y,L,rt])=>g+=lf(x,y,L,rt,'beg'));
- return g;
-}
-$('#heroSvg').innerHTML=hero();
+// 생성 그림이 아직 없는 종류는 예전 SVG 그림으로 대신 보여 줘요
+const HAVE=new Set(['mon','vine','sword','zz','round','palm','tree']);
+const pic=(k,seed,c)=>HAVE.has(k)?`<img class="pic" src="img/k-${k}.webp" alt="" loading="lazy" decoding="async" width="480" height="480">`:`<span class="pic svgpic">${art(k,seed,c)}</span>`;
 function calc(p){
  const s=spOf(p),eff=effDays(s,p),last=p.log&&p.log.length?p.log[0]:p.created;
  let due=sod(last)+eff*DAY;if(p.snooze&&p.snooze>due)due=p.snooze;
@@ -528,7 +517,7 @@ function render(){
  const nNow=L.filter(x=>x.c.left<=0).length,nWeek=L.filter(x=>x.c.left>0&&x.c.left<=7).length;
  $('#sum').innerHTML=`<div class="pill ${nNow?'hot':''}"><b>${nNow}</b>오늘 물 줄 식물</div><div class="pill"><b>${nWeek}</b>이번 주 안에</div><div class="pill"><b>${L.length}</b>선반 위 식물</div>`;
  $('#exb').innerHTML=!plants.length&&mode!=='wait'?'<div class="exb">아래는 예시 식물이에요. ‘식물 추가’로 내 식물을 올리면 예시는 사라져요.</div>':'';
- $('#shelf').innerHTML=L.length?L.map(({p,c})=>`<div class="pc ${c.cls} ${p.id===sel?'sel':''}" data-id="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(p.name||c.s.n)} 자세히 보기"><div class="pa">${art(c.s.k,p.id,c.s.c)}</div><div><div class="tag">${esc(p.name||c.s.n)}</div><div class="sp">${esc(c.s.n)} · ${c.eff}일 간격</div></div><div class="gauge" title="흙 수분 예상"><i style="width:${Math.round(c.frac*100)}%"></i></div><div class="st"><span>${label(c)}</span><span style="font-weight:400;color:var(--muted)">${short(c.due)}</span></div><button class="w" data-w="${esc(p.id)}">물 줬어요</button></div>`).join(''):'<div class="empty">불러오는 중…</div>';
+ $('#shelf').innerHTML=L.length?L.map(({p,c})=>`<div class="pc ${c.cls} ${p.id===sel?'sel':''}" data-id="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(p.name||c.s.n)} 자세히 보기"><div class="pa">${pic(c.s.k,p.id,c.s.c)}</div><div><div class="tag">${esc(p.name||c.s.n)}</div><div class="sp">${esc(c.s.n)} · ${c.eff}일 간격</div></div><div class="gauge" title="흙 수분 예상"><i style="width:${Math.round(c.frac*100)}%"></i></div><div class="st"><span>${label(c)}</span><span style="font-weight:400;color:var(--muted)">${short(c.due)}</span></div><button class="w" data-w="${esc(p.id)}">물 줬어요</button></div>`).join(''):'<div class="empty">불러오는 중…</div>';
  renderDet(L.find(x=>x.p.id===sel));
  renderPests();
  renderEnv();
@@ -602,7 +591,7 @@ $('#calD').onclick=e=>{const b=e.target.closest('[data-tg]');if(!b)return;const 
 function renderDet(x){
  const el=$('#det');if(!x){el.innerHTML='<p class="note">식물을 추가하면 여기에 돌봄 안내가 나와요.</p>';return}
  const {p,c}=x,s=c.s,f=sf(s);el.className=c.cls;
- el.innerHTML=`<div class="ah">${art(s.k,p.id,s.c)}<div><h3>${esc(p.name||s.n)}</h3><div class="sp">${esc(s.n)} · <i>${esc(s.l)}</i></div></div></div>
+ el.innerHTML=`<div class="ah">${pic(s.k,p.id,s.c)}<div><h3>${esc(p.name||s.n)}</h3><div class="sp">${esc(s.n)} · <i>${esc(s.l)}</i></div></div></div>
  <div class="due"><b>${c.left<=0?(c.left<0?`물 줄 날이 ${-c.left}일 지났어요`:'오늘 물 줄 차례예요'):`${fmt(c.due)}에 물 주기`}</b>마지막으로 준 날 ${fmt(c.last)}<br>지금 간격 ${c.eff}일${f!==1||hf()!==1?` (기본 ${p.base}일${f!==1?` × 계절 ${f}`:''}${hf()!==1?` × 우리 집 ${hf()}`:''})`:''}</div>
  <div class="acts"><button class="pri" data-w="${esc(p.id)}">물 줬어요</button><button data-z="${esc(p.id)}">흙이 아직 촉촉해요 · 2일 미루기</button></div>
  <dl class="care"><dt>빛</dt><dd>${s.light}</dd><dt>온도</dt><dd>${s.temp}</dd><dt>습도</dt><dd>${s.hum}</dd><dt>흙</dt><dd>${s.soil}</dd><dt>물 주는 법</dt><dd>${s.water}</dd><dt>습성</dt><dd>${s.habit}</dd><dt>이럴 땐</dt><dd>${s.warn}</dd><dt>반려동물</dt><dd class="${s.safe?'':'bad'}">${s.pet}</dd><dt>해충</dt><dd>${s.p.map(k=>`<a href="#pest-${k}">${PE[k].n}</a>`).join(', ')}. 잎 뒷면과 잎겨드랑이를 주 1회 살펴보세요.</dd></dl>
@@ -648,7 +637,7 @@ function renderPick(){
  $('#tabF').setAttribute('aria-pressed',!q&&tab==='feat');$('#tabA').setAttribute('aria-pressed',!q&&tab==='all');
  $('#cnt').textContent=q?`검색 결과 ${keys.length}종 (전체 ${ALLK.length}종 중)`:tab==='feat'?`많이 키우는 ${FEAT.length}종`:`전체 ${ALLK.length}종, 가나다순`;
  const raw=$('#q').value.trim();
- $('#pick').innerHTML=keys.map(k=>{const s=S(k);return `<button type="button" data-p="${k}" aria-pressed="${k===picked}">${art(s.k,k,s.c)}${s.n}</button>`}).join('')+(q?`${keys.length?'':'<p class="note" style="grid-column:1/-1;margin:0">찾는 식물이 목록에 없어요. 아래에서 직접 추가할 수 있어요.</p>'}<button type="button" class="own" data-p="custom" aria-pressed="${picked==='custom'}">‘${esc(raw)}’ 직접 추가하기</button>`:'');
+ $('#pick').innerHTML=keys.map(k=>{const s=S(k);return `<button type="button" data-p="${k}" aria-pressed="${k===picked}">${pic(s.k,k,s.c)}${s.n}</button>`}).join('')+(q?`${keys.length?'':'<p class="note" style="grid-column:1/-1;margin:0">찾는 식물이 목록에 없어요. 아래에서 직접 추가할 수 있어요.</p>'}<button type="button" class="own" data-p="custom" aria-pressed="${picked==='custom'}">‘${esc(raw)}’ 직접 추가하기</button>`:'');
  $('#custom').hidden=picked!=='custom';
  if(picked==='custom'){const g=G[$('#cg').value]||G.tropical;$('#pickNote').textContent=`${g.label} 유형으로 기본 ${g.d}일 간격 · ${g.water}`}
  else{const s=S(picked);$('#pickNote').textContent=`${s.n}: 기본 ${s.d}일 간격 · ${s.water}`}
