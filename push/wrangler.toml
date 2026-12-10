@@ -1,0 +1,10 @@
+name = "plant-shelf-push"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[[kv_namespaces]]
+binding = "SUBS"
+id = "d3fba793569b45ccb588ddab47bd29ee"

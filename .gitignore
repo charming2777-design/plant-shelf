@@ -2,3 +2,7 @@ Thumbs.db
 desktop.ini
 .DS_Store
 .omc/
+
+push/.dev.vars
+push/.wrangler/
+push/node_modules/

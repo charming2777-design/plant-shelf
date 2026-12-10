@@ -134,6 +134,7 @@ dialog form{padding:20px;display:grid;gap:12px}
 .pick button[aria-pressed=true]{border:2px solid var(--stroke);background:var(--selBg);font-weight:600;box-shadow:3px 3px 0 var(--stroke)}
 dialog.setd{width:min(760px,calc(100vw - 24px))}
 .setw{padding:20px;display:grid;gap:14px}
+.pushBox{border:2px solid var(--stroke);border-radius:14px;padding:14px;background:var(--card)}.pushRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pushRow .sw{display:flex;gap:8px;align-items:center;font-weight:600;flex:1 0 100%;min-height:36px;color:var(--ink)}.pushRow .sw input[type=checkbox]{display:inline-block;flex:none;width:22px;min-width:22px;height:22px;min-height:0;margin:0;padding:0;accent-color:var(--ink)}.pushRow select{width:auto;flex:1 1 130px}.pushRow button{flex:none}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .seg{border:0;padding:0;margin:0 0 14px;min-width:0}
 .seg legend{font-weight:600;margin-bottom:6px;padding:0}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
@@ -310,6 +311,8 @@ footer.band{background:var(--sky);color:var(--ink);border-top:2.5px solid var(--
 
 <dialog id="set" class="setd" aria-labelledby="setT"><div class="setw">
   <div class="nameRow"><label for="setN">부르는 이름</label><input id="setN" maxlength="10" placeholder="예: 유라" autocomplete="nickname"><span class="note" style="margin:0">비워 두면 ‘내 식물 선반’으로 보여요.</span></div>
+  <div class="pushBox"><h3>물 주는 날 알림</h3><p class="note" id="pushNote" style="margin:6px 0 10px">물 줄 식물이 있는 날, 정한 시각에 휴대폰으로 알려 드려요.</p>
+   <div class="pushRow"><label class="sw"><input type="checkbox" id="pushOn"> 알림 받기</label><label for="pushT" class="vh">알림 시각</label><select id="pushT"></select><button type="button" id="pushTest">시험 알림</button></div></div>
   <div><h3 id="setT">우리 집 환경</h3><p class="note" style="margin:6px 0 0">집 환경을 고르면 모든 식물의 물 주기 간격에 보정값이 곱해져요. 식물마다 정한 기본 간격은 그대로예요. 고르는 즉시 저장돼요.</p></div>
   <div id="setG"></div>
   <div class="prev" id="setP"></div>
@@ -749,6 +752,7 @@ const label=c=>c.left<0?`${-c.left}일 지남`:c.left===0?'오늘 물 주기':c.
 function examples(){const n=Date.now();return [['monstera','거실 몬몬이',8],['pothos','책상 스킨',3],['sansevieria','현관 스투키',12],['calathea','욕실 앞 칼라',5]].map(([sp,name,ago],i)=>({id:'ex'+i,ex:1,sp,name,base:SP[sp].d,log:[n-ago*DAY],created:n-40*DAY,snooze:0}))}
 function list(){return plants.length?plants:(mode==='wait'?[]:exCur())}
 function render(){
+ if(window.pushLater)window.pushLater();
  const L=list().map(p=>({p,c:calc(p)})).sort((a,b)=>a.c.left-b.c.left);
  if(!sel||!L.find(x=>x.p.id===sel))sel=L[0]?L[0].p.id:null;
  const nNow=L.filter(x=>x.c.left<=0).length,nWeek=L.filter(x=>x.c.left>0&&x.c.left<=7).length;
@@ -769,7 +773,7 @@ function renderEnv(){
  const ch=Object.keys(ENV).filter(k=>home[k]!==HDEF[k]).map(k=>`${ENV[k].label} ${optOf(k)[1]}`),f=hf();
  $('#envL').innerHTML=`<span>${ch.length?`우리 집: ${ch.join(' · ')} → 물 주기 간격 ×${f}, ${fWord(f)}`:'우리 집 환경을 설정하면 물 주기 간격이 집에 맞춰져요.'}</span><button type="button" data-openset>${ch.length?'바꾸기':'설정하기'}</button>`;
 }
-function renderSet(){
+function renderSet(){renderPush();
  $('#setG').innerHTML=Object.entries(ENV).map(([k,e])=>`<fieldset class="seg"><legend>${e.label}</legend><div class="opts">${e.opts.map(o=>`<button type="button" data-hk="${k}" data-hv="${o[0]}" aria-pressed="${home[k]===o[0]}">${o[1]}<small>${o[2]}</small></button>`).join('')}</div></fieldset>`).join('');
  const f=hf(),L=list().slice(0,5);
  $('#setP').innerHTML=`<b class="big">×${f}</b>${fWord(f)}${L.length?`<ul>${L.map(p=>{const s=spOf(p);return `<li>${esc(nameOf(p))}: ${isHydro(p,s)?`수경 · ${effDays(s,p)}일마다 물 갈기`:`기본 ${p.base}일 → 지금 ${effDays(s,p)}일마다`}</li>`}).join('')}</ul>`:''}<p class="note" style="margin:6px 0 0">보정은 대략적인 값이에요. 물 주기 전에 흙을 만져 보는 습관이 가장 정확해요.</p>`;
@@ -780,6 +784,35 @@ try{applyHome(JSON.parse(localStorage.getItem(LH)||'null'))}catch(e){}
 document.addEventListener('click',e=>{if(e.target.closest('[data-openset]')){renderSet();$('#set').showModal()}});
 $('#setBtn').onclick=()=>{renderSet();$('#set').showModal()};
 $('#setX').onclick=()=>$('#set').close();
+// ── 물 주는 날 알림 (웹 푸시: push/worker.js 서버가 정한 시각에 보내요)
+const PUSH_API='https://plant-shelf-push.my-plant-shelf.workers.dev',VAPID='BHCsbxFUcExchin6RSRlWxaXXfzvXlds7n_dmxqku6gIjL4PxPe9pJeYQDNYUWimG7AyNVCTsL40IsBVUbCG33U',LP='plant-shelf-push';
+const pushOK='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+let pushCfg=(()=>{try{return JSON.parse(localStorage.getItem(LP))||{}}catch(e){return {}}})(),pst;
+const savePush=()=>{try{localStorage.setItem(LP,JSON.stringify(pushCfg))}catch(e){}};
+const pushTime=()=>pushCfg.time||'08:00';
+const tmLabel=t=>{const [hh,mm]=t.split(':').map(Number);return (hh<12?'오전 ':'오후 ')+((hh%12)||12)+'시'+(mm?' 30분':'')};
+const pushItems=()=>plants.map(p=>{const c=calc(p);return {d:ymd(c.due),n:shortN(p),h:isHydro(p,c.s)?1:0}});
+const b64u2a=s=>{const b=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+const pushPost=(path,body)=>fetch(PUSH_API+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+async function pushSub(){const r=await navigator.serviceWorker.ready;return r.pushManager.getSubscription()}
+async function pushSync(force){if(!pushCfg.on||!pushOK||mode==='wait')return;const sub=await pushSub();if(!sub){pushCfg.on=false;savePush();return}
+ const body={sub:sub.toJSON(),tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Seoul',time:pushTime(),items:pushItems()},k=JSON.stringify(body);
+ if(!force&&k===pushCfg.sent)return;await pushPost('/sub',body);pushCfg.sent=k;savePush()}
+const pushLater=()=>{clearTimeout(pst);pst=setTimeout(()=>pushSync().catch(()=>{}),1500)};window.pushLater=pushLater;pushLater();
+function renderPush(){const on=!!pushCfg.on;$('#pushOn').checked=on;$('#pushT').disabled=!on;$('#pushTest').disabled=!on;
+ if(!$('#pushT').options.length){let o='';for(let m=5*60;m<=23*60;m+=30){const t=String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');o+=`<option value="${t}">${tmLabel(t)}</option>`}$('#pushT').innerHTML=o}
+ $('#pushT').value=pushTime();
+ $('#pushNote').textContent=!pushOK?'이 브라우저는 알림을 지원하지 않아요. 안드로이드 크롬에서 열어 주세요.':Notification.permission==='denied'?'알림이 차단돼 있어요. 휴대폰 설정 → 앱 → 크롬(또는 내 식물 선반) → 알림에서 허용해 주세요.':on?`물 줄 식물이 있는 날 ${tmLabel(pushTime())}에 알려 드려요. 물을 줄 때까지 매일 알려요.`:'물 줄 식물이 있는 날, 정한 시각에 휴대폰으로 알려 드려요.'}
+$('#pushOn').onchange=async e=>{const want=e.target.checked;e.target.disabled=true;try{
+ if(want){if(!pushOK)throw new Error('지원 안 함');if(await Notification.requestPermission()!=='granted'){toast('알림을 허용해야 받을 수 있어요');throw 0}
+  const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u2a(VAPID)});
+  pushCfg.on=true;await pushSync(true);toast(`매일 ${tmLabel(pushTime())}에 물 줄 식물을 알려 드릴게요`)}
+ else{pushCfg.on=false;pushCfg.sent='';const sub=await pushSub();if(sub){await pushPost('/unsub',{sub:sub.toJSON()}).catch(()=>{});await sub.unsubscribe().catch(()=>{})}toast('물 주는 날 알림을 껐어요')}
+}catch(err){pushCfg.on=false;if(err)toast('알림을 켜지 못했어요. 잠시 후 다시 해 주세요')}finally{e.target.disabled=false;savePush();renderPush()}};
+$('#pushT').onchange=e=>{pushCfg.time=e.target.value;savePush();renderPush();pushSync(true).then(()=>toast(`알림 시각을 ${tmLabel(pushTime())}로 바꿨어요`)).catch(()=>toast('알림 시각을 저장하지 못했어요'))};
+$('#pushTest').onclick=async()=>{try{await pushSync(true);const sub=await pushSub();await pushPost('/test',{sub:sub.toJSON()});toast('시험 알림을 보냈어요. 몇 초 안에 도착해요')}catch(e){toast('시험 알림을 보내지 못했어요')}};
+const clearBadge=()=>{if(navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{})};clearBadge();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){clearBadge();pushLater()}});
 $('#setR').onclick=()=>{home={...HDEF};saveHome();render();toast('환경 설정을 기본값으로 되돌렸어요.')};
 $('#setG').onclick=e=>{const b=e.target.closest('[data-hk]');if(!b)return;home={...home,[b.dataset.hk]:b.dataset.hv};saveHome();render()};
 // calendar
