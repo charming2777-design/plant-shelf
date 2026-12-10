@@ -61,7 +61,7 @@ button:hover{box-shadow:2px 2px 0 var(--stroke)}
 button:active{transform:translate(1px,1px);box-shadow:none}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--water);outline-offset:2px}
 button.pri{background:var(--water);border-color:var(--stroke);color:#fff;font-weight:600}
-input,select{font:inherit;font-size:16px;min-height:44px;border:2px solid var(--stroke);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink);width:100%}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;border:2px solid var(--stroke);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink);width:100%}
 .main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;align-items:start}
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
 .note{font-size:14px;color:var(--muted);margin:0 0 12px}
@@ -98,6 +98,7 @@ aside{background:var(--card);border:2px solid var(--stroke);border-radius:20px;p
 .log li{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:3px 10px;white-space:nowrap}
 .ed{display:grid;gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
 .ed label{font-size:14px;font-weight:600}
+textarea{min-height:76px;padding:8px 12px;resize:vertical;line-height:1.5;display:block}
 input[type=range]{accent-color:var(--water);padding:0;border:0}
 .diag{background:var(--band);color:var(--bandInk)}
 .dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:18px}
@@ -181,6 +182,8 @@ dialog.cald{width:min(900px,calc(100vw - 24px))}
 @media(max-width:600px){.calw{padding:14px}.calh h3{font-size:22px;min-width:6em}.cd{min-height:54px;padding:3px}.evs{flex-direction:row;flex-wrap:wrap}.ev{font-size:0;width:8px;height:8px;padding:0;border-radius:50%}.ev.done{background:var(--water)}.ev.due{background:var(--warn)}.more{font-size:0}.dr{grid-template-columns:minmax(0,1fr) auto}.dr .lb{grid-column:1/-1;grid-row:2}}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .tabs button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff;font-weight:600}
+.pick .fm{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.pick .fh{grid-column:1/-1;margin:8px 0 0;font-weight:700;font-size:14px;border-bottom:1.5px solid var(--line);padding-bottom:4px}
 .pick .own{grid-column:1/-1;flex-direction:row;justify-content:center;min-height:48px;border-style:dashed;font-weight:600}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .dbar{display:none}
@@ -206,6 +209,9 @@ footer.band{background:var(--sky);color:var(--ink);border-top:2.5px solid var(--
 .pe p{margin:6px 0}
 .pe b.k{color:var(--leaf)}
 .pe ol{margin:4px 0 6px;padding-inline-start:1.2em}
+#detPest .pe{margin:4px 0 14px;box-shadow:3px 3px 0 var(--stroke)}
+#detPest .pclose{margin-top:10px;width:100%}
+#det a[aria-expanded=true]{background:var(--warnBg);border-radius:6px}
 .pe .mine{background:var(--warnBg);border-radius:10px;padding:6px 10px;margin-top:8px;font-size:14px}
 .care a{color:var(--water);font-weight:600}
 @media(max-width:900px){.main,.dg{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}.pests{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -271,7 +277,7 @@ footer.band{background:var(--sky);color:var(--ink);border-top:2.5px solid var(--
 <dialog id="dlg"><form method="dialog" id="addForm">
   <h3>어떤 식물인가요?</h3>
   <input id="q" type="search" placeholder="이름으로 찾기 (예: 프라이덱, 버킨, 율마)" autocomplete="off">
-  <div class="tabs" role="group" aria-label="보기"><button type="button" id="tabF" aria-pressed="true">기본 식물</button><button type="button" id="tabA" aria-pressed="false">전체 보기</button><span class="note" id="cnt" style="margin:0"></span></div>
+  <div class="tabs" role="group" aria-label="보기"><button type="button" id="tabF" aria-pressed="true">기본 식물</button><button type="button" id="tabA" aria-pressed="false">전체 보기</button><button type="button" id="tabM" aria-pressed="false">과별 보기</button><span class="note" id="cnt" style="margin:0"></span></div>
   <div class="pick" id="pick"></div>
   <div id="custom" hidden class="row">
     <div><label for="cn" style="font-size:14px;font-weight:600">식물 이름</label><input id="cn" maxlength="30" placeholder="예: 몬스테라 타이컨스텔레이션"></div>
@@ -339,7 +345,7 @@ const G={
  sun:{label:'햇빛 좋아하는 나무·허브',k:'tree',d:5,light:'하루 6시간 이상 직사광. 실내라면 가장 밝은 남향 창가.',temp:'15~30℃',hum:'건조에 강하고 통풍이 꼭 필요해요.',soil:'배양토 5 : 마사토 3 : 펄라이트 2.',water:'겉흙이 마르면 흠뻑.',p:['aphid','mite','scale'],warn:'실내에서 시들면 대부분 빛과 통풍 부족이에요.'},
  fern:{label:'고사리류',k:'palm',d:4,light:'반그늘. 직사광은 피해요.',temp:'16~25℃',hum:'60% 이상. 자주 분무해 주세요.',soil:'배양토 7 : 펄라이트 2 : 피트모스 1. 촉촉하게.',water:'겉흙이 살짝 마르면 바로. 흙을 말리면 잎이 바스러져요.',p:['mealy','scale'],warn:'잎이 바삭하게 마르면 물이나 습도 부족이에요.'},
  orchid:{label:'난·착생식물',k:'orchid',d:8,light:'밝은 간접광. 동쪽 창가가 좋아요.',temp:'18~28℃',hum:'50~70%.',soil:'흙 대신 바크나 수태에 심어요.',water:'뿌리가 은회색으로 변하고 바크가 마르면 화분째 물에 15~20분 담가요.',p:['mealy','scale'],warn:'뿌리가 갈색으로 물러지면 과습이에요.'},
- flower:{label:'꽃 피는 실내식물',k:'flower',d:6,light:'밝은 간접광. 빛이 부족하면 꽃이 안 펴요.',temp:'16~25℃',hum:'보통.',soil:'배양토 7 : 펄라이트 3.',water:'겉흙이 마르면 흙에만. 잎과 꽃에 물이 닿지 않게.',p:['aphid','mite','gnat'],warn:'꽃봉오리가 떨어지면 자리 이동이나 온도 변화 때문인 경우가 많아요.'}
+ flower:{label:'꽃 피는 실내식물',k:'pep',d:6,light:'밝은 간접광. 빛이 부족하면 꽃이 안 펴요.',temp:'16~25℃',hum:'보통.',soil:'배양토 7 : 펄라이트 3.',water:'겉흙이 마르면 흙에만. 잎과 꽃에 물이 닿지 않게.',p:['aphid','mite','gnat'],warn:'꽃봉오리가 떨어지면 자리 이동이나 온도 변화 때문인 경우가 많아요.'}
 };
 const TOX='반려동물에게 유독해요(옥살산칼슘).',UNK='독성 자료가 많지 않아요. 먹지 않게 주의하세요.',OK='반려동물에게 안전한 편이에요.';
 Object.assign(SP,{
@@ -407,8 +413,140 @@ Object.assign(SP,{
  cyclamen:{n:'시클라멘',a:'시클라멘,씨클라멘',l:'Cyclamen persicum',g:'flower',c:['#3a6a40','#2a4a2e','#9ab8a0','#e0407a'],d:5,temp:'10~18℃. 서늘해야 꽃이 오래가요.',water:'알뿌리 위에 물이 닿지 않게 받침으로 주세요.',habit:'겨울에 피는 꽃. 여름엔 잎이 지며 쉬어요.',pet:'반려동물에게 유독해요(특히 알뿌리).',safe:0},
  geranium:{n:'제라늄',a:'제라늄,펠라고늄,제라니움',l:'Pelargonium spp.',g:'sun',k:'flower',c:['#4f8a3f','#2e6a2a','#7ab060','#e0403a'],d:5,water:'겉흙이 충분히 마르면.',habit:'햇빛만 많으면 사계절 꽃이 펴요. 시든 꽃은 바로 따 주세요.',pet:'반려동물에게 유독해요.',safe:0}
 });
+Object.assign(SP,{
+ zebrina:{n:'제브리나',a:'제브리나,얼룩자주달개비,달개비,트라데스칸티아,인치플랜트',l:'Tradescantia zebrina',f:'닭의장풀과',g:'tropical',k:'vine',d:6,habit:'보라 잎에 은빛 줄무늬. 빨리 자라 늘어지고, 잘라 꽂으면 금방 뿌리가 나요.',warn:'줄기만 길고 잎 사이가 벌어지면 빛 부족이에요. 순을 잘라 다시 꽂아 풍성하게 만들어요.',pet:'반려동물 피부에 자극을 줄 수 있어요.',safe:0},
+ nanouk:{n:'트라데스칸티아 나눅',a:'나눅,난욱,핑크달개비,달개비,트라데스칸티아,알비플로라',l:'Tradescantia albiflora ‘Nanouk’',f:'닭의장풀과',g:'tropical',k:'vine',d:6,habit:'분홍·초록·크림 줄무늬 잎. 처음엔 위로 자라다가 길어지면 늘어져요.',warn:'잎에 물이 고이면 무르기 쉬워요. 흙에만 주세요.',pet:'반려동물 피부에 자극을 줄 수 있어요.',safe:0},
+ fluminensis:{n:'트라데스칸티아 플루미넨시스',a:'퀵실버,트리컬러,흰줄달개비,달개비,트라데스칸티아,플루미넨시스,라벤더달개비',l:'Tradescantia fluminensis',f:'닭의장풀과',g:'tropical',k:'vine',d:5,habit:'작고 얇은 잎이 촘촘하게 늘어져요. 퀵실버(흰 줄무늬), 트리컬러(분홍 무늬) 같은 품종이 있어요.',pet:'반려동물 피부에 자극을 줄 수 있어요.',safe:0},
+ pallida:{n:'보라달개비 (퍼플하트)',a:'퍼플하트,세토크레아,보라달개비,달개비,팔리다,자주달개비',l:'Tradescantia pallida ‘Purpurea’',f:'닭의장풀과',g:'sun',k:'vine',d:5,light:'직사광이 많을수록 보라색이 진해져요.',habit:'진한 보라색 긴 잎에 분홍 꽃. 햇빛이 부족하면 초록빛이 돌아요.',pet:'반려동물 피부에 자극을 줄 수 있어요.',safe:0},
+ sillamontana:{n:'화이트벨벳',a:'화이트벨벳,실라몬타나,솜털달개비,달개비,트라데스칸티아',l:'Tradescantia sillamontana',f:'닭의장풀과',g:'dry',k:'pep',d:10,light:'밝은 빛. 직사광에도 강해요.',habit:'잎과 줄기가 흰 솜털로 덮여 있어요. 다른 달개비보다 건조하게 키워요.',warn:'잎에 물을 뿌리지 마세요. 털 사이에 물이 남아 무를 수 있어요.',pet:'반려동물 피부에 자극을 줄 수 있어요.',safe:0},
+ spathacea:{n:'자주만년청',a:'자주만년청,로에오,레오,스파타세아,모세인더크레이들,달개비',l:'Tradescantia spathacea',f:'닭의장풀과',g:'tropical',k:'sword',d:8,habit:'칼 모양 잎 앞면은 초록, 뒷면은 보라색. 잎 사이에 작은 흰 꽃이 조개껍데기 같은 포에 싸여 펴요.',pet:'반려동물 피부에 자극을 줄 수 있어요.',safe:0},
+ ohiensis:{n:'자주달개비',a:'자주달개비,달개비,양달개비,트라데스칸티아',l:'Tradescantia ohiensis',f:'닭의장풀과',g:'sun',k:'grass',d:5,habit:'가는 잎이 모여 나고 봄~초여름에 보라 꽃이 펴요. 꽃은 아침에 피고 오후에 져요. 베란다·화단에서 잘 커요.',pet:'반려동물 피부에 자극을 줄 수 있어요.',safe:0},
+ commelina:{n:'닭의장풀 (달개비)',a:'달개비,닭의장풀,닭의밑씻개,콤멜리나',l:'Commelina communis',f:'닭의장풀과',g:'sun',k:'grass',d:4,habit:'길가에서 흔히 보는 한해살이풀. 파란 꽃잎 두 장이 귀처럼 펴요. 화분에서는 씨가 떨어져 이듬해 다시 나요.',pet:UNK,safe:0},
+ callisia:{n:'칼리시아 레펜스',a:'칼리시아,터틀,핑크레이디,비스킷,레펜스,달개비',l:'Callisia repens',f:'닭의장풀과',g:'tropical',k:'vine',d:5,habit:'아주 작은 잎이 빽빽하게 덮이며 늘어져요. 빛을 많이 받으면 잎 뒷면이 보랏빛으로 물들어요.',pet:'반려동물 피부에 자극을 줄 수 있어요.',safe:0},
+ gibasis:{n:'기바시스 (브라이달베일)',a:'기바시스,브라이달베일,웨딩베일,타히티안브라이달베일,달개비',l:'Gibasis pellucida',f:'닭의장풀과',g:'tropical',k:'vine',d:5,habit:'가는 줄기에 작은 흰 꽃이 면사포처럼 흩어져 펴요. 걸이 화분에 어울려요.',pet:UNK,safe:0},
+
+ hobbit:{n:'크라슐라 호빗',a:'호빗,크라슐라,염자,호빗염자',l:'Crassula ovata ‘Hobbit’',f:'돌나물과',g:'succ',k:'round',d:14,habit:'염자 품종으로, 잎이 안쪽으로 말려 숟가락처럼 보여요. 빛을 많이 받으면 잎 끝이 붉어져요.',warn:'잎이 쭈글하면 물 줄 때, 투명하고 물렁하면 과습이에요.',pet:'반려동물에게 유독해요.',safe:0},
+ gollum:{n:'우주목 (골룸)',a:'우주목,골룸,크라슐라,염자,트럼펫염자',l:'Crassula ovata ‘Gollum’',f:'돌나물과',g:'succ',k:'round',d:14,habit:'잎이 대롱처럼 말려 끝이 빨판처럼 오목해요. 나무처럼 줄기가 굵어져요.',pet:'반려동물에게 유독해요.',safe:0},
+ hummel:{n:'황금염자',a:'황금염자,화월,크라슐라,훔멜선셋,염자',l:'Crassula ovata ‘Hummel’s Sunset’',f:'돌나물과',g:'succ',k:'round',d:14,habit:'노란 무늬 잎이 햇빛을 받으면 주황·빨강으로 물들어요.',pet:'반려동물에게 유독해요.',safe:0},
+ perforata:{n:'남십자성',a:'남십자성,크라슐라,페르포라타,목걸이크라슐라',l:'Crassula perforata',f:'돌나물과',g:'succ',k:'succ',d:12,habit:'세모난 잎이 줄기를 꿰듯 겹겹이 쌓여 올라가요. 잎 가장자리가 붉게 물들어요.',pet:UNK,safe:0},
+ morganianum:{n:'세덤 모르가니아눔',a:'당나귀꼬리,세덤,모르가니아눔,버로우테일',l:'Sedum morganianum',f:'돌나물과',g:'succ',k:'vine',d:12,habit:'통통한 잎이 꼬리처럼 길게 늘어져요. 잎이 잘 떨어지니 자리를 자주 옮기지 마세요. 떨어진 잎도 흙 위에 두면 뿌리가 나요.',pet:OK,safe:1},
+ rubrotinctum:{n:'홍옥',a:'홍옥,오로라,젤리빈,세덤,루브로틴크툼',l:'Sedum rubrotinctum',f:'돌나물과',g:'succ',k:'succ',d:12,habit:'젤리빈 같은 통통한 잎. 햇빛과 일교차가 크면 잎 끝이 빨갛게 물들어요. 분홍 무늬 품종은 오로라예요.',pet:UNK,safe:0},
+ sarmentosum:{n:'돌나물',a:'돌나물,돈나물,세덤',l:'Sedum sarmentosum',f:'돌나물과',g:'sun',k:'succ',d:5,habit:'땅을 기며 퍼지는 우리나라 자생 다육. 봄에 노란 별 모양 꽃이 펴요. 어린순은 나물로 먹어요.',pet:UNK,safe:0},
+ tomentosa:{n:'월토이',a:'월토이,토끼귀,팬더플랜트,칼랑코에,토멘토사',l:'Kalanchoe tomentosa',f:'돌나물과',g:'succ',k:'succ',d:14,habit:'솜털로 덮인 잎 끝에 갈색 점이 있어 토끼 귀 같아요.',warn:'잎에 물이 닿지 않게 흙에만 주세요.',pet:'반려동물에게 유독해요.',safe:0},
+ luciae:{n:'당인',a:'당인,플랩잭,패들플랜트,칼랑코에,루시아에,티르시플로라',l:'Kalanchoe luciae',f:'돌나물과',g:'succ',k:'succ',d:14,habit:'동전처럼 납작하고 둥근 잎이 겹겹이 나요. 햇빛을 받으면 가장자리가 빨갛게 물들어요.',pet:'반려동물에게 유독해요.',safe:0},
+ daigremontiana:{n:'천손초',a:'천손초,칼랑코에,다이그레몬티아나,브리오필룸',l:'Kalanchoe daigremontiana',f:'돌나물과',g:'succ',k:'sword',d:12,habit:'잎 가장자리에 작은 새끼 식물이 줄지어 생겨 떨어지면 바로 자라요. 번식력이 아주 강해요.',pet:'반려동물에게 매우 유독해요(심장 독성).',safe:0},
+ beharensis:{n:'선녀무',a:'선녀무,칼랑코에,베하렌시스',l:'Kalanchoe beharensis',f:'돌나물과',g:'succ',k:'paddle',d:14,habit:'큰 세모 잎이 갈색 솜털로 덮여 벨벳 같아요. 나무처럼 크게 자라요.',pet:'반려동물에게 유독해요.',safe:0},
+ calandiva:{n:'칼란디바 (겹꽃 칼랑코에)',a:'칼란디바,겹꽃칼랑코에,퀸로즈,칼랑코에,칼란코에',l:'Kalanchoe blossfeldiana ‘Calandiva’',f:'돌나물과',g:'succ',k:'pep',d:10,light:'밝은 빛, 직사광도 좋아요.',habit:'장미처럼 겹으로 피는 칼랑코에예요. 밤이 길어지는 가을에 꽃눈이 생겨 겨울~봄에 펴요.',warn:'다시 꽃을 보려면 9월부터 6주쯤 밤에 빛을 가려 하루 14시간 어둡게 해 주세요.',pet:'반려동물에게 유독해요.',safe:0},
+ cotyledon:{n:'웅동자',a:'웅동자,곰발,곰발바닥,베어스포,코틸레돈',l:'Cotyledon tomentosa',f:'돌나물과',g:'succ',k:'succ',d:14,habit:'솜털 덮인 통통한 잎 끝에 빨간 톱니가 있어 곰 발바닥 같아요. 여름 더위와 습기에 약해요.',warn:'한여름엔 물을 줄이고 바람이 잘 통하는 곳에 두세요.',pet:'반려동물에게 유독해요.',safe:0},
+ aeonium:{n:'흑법사',a:'흑법사,에오니움,아에오니움,쯔바르트코프',l:'Aeonium arboreum ‘Zwartkop’',f:'돌나물과',g:'succ',k:'succ',d:12,habit:'검붉은 잎이 꽃처럼 모여 줄기 끝에 달려요. 서늘한 계절에 자라고 한여름엔 쉬어요(겨울형).',warn:'여름에 잎이 오므라드는 건 휴면이에요. 이때는 물을 줄여요.',pet:UNK,safe:0},
+ sempervivum:{n:'셈퍼비붐',a:'셈퍼비붐,셈페르비붐,바위연꽃,하우스릭,거미줄바위솔',l:'Sempervivum spp.',f:'돌나물과',g:'sun',k:'succ',d:10,temp:'추위에 아주 강해 베란다·실외에서 겨울을 나요.',habit:'장미 모양 잎이 모여 나고 옆으로 새끼를 많이 쳐요. 꽃이 핀 포기는 죽고 새끼가 이어 자라요.',pet:OK,safe:1},
+ orostachys:{n:'바위솔',a:'바위솔,와송,오로스타키스,와송다육',l:'Orostachys japonica',f:'돌나물과',g:'sun',k:'succ',d:10,temp:'추위에 강해 실외에서 겨울을 나요.',habit:'우리나라 자생 다육으로 지붕 기와 위에서도 자라요. 가을에 꽃대가 탑처럼 올라오고 꽃이 핀 뒤 그 포기는 죽어요.',pet:UNK,safe:0},
+ pachyphytum:{n:'성미인',a:'성미인,파키피툼,오비페룸,문스톤',l:'Pachyphytum oviferum',f:'돌나물과',g:'succ',k:'succ',d:14,habit:'하얀 가루가 덮인 조약돌 같은 잎. 만지면 가루가 지워지니 손대지 않는 게 좋아요.',pet:UNK,safe:0},
+ debbie:{n:'데비',a:'데비,그랍토베리아,다육',l:'× Graptoveria ‘Debbie’',f:'돌나물과',g:'succ',k:'succ',d:14,habit:'분홍·보랏빛 잎이 장미처럼 모여요. 빛과 일교차가 크면 색이 진해져요.',pet:UNK,safe:0},
+
+ kaimagyoku:{n:'괴마옥',a:'괴마옥,파인애플선인장,유포르비아,괴마옥금',l:'Euphorbia 교배종 (괴마옥)',f:'대극과',g:'succ',k:'cactus',d:18,light:'볕을 좋아해요. 빛이 부족하면 줄기가 가늘게 웃자라 빛 쪽으로 휘어요.',temp:'20~25℃에서 잘 자라요. 겨울엔 10℃ 이상으로 지켜 주세요.',water:'흙이 완전히 마르면 흠뻑. 겨울엔 횟수를 줄여요.',habit:'선인장처럼 보이지만 대극과 식물이에요. 울퉁불퉁한 줄기가 파인애플 같아요. 자라는 속도가 느려 분갈이는 2~3년에 한 번이면 돼요.',warn:'상처에서 나오는 흰 진액은 독성이 있어요. 새끼를 뗄 땐 장갑을 끼고, 진액을 씻어 말린 뒤 심어요.',pet:'반려동물에게 유독해요(흰 진액).',safe:0},
+ milii:{n:'꽃기린',a:'꽃기린,유포르비아,밀리,크라운오브쏜',l:'Euphorbia milii',f:'대극과',g:'sun',k:'cactus',d:10,habit:'가시 돋친 줄기 끝에 빨강·분홍·노랑 꽃(포엽)이 거의 일 년 내내 펴요. 햇빛을 많이 받을수록 꽃이 많아요.',warn:'흰 진액이 피부와 눈에 자극을 줘요. 가지를 자를 땐 장갑을 끼세요.',pet:'반려동물에게 유독해요(흰 진액).',safe:0},
+ obesa:{n:'오베사',a:'오베사,유포르비아,베이스볼플랜트',l:'Euphorbia obesa',f:'대극과',g:'succ',k:'cactus',d:21,habit:'야구공처럼 둥근 몸통에 줄무늬가 있어요. 아주 천천히 자라요.',warn:'흰 진액은 독성이 있어요.',pet:'반려동물에게 유독해요(흰 진액).',safe:0},
+ trigona:{n:'유포르비아 트리고나',a:'트리고나,유포르비아,밀크트리,아프리칸밀크트리,루브라',l:'Euphorbia trigona',f:'대극과',g:'succ',k:'cactus',d:14,habit:'세모난 기둥 줄기에 작은 잎이 달려요. 키가 크게 자라니 쓰러지지 않게 무거운 화분이 좋아요. 잎이 붉은 품종은 루브라예요.',warn:'흰 진액은 독성이 있어요.',pet:'반려동물에게 유독해요(흰 진액).',safe:0},
+ tirucalli:{n:'청산호',a:'청산호,연필선인장,파이어스틱,유포르비아,티루칼리',l:'Euphorbia tirucalli',f:'대극과',g:'succ',k:'tree',d:14,habit:'연필 같은 가는 초록 줄기가 산호처럼 갈라져요. 빛을 많이 받으면 끝이 붉어지는 품종(파이어스틱)도 있어요.',warn:'흰 진액이 눈에 들어가면 위험해요. 다룰 땐 장갑과 보안경을 쓰세요.',pet:'반려동물에게 유독해요(흰 진액).',safe:0},
+ poinsettia:{n:'포인세티아',a:'포인세티아,크리스마스꽃',l:'Euphorbia pulcherrima',f:'대극과',g:'flower',k:'pep',d:6,temp:'15~22℃. 찬바람과 10℃ 아래를 싫어해요.',habit:'빨간 부분은 꽃이 아니라 잎(포엽)이에요. 밤이 긴 가을에 물들어요.',warn:'다시 빨갛게 하려면 10월부터 8주쯤 밤에 빛을 완전히 가려 주세요.',pet:'반려동물에게 가벼운 자극(구토)을 줄 수 있어요.',safe:0},
+ croton:{n:'크로톤',a:'크로톤,코디아이움,변엽목',l:'Codiaeum variegatum',f:'대극과',g:'tree',k:'oval',d:7,light:'밝은 빛. 빛이 부족하면 잎 색이 초록으로 돌아가요.',habit:'노랑·주황·빨강이 섞인 화려한 잎. 자리를 옮기면 잎을 떨구기도 해요.',pet:'반려동물에게 유독해요.',safe:0},
+
+ kingoh:{n:'금호',a:'금호,금호선인장,골든배럴,선인장,에키노칵투스',l:'Echinocactus grusonii',f:'선인장과',g:'succ',k:'cactus',d:21,habit:'노란 가시가 촘촘한 공 모양 선인장. 천천히 자라 아주 크게 돼요.',pet:'독성은 낮지만 가시에 다칠 수 있어요.',safe:1},
+ hibotan:{n:'비모란',a:'비모란,접목선인장,문선인장,김노칼리키움,빨간선인장',l:'Gymnocalycium mihanovichii ‘Hibotan’',f:'선인장과',g:'succ',k:'cactus',d:14,light:'밝은 간접광. 강한 직사광엔 색이 바래요.',habit:'엽록소가 없는 빨강·노랑 선인장을 초록 선인장 위에 접붙인 거예요. 아래 초록 대목이 영양을 대 줘요.',warn:'아래 대목이 무르면 위의 색 선인장도 함께 죽어요. 과습을 조심하세요.',pet:'독성은 낮지만 가시에 다칠 수 있어요.',safe:1},
+ opuntia:{n:'백도선',a:'백도선,토끼귀선인장,버니이어,오푼티아,부채선인장',l:'Opuntia microdasys',f:'선인장과',g:'succ',k:'cactus',d:14,habit:'토끼 귀 같은 납작한 마디에 솜털 같은 가시 뭉치가 있어요.',warn:'가는 가시가 피부에 잘 박혀요. 맨손으로 만지지 마세요.',pet:'독성은 낮지만 가시에 다칠 수 있어요.',safe:1},
+ epiphyllum:{n:'월하미인',a:'월하미인,공작선인장,에피필룸,퀸오브더나잇',l:'Epiphyllum oxypetalum',f:'선인장과',g:'tropical',k:'paddle',d:8,habit:'숲속 선인장이라 납작한 잎 같은 줄기를 가졌어요. 여름밤에 큰 흰 꽃이 피었다가 아침이면 져요.',pet:OK,safe:1},
+ fishbone:{n:'피쉬본선인장',a:'피쉬본,피시본,지그재그선인장,디소칵투스,안귤리게르',l:'Disocactus anguliger',f:'선인장과',g:'tropical',k:'vine',d:8,habit:'물고기 뼈처럼 지그재그로 갈라진 납작한 줄기가 늘어져요.',pet:OK,safe:1},
+ lithops:{n:'리톱스',a:'리톱스,돌멩이식물,돌식물,리돕스',l:'Lithops spp.',f:'번행초과',g:'succ',k:'succ',d:21,water:'가을~봄에 자라고, 새 잎이 묵은 잎을 뚫고 나오는 동안(겨울~봄)과 한여름에는 물을 거의 주지 않아요.',habit:'돌멩이처럼 생긴 두 장의 잎. 묵은 잎은 새 잎에 수분을 넘겨주고 쭈글해지며 사라져요.',warn:'물을 많이 주면 잎이 갈라지거나 무르기 쉬워요.',pet:UNK,safe:0},
+ conophytum:{n:'코노피툼',a:'코노피툼,코노,돌멩이식물',l:'Conophytum spp.',f:'번행초과',g:'succ',k:'succ',d:21,habit:'콩알만 한 둥근 잎 한 쌍이 모여 나요. 여름엔 마른 껍질을 쓰고 쉬었다가 가을에 깨어나요(겨울형).',warn:'여름 휴면 중에는 물을 끊어요.',pet:UNK,safe:0},
+ portulacaria:{n:'은행목',a:'은행목,포르툴라카리아,아프라,코끼리나무,무늬은행목',l:'Portulacaria afra',f:'디디에레아과',g:'succ',k:'tree',d:12,habit:'작고 둥근 다육 잎이 붉은 줄기에 달려요. 가지치기를 잘 견뎌 분재처럼 키우기 좋아요.',pet:OK,safe:1},
+
+ rosary:{n:'러브체인',a:'러브체인,세로페기아,하트체인,하트덩굴',l:'Ceropegia woodii',f:'협죽도과',g:'dry',k:'vine',d:10,habit:'하트 모양 작은 잎이 실 같은 줄기에 길게 늘어져요. 줄기 마디에 생기는 작은 구슬(괴경)로 번식해요.',pet:OK,safe:1},
+ kerrii:{n:'호야 케리',a:'하트호야,케리,호야,러브하트',l:'Hoya kerrii',f:'협죽도과',g:'dry',k:'vine',d:12,habit:'두꺼운 하트 모양 잎. 잎 한 장만 꽂아 파는 것은 새 줄기가 나오지 않는 경우가 많아요.',pet:OK,safe:1},
+ hoyacompacta:{n:'호야 콤팩타',a:'인디안로프,호야,콤팩타,호야카르노사콤팩타,크링클',l:'Hoya carnosa ‘Compacta’',f:'협죽도과',g:'dry',k:'vine',d:12,habit:'잎이 꼬불꼬불 말려 밧줄처럼 늘어져요. 다른 호야보다 물을 조금 더 건조하게.',pet:OK,safe:1},
+ adenium:{n:'아데니움',a:'아데니움,사막의장미,데저트로즈',l:'Adenium obesum',f:'협죽도과',g:'sun',k:'tree',d:10,temp:'20~35℃. 추위에 약해 15℃ 아래로 내려가면 잎을 떨궈요.',water:'자라는 계절엔 흙이 마르면 흠뻑, 겨울엔 거의 주지 않아요.',habit:'통통한 밑동(괴근)에 물을 저장해요. 햇빛을 많이 받으면 분홍·빨강 꽃이 펴요.',pet:'반려동물에게 매우 유독해요.',safe:0},
+
+ rowleyanus:{n:'녹영',a:'녹영,그린네크리스,그린네클리스,초록구슬,세네시오,쿠리오',l:'Curio rowleyanus',f:'국화과',g:'dry',k:'vine',d:10,light:'밝은 빛. 아침 햇빛이 좋아요.',habit:'초록 구슬 같은 잎이 줄줄이 늘어져요. 구슬에 물을 저장해요.',warn:'구슬이 쭈글하면 물 줄 때, 투명하고 물렁하면 과습이에요.',pet:'반려동물에게 유독해요.',safe:0},
+ radicans:{n:'쿠리오 라디칸스 (바나나 다육)',a:'바나나,바나나다육,바나나크레센트,세네시오,쿠리오,라디칸스',l:'Curio radicans',f:'국화과',g:'dry',k:'vine',d:10,habit:'바나나처럼 휜 통통한 잎이 늘어져요. 녹영보다 튼튼하고 빨리 자라요.',pet:'반려동물에게 유독해요.',safe:0},
+ gerbera:{n:'거베라',a:'거베라,게르베라',l:'Gerbera jamesonii',f:'국화과',g:'flower',k:'pep',d:5,light:'밝은 빛. 햇빛이 많아야 꽃이 계속 펴요.',habit:'굵은 꽃대 끝에 큰 꽃이 하나씩 펴요.',warn:'잎 가운데(생장점)에 물이 고이면 썩어요. 흙에만 주세요.',pet:OK,safe:1},
+ chrysanthemum:{n:'국화',a:'국화,화분국화,소국,포트멈',l:'Chrysanthemum × morifolium',f:'국화과',g:'sun',k:'pep',d:4,habit:'밤이 길어지는 가을에 꽃이 펴요. 물을 좋아해서 흙이 마르면 금방 처져요.',pet:'반려동물에게 유독해요.',safe:0},
+ marguerite:{n:'마가렛',a:'마가렛,마거리트,나무쑥갓',l:'Argyranthemum frutescens',f:'국화과',g:'sun',k:'pep',d:4,temp:'10~20℃의 서늘한 계절에 꽃이 많아요. 한여름 더위에 약해요.',habit:'봄에 흰·노랑·분홍 꽃이 가득 펴요. 시든 꽃은 바로 따 주세요.',pet:'반려동물에게 유독해요.',safe:0},
+
+ gasteria:{n:'가스테리아',a:'가스테리아,소의혀,옥스텅',l:'Gasteria spp.',f:'아스포델루스과',g:'succ',k:'sword',d:14,light:'밝은 간접광. 반그늘도 잘 견뎌요.',habit:'혀처럼 두꺼운 잎이 양쪽으로 포개져 나요. 다육 중에서 그늘에 강한 편이에요.',pet:OK,safe:1},
+
+ asparagus:{n:'아스파라거스 (플루모서스)',a:'아스파라거스,플루모서스,세타세우스,고사리아스파라거스,아스파라거스펀',l:'Asparagus setaceus',f:'비짜루과',g:'tropical',k:'palm',d:5,habit:'고사리처럼 가는 잎이 층층이 퍼져요. 고사리가 아니라 아스파라거스 친척이에요.',warn:'잎이 노랗게 우수수 떨어지면 물 부족이나 건조한 공기예요.',pet:'반려동물에게 유독해요(특히 열매).',safe:0},
+ songofindia:{n:'송오브인디아',a:'송오브인디아,드라세나,리플렉사',l:'Dracaena reflexa ‘Song of India’',f:'비짜루과',g:'tree',k:'cane',d:10,habit:'노란 테두리 잎이 줄기를 돌아가며 촘촘히 나요.',pet:'반려동물에게 유독해요.',safe:0},
+ lemonlime:{n:'드라세나 레몬라임',a:'레몬라임,드라세나,와네키,데레멘시스',l:'Dracaena fragrans ‘Lemon Lime’',f:'비짜루과',g:'tree',k:'cane',d:10,light:'밝은 간접광~반그늘.',habit:'초록 잎 가장자리에 연두·노랑 줄무늬. 그늘에 강해요.',pet:'반려동물에게 유독해요.',safe:0},
+ beaucarnea:{n:'덕구리란',a:'덕구리란,포니테일야자,보카르네아,코끼리발',l:'Beaucarnea recurvata',f:'비짜루과',g:'dry',k:'cane',d:18,light:'밝은 빛. 직사광도 좋아해요.',habit:'통통한 밑동에 물을 저장하고 가는 잎이 머리카락처럼 늘어져요. 야자가 아니에요.',pet:OK,safe:1},
+ yucca:{n:'유카',a:'유카,실유카,엘레판티페스',l:'Yucca elephantipes',f:'비짜루과',g:'sun',k:'sword',d:14,water:'겉흙이 충분히 마르면. 과습에 약해요.',habit:'굵은 줄기 끝에 뾰족한 칼 모양 잎이 모여 나요.',pet:'반려동물에게 유독해요(구토).',safe:0},
+ agave:{n:'아가베',a:'아가베,용설란,아가베아테누아타,아메리카나',l:'Agave spp.',f:'비짜루과',g:'succ',k:'sword',d:18,habit:'두꺼운 잎이 방사형으로 모여 나요. 종류에 따라 잎 끝과 가장자리에 날카로운 가시가 있어요.',warn:'잎 끝 가시에 찔리지 않게 아이 손이 닿지 않는 곳에 두세요.',pet:'반려동물에게 유독해요(수액 자극).',safe:0},
+ aspidistra:{n:'엽란',a:'엽란,아스피디스트라,캐스트아이언',l:'Aspidistra elatior',f:'비짜루과',g:'tropical',k:'paddle',d:10,light:'반그늘~그늘. 직사광에 잎이 타요.',temp:'5~28℃. 추위와 무관심에 아주 강해요.',habit:'넓은 잎이 땅에서 바로 올라와요. 어두운 곳에서도 잘 버텨 초보에게 좋아요.',pet:OK,safe:1},
+ hyacinth:{n:'히아신스',a:'히아신스,수경히아신스,구근',l:'Hyacinthus orientalis',f:'비짜루과',g:'flower',k:'grass',d:5,temp:'5~18℃. 서늘해야 꽃이 오래가요.',water:'수경재배는 알뿌리 밑동이 물에 닿지 않게, 뿌리만 잠기게 해요.',habit:'봄에 향기로운 꽃이 펴요. 꽃이 지면 잎이 마를 때까지 두었다가 알뿌리를 캐서 보관해요.',pet:'반려동물에게 유독해요(특히 알뿌리).',safe:0},
+
+ scandens:{n:'필로덴드론 하트 (스캔든스)',a:'스캔든스,하트필로,하트잎필로덴드론,헤데라세움,미칸스,필로덴드론',l:'Philodendron hederaceum',f:'천남성과',g:'tropical',k:'vine',d:7,habit:'하트 모양 잎의 덩굴. 스킨답서스와 비슷하지만 잎이 더 얇고 끝이 뾰족해요. 벨벳 잎 품종은 미칸스예요.',pet:TOX,safe:0},
+ gloriosum:{n:'필로덴드론 글로리오섬',a:'글로리오섬,필로덴드론,글로리오숨',l:'Philodendron gloriosum',f:'천남성과',g:'humid',k:'oval',d:6,habit:'벨벳 하트 잎에 흰 잎맥. 줄기가 흙 위를 기어가며 자라서 길쭉한 화분이 좋아요.',pet:TOX,safe:0},
+ thai:{n:'몬스테라 타이콘스텔레이션',a:'타이콘,타이콘스텔레이션,몬스테라,무늬몬스테라',l:'Monstera deliciosa ‘Thai Constellation’',f:'천남성과',g:'tropical',k:'mon',d:7,habit:'크림색 점무늬가 별자리처럼 흩어져 있어요. 무늬가 안정적이라 알보보다 튼튼해요.',pet:TOX,safe:0},
+ tetrasperma:{n:'히메몬스테라',a:'히메몬스테라,미니몬스테라,라피도포라,테트라스페르마',l:'Rhaphidophora tetrasperma',f:'천남성과',g:'tropical',k:'mon',d:7,habit:'몬스테라처럼 갈라진 작은 잎. 몬스테라와는 다른 속이에요. 빨리 자라 지지대가 있으면 좋아요.',pet:TOX,safe:0},
+ pictus:{n:'스킨답서스 픽투스',a:'픽투스,실버새틴,새틴포토스,엑소티카,스킨',l:'Scindapsus pictus',f:'천남성과',g:'tropical',k:'vine',d:9,habit:'두꺼운 잎에 은빛 반점. 잎이 안으로 말리면 물 달라는 신호예요.',pet:TOX,safe:0},
+ crystallinum:{n:'안스리움 크리스탈리넘',a:'크리스탈리넘,클라리네비움,안스리움,관엽안스리움',l:'Anthurium crystallinum',f:'천남성과',g:'humid',k:'arrow',d:5,soil:'바크 4 : 펄라이트 3 : 배양토 3. 뿌리에 공기가 잘 통하게.',habit:'벨벳 하트 잎에 은빛 잎맥. 꽃보다 잎을 보는 안스리움이에요.',pet:TOX,safe:0},
+ calla:{n:'칼라',a:'칼라,카라,칼라릴리,잔테데스키아',l:'Zantedeschia spp.',f:'천남성과',g:'flower',k:'arrow',d:5,habit:'깔때기 모양 꽃(포)이 펴요. 꽃이 지고 잎이 시들면 알뿌리를 쉬게 해요.',pet:TOX,safe:0},
+ cucullata:{n:'알로카시아 쿠쿨라타',a:'쿠쿨라타,알로카시아,부다스핸드',l:'Alocasia cucullata',f:'천남성과',g:'tropical',k:'arrow',d:7,habit:'광택 있는 하트 잎. 알로카시아 중 튼튼해서 초보도 키우기 쉬워요.',pet:TOX,safe:0},
+ azebrina:{n:'알로카시아 제브리나',a:'제브리나,알로카시아,얼룩말알로카시아',l:'Alocasia zebrina',f:'천남성과',g:'humid',k:'arrow',d:6,habit:'얼룩말 무늬 줄기 위에 화살촉 잎이 달려요.',warn:'잎이 처지며 흙이 젖어 있으면 과습이에요.',pet:TOX,safe:0},
+ colocasia:{n:'콜로카시아 (토란)',a:'토란,콜로카시아,블랙매직,모히토',l:'Colocasia esculenta',f:'천남성과',g:'humid',k:'arrow',d:3,water:'물을 아주 좋아해요. 흙을 늘 촉촉하게.',habit:'큰 하트 잎. 잎 위에 물방울이 구슬처럼 굴러요. 검은 잎(블랙매직), 무늬 잎(모히토) 품종이 있어요.',pet:TOX,safe:0},
+
+ ctenanthe:{n:'크테난테',a:'크테난테,부를레마크시,그레이스타,칼라데아',l:'Ctenanthe spp.',f:'마란타과',g:'humid',k:'oval',d:5,habit:'칼라데아와 비슷하지만 더 튼튼하고 습도에 덜 예민해요.',pet:OK,safe:1},
+ pumila:{n:'푸밀라',a:'푸밀라,피쿠스푸밀라,크리핑피그,왕모람,애기모람',l:'Ficus pumila',f:'뽕나무과',g:'humid',k:'vine',d:4,habit:'작은 잎이 벽이나 흙 위를 기어가며 붙어 자라요. 한 번 바싹 마르면 잎이 금방 바스러져요.',pet:'반려동물에게 유독해요.',safe:0},
+ fatsia:{n:'팔손이',a:'팔손이,팟시아,파츠시아',l:'Fatsia japonica',f:'두릅나무과',g:'tree',k:'mon',d:7,temp:'0~25℃. 추위에 강하고 서늘한 곳을 좋아해요.',light:'반그늘. 직사광에 잎이 타요.',habit:'손바닥처럼 7~9갈래로 갈라진 큰 잎. 우리나라 남해안에 자생해요.',pet:UNK,safe:0},
+ polyscias:{n:'폴리시아스',a:'폴리시아스,아랄리아,밍아랄리아,폴리시어스',l:'Polyscias spp.',f:'두릅나무과',g:'tree',k:'tree',d:7,habit:'잘게 갈라진 잎이 섬세해요. 자리를 옮기거나 찬바람을 맞으면 잎을 떨궈요.',pet:'반려동물에게 유독해요.',safe:0},
+
+ brunfelsia:{n:'브룬펠시아 (재스민)',a:'재스민,자스민,브룬펠시아,브라질재스민,번자스민',l:'Brunfelsia spp.',f:'가지과',g:'flower',k:'tree',d:5,light:'밝은 빛. 빛이 많아야 꽃이 많이 펴요.',habit:'보라색으로 피었다가 하루 이틀 지나면 흰색으로 바래요. 향이 아주 진해요.',pet:'반려동물에게 매우 유독해요.',safe:0},
+ coleus:{n:'콜레우스',a:'콜레우스,솔레노스테몬,금란',l:'Coleus scutellarioides',f:'꿀풀과',g:'sun',k:'pep',d:4,light:'밝은 빛. 빛이 강할수록 잎 색이 진해요(품종마다 달라요).',habit:'빨강·자주·연두 잎 색이 화려해요. 꽃대는 바로 따야 잎이 계속 예뻐요.',pet:'반려동물에게 유독해요.',safe:0},
+ mint:{n:'민트',a:'민트,페퍼민트,애플민트,스피어민트,허브,박하',l:'Mentha spp.',f:'꿀풀과',g:'sun',k:'pep',d:3,water:'물을 좋아해요. 겉흙이 마르면 바로.',habit:'잎을 자주 따 주면 옆가지가 나와 풍성해져요. 번식력이 강해서 다른 식물과 같이 심지 마세요.',pet:'반려동물에게 가벼운 독성이 있어요.',safe:0},
+ thyme:{n:'타임',a:'타임,백리향,허브',l:'Thymus vulgaris',f:'꿀풀과',g:'sun',k:'tree',d:6,water:'겉흙이 충분히 마르면. 과습에 약해요.',habit:'작은 잎이 촘촘한 작은 관목 허브. 통풍이 나쁘면 속부터 갈색으로 말라요.',pet:OK,safe:1},
+ vicks:{n:'장미허브',a:'장미허브,빅스플랜트,플렉트란서스,허브',l:'Plectranthus hadiensis var. tomentosus',f:'꿀풀과',g:'sun',k:'pep',d:6,habit:'솜털 덮인 둥근 잎을 만지면 상쾌한 향이 나요. 잘라 꽂으면 뿌리가 잘 나요.',warn:'잎에 물이 닿으면 잘 물러요. 흙에만 주세요.',pet:UNK,safe:0},
+ lemonbalm:{n:'레몬밤',a:'레몬밤,멜리사,허브',l:'Melissa officinalis',f:'꿀풀과',g:'sun',k:'pep',d:4,habit:'잎에서 레몬 향이 나요. 꽃대가 올라오면 잘라 주세요.',pet:OK,safe:1},
+
+ argyreia:{n:'수박페페로미아',a:'수박페페,수박페페로미아,페페로미아,아르기레이아',l:'Peperomia argyreia',f:'후추과',g:'tropical',k:'pep',d:9,habit:'수박 껍질 같은 줄무늬 둥근 잎. 잎을 잘라 꽂아도 새 포기가 나요.',pet:OK,safe:1},
+ hope:{n:'페페로미아 호프',a:'호프,페페로미아,테트라필라',l:'Peperomia ‘Hope’',f:'후추과',g:'tropical',k:'vine',d:10,habit:'작고 동그란 다육 잎이 줄기에 넷씩 달리며 늘어져요.',pet:OK,safe:1},
+ cadierei:{n:'필레아 카디에레이',a:'필레아,카디에레이,알루미늄플랜트,알루미늄필레아',l:'Pilea cadierei',f:'쐐기풀과',g:'tropical',k:'pep',d:5,habit:'잎에 은빛 무늬가 칠해진 것 같아요. 순을 따 주면 풍성해져요.',pet:OK,safe:1},
+ glauca:{n:'필레아 글라우카',a:'필레아,글라우카,실버스파클,그레이지',l:'Pilea glauca',f:'쐐기풀과',g:'humid',k:'vine',d:4,habit:'아주 작은 은청색 잎이 빨간 줄기에 촘촘히 달려 늘어져요.',pet:OK,safe:1},
+ hypoestes:{n:'히포에스테스',a:'히포에스테스,핑크도트,폴카닷,하이포에스테스',l:'Hypoestes phyllostachya',f:'쥐꼬리망초과',g:'humid',k:'pep',d:4,habit:'잎에 분홍·흰 점이 뿌려져 있어요. 빛이 부족하면 점이 흐려지고 웃자라요.',pet:OK,safe:1},
+ gloxinia:{n:'글록시니아',a:'글록시니아,시닝기아',l:'Sinningia speciosa',f:'게스네리아과',g:'flower',k:'pep',d:5,water:'잎과 꽃에 물이 닿지 않게 받침이나 흙에만.',habit:'벨벳 같은 잎 위로 종 모양 큰 꽃이 펴요. 꽃이 다 지면 알뿌리가 쉬어요.',pet:OK,safe:1},
+ primula:{n:'프리뮬러',a:'프리뮬러,프리뮬라,앵초,폴리안서스,말라코이데스',l:'Primula spp.',f:'앵초과',g:'flower',k:'pep',d:4,temp:'5~15℃. 서늘해야 꽃이 오래가요.',habit:'늦겨울~봄에 피는 꽃. 따뜻한 실내에 두면 꽃이 금방 져요.',pet:'반려동물에게 가벼운 독성이 있어요.',safe:0},
+ ardisia:{n:'백량금',a:'백량금,만량금,아르디시아,크레나타',l:'Ardisia crenata',f:'앵초과',g:'tree',k:'tree',d:7,light:'반그늘. 직사광에 잎이 타요.',habit:'겨울에 빨간 열매가 오래 달려요. 그늘에 강하고 천천히 자라요.',pet:UNK,safe:0},
+ coralberry:{n:'산호수',a:'산호수,무늬산호수,아르디시아,푸실라',l:'Ardisia pusilla',f:'앵초과',g:'tropical',k:'pep',d:5,light:'반그늘. 그늘에 강해요.',habit:'땅을 기며 퍼지는 작은 나무. 가을~겨울에 빨간 열매가 달려요. 흰 테두리 무늬 품종이 많아요.',pet:UNK,safe:0},
+ citrosa:{n:'구문초',a:'구문초,모기쫓는풀,시트로사,제라늄,펠라고늄',l:'Pelargonium ‘Citrosa’',f:'쥐손이풀과',g:'sun',k:'pep',d:5,habit:'잎을 문지르면 레몬 향이 나는 향제라늄이에요. 모기를 쫓는 효과는 크지 않아요.',pet:'반려동물에게 유독해요.',safe:0},
+ oxalis:{n:'사랑초',a:'사랑초,옥살리스,트리앙굴라리스,자주사랑초',l:'Oxalis triangularis',f:'괭이밥과',g:'tropical',k:'pep',d:5,habit:'나비 모양 보라 잎이 밤에 접히고 아침에 펴요. 잎이 다 지면 알뿌리가 쉬는 중이니 물을 끊었다가 새순이 나면 다시 줘요.',pet:'반려동물에게 유독해요(옥살산).',safe:0},
+ amaryllis:{n:'아마릴리스',a:'아마릴리스,히페아스트룸,구근',l:'Hippeastrum spp.',f:'수선화과',g:'flower',k:'sword',d:7,habit:'굵은 꽃대 끝에 나팔 모양 큰 꽃이 2~4송이 펴요. 꽃이 지면 잎을 키워 알뿌리를 살찌워요.',pet:'반려동물에게 유독해요(특히 알뿌리).',safe:0},
+ clivia:{n:'군자란',a:'군자란,클리비아',l:'Clivia miniata',f:'수선화과',g:'tropical',k:'sword',d:10,light:'밝은 간접광. 직사광에 잎이 타요.',temp:'겨울에 10℃ 안팎으로 서늘하게 6~8주 두어야 봄에 꽃대가 올라와요.',habit:'넓은 띠 모양 잎이 부채처럼 포개져요. 주황 꽃이 봄에 펴요. 뿌리가 꽉 차야 꽃이 잘 펴요.',pet:'반려동물에게 유독해요.',safe:0},
+ narcissus:{n:'수선화',a:'수선화,나르키소스,구근,수선',l:'Narcissus spp.',f:'수선화과',g:'flower',k:'grass',d:5,temp:'5~15℃. 서늘해야 꽃이 오래가요.',habit:'이른 봄에 노랑·흰 꽃이 펴요. 꽃이 진 뒤 잎이 마를 때까지 두어 알뿌리를 살찌워요.',pet:'반려동물에게 유독해요(특히 알뿌리).',safe:0},
+ guzmania:{n:'구즈마니아',a:'구즈마니아,구즈마니아브로멜리아드,브로멜리아드',l:'Guzmania spp.',f:'파인애플과',g:'humid',k:'sword',d:7,water:'잎이 모인 가운데 컵에 물을 조금 채우고, 흙은 살짝 촉촉하게.',habit:'가운데 빨강·노랑 포엽이 몇 달 동안 예뻐요. 한 포기는 한 번 꽃 피고 옆에 새끼를 내고 시들어요.',pet:OK,safe:1},
+ aechmea:{n:'에크메아',a:'에크메아,파스키아타,브로멜리아드,우르나플랜트',l:'Aechmea fasciata',f:'파인애플과',g:'humid',k:'sword',d:8,water:'가운데 컵에 물을 채우고 2주마다 갈아 줘요. 흙은 마르면.',habit:'은빛 가루 덮인 잎 가운데서 분홍 꽃송이가 올라와요. 꽃이 지면 옆 새끼를 키워요.',pet:OK,safe:1},
+ phoenix:{n:'피닉스야자',a:'피닉스,로벨레니,카나리아야자,피그미대추야자',l:'Phoenix roebelenii',f:'야자나무과',g:'palm',k:'palm',d:6,light:'밝은 빛. 직사광도 견뎌요.',habit:'줄기 위로 가는 깃털 잎이 둥글게 퍼져요. 잎자루 밑에 날카로운 가시가 있어요.',pet:OK,safe:1},
+ bluestar:{n:'블루스타고사리',a:'블루스타,블루스타고사리,플레보디움,고사리',l:'Phlebodium aureum',f:'고란초과',g:'fern',k:'paddle',d:5,habit:'푸른빛 도는 깊게 갈라진 잎. 다른 고사리보다 건조에 강해요. 털 난 뿌리줄기가 흙 위로 기어가요.',pet:OK,safe:1},
+ davallia:{n:'후마타 (토끼발고사리)',a:'후마타,토끼발고사리,다발리아,넉줄고사리,고사리',l:'Davallia spp.',f:'넉줄고사리과',g:'fern',k:'palm',d:5,habit:'화분 밖으로 기어 나오는 털 난 뿌리줄기가 토끼 발 같아요. 뿌리줄기는 흙에 묻지 마세요.',pet:OK,safe:1},
+ selaginella:{n:'셀라지넬라',a:'셀라지넬라,부처손,바위손,콘쿠스',l:'Selaginella spp.',f:'부처손과',g:'fern',k:'grass',d:3,hum:'70% 이상. 유리병(테라리움) 안에서 잘 자라요.',habit:'이끼처럼 낮게 퍼지는 고사리 친척. 건조하면 잎이 금방 말려요.',pet:OK,safe:1},
+
+ clusia:{n:'클루시아',a:'클루시아,크루시아,로세아,서명나무,시그니처트리',l:'Clusia rosea',f:'클루시아과',g:'tree',k:'round',d:12,light:'밝은 빛. 반그늘도 견뎌요.',water:'겉흙이 충분히 마르면. 두꺼운 잎에 물을 저장해요.',habit:'두껍고 둥근 잎에 글씨를 쓰면 자국이 남아 ‘서명나무’라고도 불러요. 튼튼해서 초보에게 좋아요.',pet:UNK,safe:0},
+ sophora:{n:'마오리소포라',a:'마오리소포라,소포라,리틀베이비,지그재그나무',l:'Sophora prostrata ‘Little Baby’',f:'콩과',g:'sun',k:'tree',d:5,light:'밝은 빛과 통풍이 꼭 필요해요.',water:'겉흙이 마르면 흠뻑. 한 번 바싹 마르면 잎이 우수수 떨어져요.',habit:'지그재그로 꺾인 가는 가지에 아주 작은 잎이 달려요.',warn:'잎이 떨어지면 물 마름이나 통풍 부족인 경우가 많아요.',pet:UNK,safe:0},
+ araucaria:{n:'아라우카리아',a:'아라우카리아,노퍽소나무,실내전나무,헤테로필라',l:'Araucaria heterophylla',f:'아라우카리아과',g:'tree',k:'tree',d:8,habit:'층층이 수평으로 뻗는 가지가 작은 전나무 같아요. 화분을 돌려 주지 않으면 빛 쪽으로 기울어요.',pet:'반려동물에게 가벼운 독성이 있어요.',safe:0},
+ kumquat:{n:'금귤',a:'금귤,낑깡,금감,시트러스',l:'Citrus japonica',f:'운향과',g:'sun',k:'tree',d:5,habit:'작은 열매를 껍질째 먹어요. 여름에 꽃이 피고 겨울에 열매가 노랗게 익어요.',pet:'반려동물에게 유독해요.',safe:0},
+ murraya:{n:'오렌지자스민',a:'오렌지자스민,오렌지쟈스민,월귤나무,무라야',l:'Murraya paniculata',f:'운향과',g:'sun',k:'tree',d:5,habit:'흰 꽃에서 오렌지꽃 같은 진한 향이 나요. 꽃 뒤에 빨간 열매가 달려요.',pet:UNK,safe:0},
+ azalea:{n:'아잘레아 (서양철쭉)',a:'아잘레아,서양철쭉,철쭉,진달래',l:'Rhododendron simsii 교배종',f:'진달래과',g:'flower',k:'round',d:4,soil:'산성 흙(피트모스 많이)을 좋아해요.',water:'흙이 마르지 않게 촉촉하게. 바싹 마르면 꽃과 잎이 떨어져요.',habit:'겨울~봄에 꽃이 가득 펴요. 꽃이 지면 바로 가지를 다듬어요.',pet:'반려동물에게 매우 유독해요.',safe:0},
+ nandina:{n:'남천',a:'남천,남천죽,난디나',l:'Nandina domestica',f:'매자나무과',g:'sun',k:'tree',d:6,temp:'추위에 강해 실외에서도 겨울을 나요.',habit:'가을~겨울에 잎이 붉게 물들고 빨간 열매가 달려요.',pet:'반려동물에게 유독해요(특히 열매).',safe:0},
+ camellia:{n:'동백나무',a:'동백,동백나무,카멜리아',l:'Camellia japonica',f:'차나무과',g:'tree',k:'round',d:6,temp:'겨울엔 5~10℃로 서늘하게 두어야 꽃봉오리가 떨어지지 않아요.',habit:'윤기 나는 두꺼운 잎. 겨울~이른 봄에 빨간 꽃이 펴요.',warn:'꽃봉오리가 떨어지면 실내가 너무 따뜻하거나 건조한 거예요.',pet:OK,safe:1},
+ gardenia:{n:'치자나무',a:'치자,치자나무,가드니아',l:'Gardenia jasminoides',f:'꼭두서니과',g:'flower',k:'round',d:4,soil:'약산성 흙을 좋아해요.',habit:'초여름에 향기로운 흰 꽃이 펴요. 습도와 빛이 부족하면 꽃봉오리가 떨어져요.',warn:'잎이 노랗게 되면 물이 너무 많거나 흙이 알칼리성이에요.',pet:'반려동물에게 가벼운 독성이 있어요.',safe:0},
+ myrtle:{n:'은매화 (머틀)',a:'머틀,은매화,도금양,허브',l:'Myrtus communis',f:'도금양과',g:'sun',k:'tree',d:5,habit:'작은 잎을 문지르면 상쾌한 향이 나요. 초여름에 흰 꽃이 펴요.',pet:UNK,safe:0},
+ hydrangea:{n:'수국',a:'수국,하이드랜지아,목수국',l:'Hydrangea macrophylla',f:'수국과',g:'sun',k:'round',d:3,light:'오전 햇빛, 오후엔 반그늘.',water:'물을 아주 좋아해요. 흙이 마르면 잎이 바로 처지니 겉흙이 마르기 전에.',habit:'흙이 산성이면 파랑, 알칼리성이면 분홍 꽃이 펴요. 꽃은 지난해 자란 가지에서 피니 가지치기는 꽃이 진 직후에만.',pet:'반려동물에게 유독해요.',safe:0},
+ rose:{n:'미니장미',a:'미니장미,장미,로즈',l:'Rosa 교배종',f:'장미과',g:'sun',k:'round',d:3,habit:'햇빛을 많이 받아야 꽃이 계속 펴요. 시든 꽃은 바로 잘라 주세요.',warn:'통풍이 나쁘면 흰가루병과 응애가 생겨요.',pet:OK,safe:1}
+});
 const EX={monstera:['tropical','델리시오사,몬스테라'],pothos:['tropical','포토스,스킨,엔조이,마블퀸,골든포토스,에피프레넘'],sansevieria:['dry','스투키,산세베리아,산세비에리아,문샤인,하니,로렌티'],zz:['dry','자미오쿨카스,돈나무,레이븐,zz플랜트'],rubber:['tree','인도고무나무,엘라스티카,버건디,티네케,피쿠스'],schefflera:['tree','쉐플레라,세플레라,홍콩야자수'],chamaedorea:['palm','테이블야자수,파러팜'],areca:['palm','아레카,황야자'],strelitzia:['tree','극락조,여인초,니콜라이,스트렐리치아'],olive:['sun','올리브'],calathea:['humid','오르나타,마코야나,퓨전화이트,화이트스타,진저,루피바르바,메달리온'],succulent:['succ','에케베리아,다육,다육이,세덤,그랍토'],peperomia:['tropical','페페,청페페로미아,수박페페,호프'],dracaena:['tree','드라세나,프라그란스,맛상게아나,행운나무']};
 for(const k in EX){SP[k].g=EX[k][0];SP[k].a=EX[k][1]}
+const FAM={'천남성과':'monstera pothos zz frydek polly blackvelvet dragonscale odora birkin pinkprincess congo selloum brasil adansonii albo syngonium aglaonema dieffenbachia spathiphyllum anthurium','비짜루과':'sansevieria dracaena spider luckybamboo marginata compacta','뽕나무과':'rubber lyrata bengal umbellata benjamina','두릅나무과':'schefflera ivy happytree','야자나무과':'chamaedorea areca kentia rhapis','극락조화과':'strelitzia','물푸레나무과':'olive','마란타과':'calathea maranta stromanthe','돌나물과':'succulent jade kalanchoe','후추과':'peperomia','쐐기풀과':'pilea','쥐꼬리망초과':'fittonia','닭의장풀과':'tradescantia','협죽도과':'hoya dischidia','선인장과':'rhipsalis cactus xmascactus','아욱과':'pachira','능소화과':'nokbosu','소철과':'cycas','아스포델루스과':'aloe haworthia','운향과':'lemon','꿀풀과':'rosemary lavender basil','측백나무과':'goldcrest','도금양과':'eucalyptus','줄고사리과':'boston','봉의꼬리과':'adiantum','꼬리고사리과':'asplenium','고란초과':'platycerium','난초과':'phalaenopsis dendrobium','파인애플과':'tillandsia','게스네리아과':'violet','베고니아과':'begonia','앵초과':'cyclamen','쥐손이풀과':'geranium'};
+for(const f in FAM)for(const k of FAM[f].split(' '))if(SP[k])SP[k].f=f;
+SP.tradescantia.n='트라데스칸티아 (기타 품종)';SP.tradescantia.a='트라데스칸티아,달개비,자주달개비';
+SP.kalanchoe.a+=',웨딩칼랑코에,웨딩,블로스펠디아나';SP.kalanchoe.k='pep';
+SP.geranium.k='pep';SP.lavender.k='grass';SP.xmascactus.k='vine';
 const FEAT=['monstera','pothos','sansevieria','zz','frydek','rubber','lyrata','schefflera','chamaedorea','areca','strelitzia','olive','calathea','succulent','peperomia','dracaena','spathiphyllum','pilea','hoya','phalaenopsis'];
 function S(k){const s=SP[k];if(!s)return null;const g=G[s.g||'tropical'];return {...g,...s,warn:s.warn||g.warn,p:PS[k]||s.p||g.p,k:s.k||g.k}}
 function spOf(p){if(p.sp==='custom'){const g=G[p.cg]||G.tropical;return {...g,n:p.cn||'직접 추가한 식물',l:'목록에 없어 직접 추가한 식물',g:p.cg,habit:`목록에 없는 식물이라 ‘${g.label}’ 유형의 일반 안내를 보여 드려요.`,pet:'반려동물 독성 정보가 없어요. 먹지 않게 주의하세요.',safe:0,c:null}}return S(p.sp)||S('monstera')}
@@ -458,6 +596,14 @@ function bug(k){
  if(k==='thrips')return `<svg viewBox="0 0 80 60" aria-hidden="true">${leafG}${[0,1,2,3,4,5,6].map(i=>`<circle cx="${12+i*9}" cy="${48-i%3*3}" r="1.6" fill="#3b2f25" opacity=".6"/>`).join('')}<path d="M34 24L22 12M38 24L30 8M42 36L30 46M46 36L38 50" stroke="#9a8a7a" stroke-width="3" stroke-dasharray="1 1.4"/>${legs(6,42,32,14)}<ellipse cx="42" cy="30" rx="22" ry="4.2" fill="#3b2f25"/><circle cx="20" cy="30" r="3.4" fill="#3b2f25"/><path d="M18 28l-6 -6M18 31l-7 3" stroke="#3b2f25" stroke-width="1.2"/></svg>`;
  if(k==='gnat')return `<svg viewBox="0 0 80 60" aria-hidden="true"><path d="M0 50Q40 44 80 50V60H0Z" fill="#6b4a32"/><ellipse cx="30" cy="20" rx="13" ry="6" fill="#cfe3f2" opacity=".8" transform="rotate(-25 30 20)"/><ellipse cx="48" cy="18" rx="13" ry="6" fill="#cfe3f2" opacity=".8" transform="rotate(20 48 18)"/>${legs(6,40,30,9)}<ellipse cx="44" cy="30" rx="12" ry="4" fill="#222"/><circle cx="31" cy="28" r="3.5" fill="#222"/><path d="M29 26l-6 -10M30 26l-2 -11" stroke="#222" stroke-width="1"/></svg>`;
  return `<svg viewBox="0 0 80 60" aria-hidden="true">${leafG}${legs(6,40,34,10)}<path d="M26 32C26 22 50 20 56 30C58 38 44 44 34 42C28 40 26 36 26 32Z" fill="#7fb04a"/><circle cx="25" cy="31" r="5" fill="#6a9a3a"/><path d="M50 27l8 -7M53 30l9 -4" stroke="#4e7a28" stroke-width="2" stroke-linecap="round"/><path d="M22 28l-8 -10M22 30l-10 -4" stroke="#4e7a28" stroke-width="1.2"/><ellipse cx="38" cy="28" rx="7" ry="2.5" fill="#fff" opacity=".3"/></svg>`;
+}
+function hidePest(){const b=document.getElementById('detPest');if(b){b.innerHTML='';b.dataset.k=''}document.querySelectorAll('#det a[data-pest]').forEach(x=>x.setAttribute('aria-expanded','false'))}
+function showPest(a){
+ const k=a.dataset.pest,box=document.getElementById('detPest'),src=document.getElementById('pest-'+k);if(!box||!src)return;
+ const same=box.dataset.k===k;hidePest();if(same)return;
+ const c=src.cloneNode(true);c.removeAttribute('id');box.appendChild(c);
+ const x=document.createElement('button');x.type='button';x.className='pclose';x.dataset.pestClose='';x.textContent='접기';c.appendChild(x);
+ box.dataset.k=k;a.setAttribute('aria-expanded','true');box.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function renderPests(){
  const mine=list();
@@ -587,16 +733,16 @@ $('#calD').onclick=e=>{const b=e.target.closest('[data-tg]');if(!b)return;const 
 function renderDet(x){
  const el=$('#det'),bar=APP?'<div class="dbar"><button type="button" class="back" data-back>← 선반으로</button></div>':'';if(!x){el.innerHTML=bar+'<p class="note">식물을 추가하면 여기에 돌봄 안내가 나와요.</p>';return}
  const {p,c}=x,s=c.s,f=sf(s);el.className=c.cls;
- el.innerHTML=bar+`<div class="ah">${pic(s.k)}<div><h3>${esc(p.name||s.n)}</h3><div class="sp">${esc(s.n)} · <i>${esc(s.l)}</i></div></div></div>
+ el.innerHTML=bar+`<div class="ah">${pic(s.k)}<div><h3>${esc(p.name||s.n)}</h3><div class="sp">${esc(s.n)}${s.f?` · ${esc(s.f)}`:''} · <i>${esc(s.l)}</i></div></div></div>
  <div class="due"><b>${c.left<=0?(c.left<0?`물 줄 날이 ${-c.left}일 지났어요`:'오늘 물 줄 차례예요'):`${fmt(c.due)}에 물 주기`}</b>마지막으로 준 날 ${fmt(c.last)}<br>지금 간격 ${c.eff}일${f!==1||hf()!==1?` (기본 ${p.base}일${f!==1?` × 계절 ${f}`:''}${hf()!==1?` × 우리 집 ${hf()}`:''})`:''}</div>
  <div class="acts"><button class="pri" data-w="${esc(p.id)}">물 줬어요</button><button data-z="${esc(p.id)}">흙이 아직 촉촉해요 · 2일 미루기</button></div>
- <dl class="care"><dt>빛</dt><dd>${s.light}</dd><dt>온도</dt><dd>${s.temp}</dd><dt>습도</dt><dd>${s.hum}</dd><dt>흙</dt><dd>${s.soil}</dd><dt>물 주는 법</dt><dd>${s.water}</dd><dt>습성</dt><dd>${s.habit}</dd><dt>이럴 땐</dt><dd>${s.warn}</dd><dt>반려동물</dt><dd class="${s.safe?'':'bad'}">${s.pet}</dd><dt>해충</dt><dd>${s.p.map(k=>`<a href="#pest-${k}">${PE[k].n}</a>`).join(', ')}. 잎 뒷면과 잎겨드랑이를 주 1회 살펴보세요.</dd></dl>
+ <dl class="care"><dt>빛</dt><dd>${s.light}</dd><dt>온도</dt><dd>${s.temp}</dd><dt>습도</dt><dd>${s.hum}</dd><dt>흙</dt><dd>${s.soil}</dd><dt>물 주는 법</dt><dd>${s.water}</dd><dt>습성</dt><dd>${s.habit}</dd><dt>이럴 땐</dt><dd>${s.warn}</dd><dt>반려동물</dt><dd class="${s.safe?'':'bad'}">${s.pet}</dd><dt>해충</dt><dd>${s.p.map(k=>`<a href="#pest-${k}" data-pest="${k}" aria-expanded="false">${PE[k].n}</a>`).join(', ')}. 잎 뒷면과 잎겨드랑이를 주 1회 살펴보세요. 이름을 누르면 바로 아래에 설명이 펼쳐져요.</dd></dl><div id="detPest"></div>
  <div><b style="font-size:15px">물 준 기록</b><ul class="log">${(p.log||[]).slice(0,12).map(t=>`<li>${short(t)}</li>`).join('')||'<li>아직 없어요</li>'}</ul></div>
- ${p.ex?'':`<div class="ed"><div class="row"><div><label for="eName">부르는 이름</label><input id="eName" maxlength="20" value="${esc(p.name||'')}"></div><div><label for="eBase">기본 간격 <span id="eBv">${p.base}</span>일</label><input id="eBase" type="range" min="2" max="40" value="${p.base}"></div></div><p class="note" style="margin:0">집 환경은 ‘환경 설정’에서 모든 식물에 한 번에 반영돼요. 이 식물만 유난히 빨리 마르거나 늦게 마르면 기본 간격을 직접 맞춰 주세요. 도감 기본값은 ${s.d}일이에요.</p><div class="acts"><button id="del">${delArm?'정말 삭제할까요?':'선반에서 빼기'}</button></div></div>`}`;
+ ${p.ex?'':`<div class="ed"><div class="row"><div><label for="eName">부르는 이름</label><input id="eName" maxlength="20" value="${esc(p.name||'')}"></div><div><label for="eBase">기본 간격 <span id="eBv">${p.base}</span>일</label><input id="eBase" type="range" min="2" max="40" value="${p.base}"></div></div><div><label for="eMemo">내 메모</label><textarea id="eMemo" maxlength="500" rows="3" placeholder="분갈이한 날, 산 곳, 잎 상태 등 자유롭게 적어 두세요">${esc(p.memo||'')}</textarea></div><p class="note" style="margin:0">집 환경은 ‘환경 설정’에서 모든 식물에 한 번에 반영돼요. 이 식물만 유난히 빨리 마르거나 늦게 마르면 기본 간격을 직접 맞춰 주세요. 도감 기본값은 ${s.d}일이에요.</p><div class="acts"><button id="del">${delArm?'정말 삭제할까요?':'선반에서 빼기'}</button></div></div>`}`;
 }
 function persist(p){
  if(p&&p.ex)return;
- if(mode==='db'&&col){const o={sp:p.sp,name:p.name||'',base:p.base,log:(p.log||[]).slice(0,30),created:p.created,snooze:p.snooze||0};if(p.cn){o.cn=p.cn;o.cg=p.cg}col.doc(p.id).set(o).catch(()=>toast('저장하지 못했어요. 잠시 후 다시 시도해 주세요.'))}
+ if(mode==='db'&&col){const o={sp:p.sp,name:p.name||'',base:p.base,log:(p.log||[]).slice(0,30),created:p.created,snooze:p.snooze||0,memo:p.memo||''};if(p.cn){o.cn=p.cn;o.cg=p.cg}col.doc(p.id).set(o).catch(()=>toast('저장하지 못했어요. 잠시 후 다시 시도해 주세요.'))}
  else{try{localStorage.setItem(LS,JSON.stringify(plants))}catch(e){}}
 }
 function removeP(id){plants=plants.filter(p=>p.id!==id);if(mode==='db'&&col)col.doc(id).delete().catch(()=>{});else persist({});render()}
@@ -612,6 +758,8 @@ let tt;function toast(m,u){$('#tmsg').textContent=m;undoFn=u||null;$('#undo').hi
 $('#undo').onclick=()=>{if(undoFn)undoFn();undoFn=null;$('#toast').hidden=true};
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-back]')){closeDet();return}
+ const pa=e.target.closest('#det a[data-pest]');if(pa){e.preventDefault();showPest(pa);return}
+ if(e.target.closest('[data-pest-close]')){hidePest();return}
  const a=APP&&detOpen()&&e.target.closest('#det a[href^="#"]');if(a){e.preventDefault();goHash=a.getAttribute('href');closeDet();return}
  const w=e.target.closest('[data-w]');if(w){e.stopPropagation();water(w.dataset.w);return}
  const z=e.target.closest('[data-z]');if(z){snooze(z.dataset.z);return}
@@ -622,26 +770,30 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&APP&&detOpen()&&!do
 document.addEventListener('change',e=>{
  if(e.target.id==='eName')upd(sel,p=>p.name=e.target.value.trim().slice(0,20));
  if(e.target.id==='eBase')upd(sel,p=>p.base=+e.target.value);
+ if(e.target.id==='eMemo')upd(sel,p=>p.memo=e.target.value.slice(0,500));
 });
 document.addEventListener('input',e=>{if(e.target.id==='eBase')$('#eBv').textContent=e.target.value});
 // add dialog
 let tab='feat';
 const norm=v=>String(v).toLowerCase().replace(/[\s·‘’'()-]/g,'');
 const ALLK=Object.keys(SP).sort((a,b)=>SP[a].n.localeCompare(SP[b].n,'ko'));
+const FAMC={};ALLK.forEach(k=>{const f=SP[k].f||'기타';FAMC[f]=(FAMC[f]||0)+1});const FAMN=Object.keys(FAMC).length;
+const FAMK=ALLK.slice().sort((a,b)=>(SP[a].f||'').localeCompare(SP[b].f||'','ko')||SP[a].n.localeCompare(SP[b].n,'ko'));
 $('#cg').innerHTML=Object.entries(G).map(([k,g])=>`<option value="${k}">${g.label}</option>`).join('');
 function renderPick(){
  const q=norm($('#q').value.trim());
- const keys=q?ALLK.filter(k=>{const s=SP[k];return norm(s.n+','+(s.a||'')+','+s.l).includes(q)}):tab==='feat'?FEAT:ALLK;
- $('#tabF').setAttribute('aria-pressed',!q&&tab==='feat');$('#tabA').setAttribute('aria-pressed',!q&&tab==='all');
- $('#cnt').textContent=q?`검색 결과 ${keys.length}종 (전체 ${ALLK.length}종 중)`:tab==='feat'?`많이 키우는 ${FEAT.length}종`:`전체 ${ALLK.length}종, 가나다순`;
+ const keys=q?ALLK.filter(k=>{const s=SP[k];return norm(s.n+','+(s.a||'')+','+s.l+','+(s.f||'')).includes(q)}):tab==='feat'?FEAT:tab==='fam'?FAMK:ALLK;
+ $('#tabF').setAttribute('aria-pressed',!q&&tab==='feat');$('#tabA').setAttribute('aria-pressed',!q&&tab==='all');$('#tabM').setAttribute('aria-pressed',!q&&tab==='fam');
+ $('#cnt').textContent=q?`검색 결과 ${keys.length}종 (전체 ${ALLK.length}종 중)`:tab==='feat'?`많이 키우는 ${FEAT.length}종`:tab==='fam'?`${FAMN}개 과, 전체 ${ALLK.length}종`:`전체 ${ALLK.length}종, 가나다순`;
  const raw=$('#q').value.trim();
- $('#pick').innerHTML=keys.map(k=>{const s=S(k);return `<button type="button" data-p="${k}" aria-pressed="${k===picked}">${pic(s.k)}${s.n}</button>`}).join('')+(q?`${keys.length?'':'<p class="note" style="grid-column:1/-1;margin:0">찾는 식물이 목록에 없어요. 아래에서 직접 추가할 수 있어요.</p>'}<button type="button" class="own" data-p="custom" aria-pressed="${picked==='custom'}">‘${esc(raw)}’ 직접 추가하기</button>`:'');
+ let lastF=null;$('#pick').innerHTML=keys.map(k=>{const s=S(k),hd=!q&&tab==='fam'&&s.f!==lastF?`<p class="fh">${s.f} · ${FAMC[s.f]}종</p>`:'';lastF=s.f;return `${hd}<button type="button" data-p="${k}" aria-pressed="${k===picked}">${pic(s.k)}${s.n}${s.f?`<span class="fm">${s.f}</span>`:''}</button>`}).join('')+(q?`${keys.length?'':'<p class="note" style="grid-column:1/-1;margin:0">찾는 식물이 목록에 없어요. 아래에서 직접 추가할 수 있어요.</p>'}<button type="button" class="own" data-p="custom" aria-pressed="${picked==='custom'}">‘${esc(raw)}’ 직접 추가하기</button>`:'');
  $('#custom').hidden=picked!=='custom';
  if(picked==='custom'){const g=G[$('#cg').value]||G.tropical;$('#pickNote').textContent=`${g.label} 유형으로 기본 ${g.d}일 간격 · ${g.water}`}
  else{const s=S(picked);$('#pickNote').textContent=`${s.n}: 기본 ${s.d}일 간격 · ${s.water}`}
 }
 $('#tabF').onclick=()=>{tab='feat';$('#q').value='';renderPick()};
 $('#tabA').onclick=()=>{tab='all';$('#q').value='';renderPick()};
+$('#tabM').onclick=()=>{tab='fam';$('#q').value='';renderPick()};
 $('#cg').onchange=renderPick;
 $('#addBtn').onclick=()=>{$('#q').value='';$('#nick').value='';$('#cn').value='';tab='feat';if(picked==='custom')picked='monstera';$('#last').value=ymd(Date.now());$('#last').max=ymd(Date.now());renderPick();$('#dlg').showModal()};
 $('#q').oninput=renderPick;
