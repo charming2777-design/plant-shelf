@@ -541,6 +541,81 @@ Object.assign(SP,{
  hydrangea:{n:'수국',a:'수국,하이드랜지아,목수국',l:'Hydrangea macrophylla',f:'수국과',g:'sun',k:'round',d:3,light:'오전 햇빛, 오후엔 반그늘.',water:'물을 아주 좋아해요. 흙이 마르면 잎이 바로 처지니 겉흙이 마르기 전에.',habit:'흙이 산성이면 파랑, 알칼리성이면 분홍 꽃이 펴요. 꽃은 지난해 자란 가지에서 피니 가지치기는 꽃이 진 직후에만.',pet:'반려동물에게 유독해요.',safe:0},
  rose:{n:'미니장미',a:'미니장미,장미,로즈',l:'Rosa 교배종',f:'장미과',g:'sun',k:'round',d:3,habit:'햇빛을 많이 받아야 꽃이 계속 펴요. 시든 꽃은 바로 잘라 주세요.',warn:'통풍이 나쁘면 흰가루병과 응애가 생겨요.',pet:OK,safe:1}
 });
+Object.assign(G,{
+ aqua:{label:'물에서 자라는 수생식물',k:'pep',d:7,light:'밝은 빛. 물이 초록색(녹조)으로 변하면 직사광을 조금 줄여요.',temp:'18~30℃. 10℃ 아래로 내려가면 실내로 들여요.',hum:'물에서 자라서 습도 걱정은 적어요.',soil:'흙 없이 물에 띄우거나 꽂아요. 화분에 심을 땐 화분째 물에 잠기게 둬요.',water:'물이 줄면 채우고, 1주일에 한 번쯤 갈아 줘요. 마르면 금방 죽어요.',p:['aphid'],warn:'물이 탁하고 냄새가 나면 바로 갈고 그릇을 씻어 주세요.'},
+ bog:{label:'식충식물',k:'grass',d:3,light:'하루 4시간 이상 직사광. 빛이 부족하면 색이 흐려지고 덫을 잘 안 만들어요.',temp:'15~30℃. 종류에 따라 겨울 휴면이 필요해요.',hum:'50% 이상.',soil:'비료기 없는 수태, 또는 피트모스와 펄라이트를 섞어요. 일반 배양토는 안 돼요.',water:'정수기 물·빗물·증류수처럼 미네랄이 적은 물을 받침에 1~2cm 늘 채워 둬요(허리물).',p:['aphid','mite'],warn:'수돗물을 계속 주면 미네랄이 쌓여 뿌리가 상해요. 비료와 고기는 주지 마세요.'}
+});
+Object.assign(SP,{
+ watercoin:{n:'워터코인',a:'워터코인,물동전,동전풀,하이드로코틸레,워터페니',l:'Hydrocotyle verticillata',f:'두릅나무과',g:'aqua',dm:'hydro',k:'pep',d:5,habit:'동전 같은 둥근 잎이 긴 잎자루 끝에 달려요. 물꽂이로도, 흙을 늘 젖게 해서도 잘 자라요. 빛 쪽으로 잎이 향하니 가끔 돌려 주세요.',warn:'줄기만 길게 웃자라면 빛 부족이에요.',pet:UNK,safe:0},
+ hyacinthw:{n:'부레옥잠',a:'부레옥잠,물옥잠,워터히아신스',l:'Pontederia crassipes',f:'물옥잠과',g:'aqua',dm:'hydro',k:'pep',d:7,light:'직사광. 햇빛이 많아야 연보라 꽃이 펴요.',habit:'잎자루가 공기주머니처럼 부풀어 물에 떠요. 여름에 아주 빨리 불어나요.',warn:'겨울엔 15℃ 이상인 밝은 실내로 들이세요. 자연 하천에 버리면 안 되는 식물이에요.',pet:UNK,safe:0},
+ pistia:{n:'물상추',a:'물상추,워터레터스,피스티아',l:'Pistia stratiotes',f:'천남성과',g:'aqua',dm:'hydro',k:'pep',d:7,habit:'상추처럼 생긴 벨벳 잎이 물에 떠요. 수염뿌리가 물을 맑게 해 줘요.',warn:'잎 위에 물이 고여 있으면 썩기 쉬워요. 자연 하천에 버리면 안 되는 식물이에요.',pet:TOX,safe:0},
+ marimo:{n:'마리모',a:'마리모,모스볼,마리모볼',l:'Aegagropila linnaei',f:'녹조류',g:'aqua',dm:'hydro',k:'succ',d:10,light:'직사광을 피한 밝은 곳. 햇빛을 바로 받으면 갈색으로 타요.',temp:'5~25℃. 시원한 물을 좋아해요. 여름엔 그늘에 두세요.',water:'1~2주마다 물을 갈아요. 갈 때 손으로 살살 굴려 동그란 모양을 잡아 줘요.',habit:'식물이 아니라 공 모양으로 뭉친 녹조류예요. 1년에 몇 mm씩 아주 천천히 자라요.',pet:OK,safe:1},
+ papyrus:{n:'파피루스',a:'파피루스,시페루스,사이페루스',l:'Cyperus papyrus',f:'사초과',g:'aqua',k:'grass',d:3,light:'직사광을 좋아해요.',water:'화분 받침에 물을 늘 채워 두거나 화분째 물에 반쯤 잠기게 둬요.',habit:'세모난 긴 줄기 끝에 불꽃놀이 같은 가는 잎이 퍼져요. 물을 아주 많이 먹어요.',pet:OK,safe:1},
+ cyperus:{n:'시페루스 (우산풀)',a:'시페루스,우산풀,알테르니폴리우스,사이페루스',l:'Cyperus alternifolius',f:'사초과',g:'aqua',k:'palm',d:3,water:'받침에 물을 늘 채워 두세요. 마르면 잎 끝이 금방 갈색으로 타요.',habit:'줄기 끝에 우산살 같은 잎이 펴져요. 파피루스보다 작고 실내에서 키우기 쉬워요.',pet:OK,safe:1},
+ waterlily:{n:'수련',a:'수련,미니수련,워터릴리,연꽃',l:'Nymphaea spp.',f:'수련과',g:'aqua',k:'pep',d:5,light:'하루 6시간 이상 직사광. 빛이 부족하면 꽃이 안 펴요.',soil:'물확·수반에 논흙(진흙)을 담아 심고 물을 채워요.',water:'증발한 물을 채워 주세요. 물을 통째로 갈 필요는 없어요.',habit:'둥근 잎이 물 위에 뜨고 여름에 꽃이 펴요. 실내보다 베란다·마당에 어울려요.',pet:UNK,safe:0},
+
+ flytrap:{n:'파리지옥',a:'파리지옥,디오니아,비너스플라이트랩,식충식물',l:'Dionaea muscipula',f:'끈끈이귀개과',g:'bog',dm:'moss',k:'grass',d:3,temp:'겨울에 0~10℃로 서늘하게 3~4개월 쉬어야 해요. 따뜻한 실내에 두면 약해져요.',habit:'잎 안쪽 감각털을 두 번 건드리면 덫이 닫혀요. 일부러 자꾸 닫게 하면 힘이 빠져 덫이 죽어요.',warn:'꽃대가 올라오면 잘라 주는 게 포기를 튼튼하게 해요.',pet:OK,safe:1},
+ sundew:{n:'끈끈이주걱',a:'끈끈이주걱,드로세라,식충식물,끈끈이귀개',l:'Drosera spp.',f:'끈끈이귀개과',g:'bog',dm:'moss',k:'pep',d:3,habit:'잎의 털 끝에 맺힌 끈끈한 이슬로 날벌레를 잡아요. 뿌리파리 잡는 데 도움이 돼요.',warn:'이슬이 안 맺히면 습도나 빛이 부족한 거예요.',pet:OK,safe:1},
+ nepenthes:{n:'네펜데스',a:'네펜데스,벌레잡이통풀,네펜테스,식충식물,낭상엽',l:'Nepenthes spp.',f:'벌레잡이통풀과',g:'bog',dm:'moss',k:'vine',d:4,light:'밝은 간접광. 다른 식충식물과 달리 강한 직사광엔 잎이 타요.',temp:'18~30℃. 추위에 약해요.',hum:'60% 이상. 습도가 낮으면 새 통이 안 생겨요.',water:'받침에 물을 고이게 두지 말고, 수태가 마르기 전에 위에서 줘요. 미네랄이 적은 물로.',habit:'잎 끝에 달린 주머니(통)로 벌레를 잡아요. 걸이 화분에 키우면 통이 예쁘게 매달려요.',pet:OK,safe:1},
+ sarracenia:{n:'사라세니아',a:'사라세니아,트럼펫피처,식충식물',l:'Sarracenia spp.',f:'사라세니아과',g:'bog',dm:'moss',k:'grass',d:3,temp:'겨울에 0~10℃로 서늘하게 쉬어야 해요. 추위에 강해요.',habit:'나팔처럼 생긴 긴 통으로 벌레를 잡아요. 베란다처럼 햇빛 많은 곳에서 잘 커요.',pet:OK,safe:1},
+
+ tomato:{n:'방울토마토',a:'방울토마토,토마토,대추토마토,채소,텃밭',l:'Solanum lycopersicum',f:'가지과',g:'sun',k:'tree',d:2,water:'물을 아주 많이 먹어요. 여름엔 거의 매일. 들쭉날쭉 주면 열매가 갈라져요.',soil:'큰 화분(10L 이상)에 퇴비 섞은 상토.',habit:'잎겨드랑이에서 나오는 곁순을 따 주고 지지대를 세워요. 꽃이 피면 살살 흔들어 주면 열매가 잘 맺혀요.',pet:'잎과 줄기는 반려동물에게 유독해요.',safe:0},
+ pepper:{n:'고추',a:'고추,청양고추,풋고추,채소,텃밭',l:'Capsicum annuum',f:'가지과',g:'sun',k:'tree',d:2,water:'겉흙이 마르면 흠뻑. 여름엔 매일 필요할 수 있어요.',habit:'첫 꽃 아래 곁순은 따 주고 지지대를 세워요. 따뜻해야 잘 자라요(밤 15℃ 이상).',pet:'반려동물 입과 위에 자극을 줄 수 있어요.',safe:0},
+ lettuce:{n:'상추',a:'상추,적상추,청상추,채소,텃밭,쌈채소',l:'Lactuca sativa',f:'국화과',g:'sun',k:'pep',d:2,light:'밝은 빛. 반나절 햇빛이면 충분해요.',temp:'15~20℃의 서늘한 날씨를 좋아해요. 더우면 꽃대가 올라오고 써져요.',water:'흙이 마르지 않게 자주. 잎이 얇아 금방 처져요.',habit:'바깥 잎부터 따 먹으면 가운데서 계속 새 잎이 나요.',pet:OK,safe:1},
+ strawberry:{n:'딸기',a:'딸기,설향,채소,텃밭',l:'Fragaria × ananassa',f:'장미과',g:'sun',k:'pep',d:3,habit:'봄에 흰 꽃이 피고 열매가 맺혀요. 옆으로 뻗는 줄기(런너) 끝에 새 포기가 생겨요.',warn:'열매가 흙에 닿으면 무르기 쉬워요. 짚이나 바크를 깔아 주세요.',pet:OK,safe:1},
+ perilla:{n:'깻잎 (들깨)',a:'깻잎,들깨,채소,텃밭',l:'Perilla frutescens',f:'꿀풀과',g:'sun',k:'pep',d:2,habit:'윗순을 따 주면 곁가지가 늘어 잎을 더 많이 따요. 늦여름 밤이 길어지면 꽃이 펴요.',pet:UNK,safe:0},
+ scallion:{n:'대파',a:'대파,파,쪽파,채소,텃밭,수경대파',l:'Allium fistulosum',f:'수선화과',g:'sun',k:'grass',d:3,water:'흙에 심으면 겉흙이 마르면. 수경으로 키우면 물을 매일 갈아요(냄새 방지).',habit:'뿌리 쪽 5cm만 남겨 두면 다시 자라요.',pet:'반려동물에게 매우 유독해요(파·양파류).',safe:0},
+
+ sage:{n:'세이지',a:'세이지,커먼세이지,허브,샐비어',l:'Salvia officinalis',f:'꿀풀과',g:'sun',k:'pep',d:6,water:'겉흙이 충분히 마르면. 과습에 약해요.',habit:'은회색 벨벳 잎에서 진한 향이 나요. 통풍이 좋아야 해요.',pet:OK,safe:1},
+ oregano:{n:'오레가노',a:'오레가노,꽃박하,허브',l:'Origanum vulgare',f:'꿀풀과',g:'sun',k:'pep',d:5,habit:'작은 잎이 낮게 퍼지며 자라요. 꽃이 피기 직전에 향이 가장 진해요.',pet:'반려동물에게 가벼운 독성이 있어요.',safe:0},
+ parsley:{n:'파슬리',a:'파슬리,이탈리안파슬리,허브',l:'Petroselinum crispum',f:'산형과',g:'sun',k:'pep',d:3,habit:'바깥 줄기부터 잘라 쓰면 가운데서 새 잎이 계속 나요.',pet:'반려동물이 많이 먹으면 해로울 수 있어요.',safe:0},
+ coriander:{n:'고수',a:'고수,실란트로,코리앤더,허브',l:'Coriandrum sativum',f:'산형과',g:'sun',k:'pep',d:3,temp:'15~22℃의 서늘한 날씨를 좋아해요. 더우면 금방 꽃대가 올라와요.',habit:'뿌리가 곧게 뻗어 옮겨 심기를 싫어해요. 씨를 바로 뿌려 키우는 게 좋아요.',pet:OK,safe:1},
+ lemongrass:{n:'레몬그라스',a:'레몬그라스,레몬글라스,허브',l:'Cymbopogon citratus',f:'벼과',g:'sun',k:'grass',d:3,habit:'긴 잎에서 레몬 향이 나요. 물과 햇빛을 아주 좋아해요. 추위에 약해 겨울엔 실내로.',pet:'반려동물에게 가벼운 독성이 있어요.',safe:0},
+ stevia:{n:'스테비아',a:'스테비아,허브,설탕풀',l:'Stevia rebaudiana',f:'국화과',g:'sun',k:'pep',d:3,habit:'잎이 설탕보다 훨씬 달아요. 순을 따 주면 풍성해져요.',pet:UNK,safe:0},
+
+ pachyphyllum:{n:'을녀심',a:'을녀심,세덤,파키필룸,젤리빈',l:'Sedum pachyphyllum',f:'돌나물과',g:'succ',k:'succ',d:14,habit:'곤봉 같은 통통한 초록 잎 끝이 햇빛을 받으면 빨갛게 물들어요.',pet:UNK,safe:0},
+ clavatum:{n:'라울',a:'라울,세덤,클라바툼',l:'Sedum clavatum',f:'돌나물과',g:'succ',k:'succ',d:14,habit:'하얀 가루가 덮인 연두색 잎이 장미처럼 모여요. 추위에 강한 편이에요.',pet:UNK,safe:0},
+ minima:{n:'미니마',a:'미니마,에케베리아,다육',l:'Echeveria minima',f:'돌나물과',g:'succ',k:'succ',d:14,habit:'손톱만 한 작은 로제트. 햇빛을 받으면 잎 끝이 분홍빛으로 물들어요.',pet:OK,safe:1},
+ attenuata:{n:'십이지권',a:'십이지권,하월시아,하워르티아,얼룩말다육',l:'Haworthiopsis attenuata',f:'아스포델루스과',g:'succ',k:'sword',d:14,light:'밝은 간접광. 다육 중에서 그늘을 잘 견뎌요.',habit:'뾰족한 잎에 흰 줄무늬 돌기가 있어 얼룩말 같아요. 옆으로 새끼를 잘 쳐요.',pet:OK,safe:1},
+ cereus:{n:'귀면각',a:'귀면각,세레우스,기둥선인장,선인장',l:'Cereus spp.',f:'선인장과',g:'succ',k:'cactus',d:18,habit:'기둥처럼 곧게 자라는 선인장. 크게 자라고 튼튼해요.',pet:'독성은 낮지만 가시에 다칠 수 있어요.',safe:1},
+ baeknyeoncho:{n:'백년초',a:'백년초,손바닥선인장,부채선인장,오푼티아,선인장',l:'Opuntia ficus-indica',f:'선인장과',g:'succ',k:'cactus',d:14,temp:'추위에 비교적 강해요.',habit:'손바닥 모양 납작한 마디가 이어져 자라요. 노란 꽃 뒤에 보라색 열매가 달려요.',warn:'잔가시가 피부에 잘 박혀요. 집게나 두꺼운 장갑을 쓰세요.',pet:'독성은 낮지만 가시에 다칠 수 있어요.',safe:1},
+ fenestraria:{n:'오십령옥',a:'오십령옥,페네스트라리아,베이비토스',l:'Fenestraria rhopalophylla',f:'번행초과',g:'succ',k:'succ',d:18,habit:'손가락 같은 잎 끝이 투명한 창처럼 되어 있어 빛을 받아들여요.',warn:'여름 더위엔 물을 줄여요. 잎이 갈라지면 물을 너무 많이 준 거예요.',pet:UNK,safe:0},
+ dolphin:{n:'스트링오브돌핀',a:'돌핀,돌고래다육,스트링오브돌핀,세네시오,쿠리오',l:'Curio × peregrinus',f:'국화과',g:'dry',k:'vine',d:10,habit:'잎 모양이 뛰어오르는 돌고래 같아요. 녹영보다 튼튼한 편이에요.',pet:'반려동물에게 유독해요.',safe:0},
+ prostrata:{n:'거북이페페',a:'거북이페페,스트링오브터틀,페페로미아,프로스트라타',l:'Peperomia prostrata',f:'후추과',g:'humid',k:'vine',d:6,habit:'거북 등껍질 무늬의 동전만 한 잎이 늘어져요. 작은 화분과 높은 습도를 좋아해요.',pet:OK,safe:1},
+
+ cordyline:{n:'코르딜리네 (홍죽)',a:'코르딜리네,홍죽,레드스타,티플랜트,코딜리네',l:'Cordyline fruticosa',f:'비짜루과',g:'tree',k:'cane',d:8,light:'밝은 빛. 빛이 많아야 잎 색이 진해요.',habit:'붉은·분홍·자주색 잎이 줄기 끝에 모여 나요. 드라세나와 비슷해요.',pet:'반려동물에게 유독해요.',safe:0},
+ cissus:{n:'시서스',a:'시서스,엘렌다니카,그레이프아이비,시서스엘렌다니카',l:'Cissus rhombifolia',f:'포도과',g:'tropical',k:'vine',d:7,habit:'덩굴손으로 감고 올라가는 포도 친척. 그늘에 강하고 튼튼해요.',pet:OK,safe:1},
+ mascul:{n:'마삭줄',a:'마삭줄,오색마삭줄,초설마삭,무늬마삭,마삭',l:'Trachelospermum asiaticum',f:'협죽도과',g:'tree',k:'vine',d:5,temp:'추위에 강해 베란다에서도 겨울을 나요.',habit:'새순이 분홍·흰색으로 나오는 오색마삭줄이 인기예요. 빛을 많이 받을수록 색이 고와요.',pet:'반려동물에게 유독해요.',safe:0},
+ muehlenbeckia:{n:'트리안',a:'트리안,뮤렌베키아,와이어바인',l:'Muehlenbeckia complexa',f:'마디풀과',g:'humid',k:'vine',d:3,light:'밝은 빛과 통풍이 꼭 필요해요.',water:'물을 아주 좋아해요. 겉흙만 말라도 흠뻑. 한 번 말리면 잎이 우수수 떨어져요.',habit:'철사 같은 갈색 줄기에 작은 둥근 잎이 촘촘히 달려요.',warn:'잎이 떨어지면 물 마름, 줄기 속이 갈색으로 마르면 통풍 부족이에요.',pet:UNK,safe:0},
+ liriope:{n:'맥문동',a:'맥문동,무늬맥문동,리리오페',l:'Liriope muscari',f:'비짜루과',g:'tropical',k:'grass',d:7,temp:'추위에 강해 실외에서도 겨울을 나요.',light:'반그늘. 그늘에 강해요.',habit:'가는 띠 모양 잎이 모여 나고 늦여름에 보라 꽃대가 올라와요.',pet:OK,safe:1},
+ caladium:{n:'칼라디움',a:'칼라디움,칼라듐,하트잎',l:'Caladium bicolor',f:'천남성과',g:'humid',k:'arrow',d:5,habit:'얇은 하트 잎에 분홍·흰·빨강 무늬가 화려해요. 가을에 잎이 지면 알뿌리를 쉬게 해요.',pet:TOX,safe:0},
+ mossball:{n:'이끼 (비단이끼·이끼볼)',a:'이끼,비단이끼,이끼볼,테라리움이끼,모스',l:'Bryophyta',f:'이끼류',g:'humid',dm:'moss',k:'grass',d:3,light:'밝은 간접광. 직사광엔 금방 말라요.',water:'분무로 늘 촉촉하게. 이끼볼은 마르면 물에 잠깐 담가요.',habit:'뿌리 대신 잎 전체로 물을 흡수해요. 유리병(테라리움) 안에서 잘 자라요.',pet:OK,safe:1},
+
+ blueberry:{n:'블루베리',a:'블루베리,채소,텃밭,과일나무',l:'Vaccinium corymbosum',f:'진달래과',g:'sun',k:'tree',d:3,soil:'산성 흙이 꼭 필요해요. 피트모스를 절반 이상 섞어요.',habit:'두 품종 이상 함께 키우면 열매가 잘 달려요. 겨울 추위를 겪어야 봄에 꽃이 펴요.',pet:OK,safe:1},
+ fig:{n:'무화과',a:'무화과,무화과나무,피쿠스카리카,과일나무',l:'Ficus carica',f:'뽕나무과',g:'sun',k:'paddle',d:3,habit:'손바닥 모양 큰 잎. 꽃이 열매 속에 숨어 피어요. 물을 많이 먹어요.',warn:'흰 진액이 피부에 자극을 줘요.',pet:'반려동물에게 유독해요.',safe:0},
+ coffee:{n:'커피나무',a:'커피나무,커피,아라비카',l:'Coffea arabica',f:'꼭두서니과',g:'tropical',k:'round',d:6,light:'밝은 간접광. 강한 직사광엔 잎이 타요.',habit:'윤기 나는 물결 잎. 3~4년 자라면 흰 꽃이 피고 빨간 열매가 달려요.',warn:'잎 끝이 갈색으로 마르면 건조한 공기나 물 마름이에요.',pet:'반려동물에게 유독해요(카페인).',safe:0},
+ avocado:{n:'아보카도',a:'아보카도,아보카도나무',l:'Persea americana',f:'녹나무과',g:'sun',k:'paddle',d:5,habit:'먹고 남은 씨를 물에 반쯤 담가 두면 싹이 나요. 키가 빨리 자라니 윗순을 잘라 옆가지를 내요.',pet:'반려동물에게 유독해요.',safe:0},
+ osmanthus:{n:'금목서',a:'금목서,은목서,목서,오스만투스',l:'Osmanthus fragrans',f:'물푸레나무과',g:'sun',k:'tree',d:6,temp:'추위에 비교적 강해요(-5℃ 정도).',habit:'가을에 작은 주황 꽃이 피고 향이 아주 멀리 퍼져요. 흰 꽃은 은목서예요.',pet:UNK,safe:0},
+
+ impatiens:{n:'임파첸스',a:'임파첸스,아프리카봉선화,서양봉선화,뉴기니아',l:'Impatiens spp.',f:'봉선화과',g:'flower',k:'pep',d:3,light:'반그늘. 강한 직사광은 피해요.',water:'물을 좋아해요. 흙이 마르면 바로 처져요.',habit:'봄부터 가을까지 꽃이 쉬지 않고 펴요.',pet:OK,safe:1},
+ petunia:{n:'페튜니아',a:'페튜니아,피튜니아,사피니아,칼리브라코아,밀리언벨',l:'Petunia × atkinsiana',f:'가지과',g:'sun',k:'pep',d:2,habit:'나팔 모양 꽃이 봄~가을 계속 펴요. 시든 꽃을 따 주고, 늘어지면 줄기를 반쯤 잘라 다시 풍성하게.',pet:OK,safe:1},
+ pansy:{n:'팬지·비올라',a:'팬지,비올라,삼색제비꽃',l:'Viola × wittrockiana',f:'제비꽃과',g:'sun',k:'pep',d:3,temp:'5~18℃의 서늘한 날씨를 좋아해요. 더위에 약해요.',habit:'늦가을~봄에 꽃이 펴요. 시든 꽃을 바로 따면 계속 펴요.',pet:OK,safe:1},
+ marigold:{n:'메리골드',a:'메리골드,마리골드,만수국,천수국',l:'Tagetes spp.',f:'국화과',g:'sun',k:'pep',d:3,habit:'주황·노랑 꽃이 오래 펴요. 특유의 냄새가 있어 해충을 쫓는다고 텃밭에 같이 심기도 해요.',pet:'반려동물에게 가벼운 자극을 줄 수 있어요.',safe:0},
+ carnation:{n:'카네이션',a:'카네이션,카네이숀,패랭이',l:'Dianthus caryophyllus',f:'석죽과',g:'sun',k:'grass',d:4,water:'겉흙이 마르면. 잎과 꽃에 물이 닿지 않게.',habit:'5월에 많이 받는 화분 꽃. 시든 꽃대를 잘라 주면 새 꽃이 올라와요.',pet:'반려동물에게 가벼운 자극을 줄 수 있어요.',safe:0},
+ tulip:{n:'튤립',a:'튤립,구근',l:'Tulipa spp.',f:'백합과',g:'flower',k:'grass',d:5,temp:'5~15℃. 서늘해야 꽃이 오래가요.',habit:'봄꽃. 알뿌리가 겨울 추위를 겪어야 꽃이 펴요. 꽃이 지면 잎이 마를 때까지 두었다가 알뿌리를 캐요.',pet:'반려동물에게 유독해요(특히 알뿌리).',safe:0},
+ freesia:{n:'프리지아',a:'프리지아,프리지어,구근',l:'Freesia spp.',f:'붓꽃과',g:'flower',k:'grass',d:5,temp:'10~18℃. 서늘한 곳에서 꽃이 오래가요.',habit:'봄에 향기 진한 꽃이 한쪽으로 줄지어 펴요.',pet:OK,safe:1},
+ ranunculus:{n:'라넌큘러스',a:'라넌큘러스,라넌큐러스,구근',l:'Ranunculus asiaticus',f:'미나리아재비과',g:'flower',k:'pep',d:4,temp:'5~15℃. 서늘해야 해요.',habit:'얇은 꽃잎이 수십 겹으로 겹친 봄꽃이에요.',pet:'반려동물에게 유독해요.',safe:0},
+ muscari:{n:'무스카리',a:'무스카리,포도히아신스,구근',l:'Muscari spp.',f:'비짜루과',g:'flower',k:'grass',d:5,temp:'추위에 강해요. 겨울 추위를 겪어야 꽃이 펴요.',habit:'포도송이 같은 작은 보라 꽃이 봄에 펴요.',pet:'반려동물에게 유독할 수 있어요(알뿌리).',safe:0},
+ fuchsia:{n:'후크시아',a:'후크시아,푸크시아,귀걸이꽃',l:'Fuchsia spp.',f:'바늘꽃과',g:'flower',k:'vine',d:3,light:'밝은 반그늘. 강한 직사광은 피해요.',temp:'10~22℃. 여름 더위에 약해요.',habit:'귀걸이처럼 매달리는 꽃. 걸이 화분에 잘 어울려요.',pet:OK,safe:1},
+ bougainvillea:{n:'부겐빌레아',a:'부겐빌레아,부겐베리아,부겐빌리아',l:'Bougainvillea spp.',f:'분꽃과',g:'sun',k:'tree',d:5,water:'겉흙이 충분히 마르면. 약간 건조해야 꽃이 많이 펴요.',habit:'종이 같은 분홍·자주 포엽이 꽃처럼 보여요. 가지에 가시가 있어요.',pet:'반려동물에게 가벼운 독성이 있어요.',safe:0},
+ hibiscus:{n:'히비스커스',a:'히비스커스,하와이무궁화,부상화',l:'Hibiscus rosa-sinensis',f:'아욱과',g:'sun',k:'round',d:3,habit:'큰 꽃이 하루 이틀 피고 지지만 계속 새로 펴요. 물을 많이 먹어요.',warn:'꽃봉오리가 떨어지면 물 마름이나 자리 이동 때문이에요.',pet:OK,safe:1},
+
+ cymbidium:{n:'심비디움',a:'심비디움,서양란,난',l:'Cymbidium 교배종',f:'난초과',g:'orchid',k:'orchid',d:6,light:'밝은 빛. 봄~가을엔 베란다 햇빛이 좋아요.',temp:'가을에 밤낮 기온차(10℃ 이상)를 겪어야 꽃대가 올라와요.',habit:'긴 띠 모양 잎에 겨울~봄 꽃이 두 달 넘게 펴요. 다른 서양란보다 추위에 강해요.',pet:OK,safe:1},
+ oncidium:{n:'온시디움',a:'온시디움,댄싱레이디,서양란,난',l:'Oncidium spp.',f:'난초과',g:'orchid',k:'orchid',d:6,habit:'춤추는 사람처럼 생긴 작은 노란 꽃이 가득 펴요. 통통한 가짜 구근(벌브)에 물을 저장해요.',pet:OK,safe:1},
+ neofinetia:{n:'풍란',a:'풍란,부귀란,반다,동양란,난',l:'Vanda falcata',f:'난초과',g:'orchid',dm:'moss',k:'orchid',d:4,habit:'수태로 감싸 돌이나 나무에 붙여 키우는 작은 난이에요. 초여름에 향기로운 흰 꽃이 펴요.',warn:'통풍이 나쁘면 뿌리가 썩어요.',pet:OK,safe:1},
+ chunran:{n:'춘란 (동양란)',a:'춘란,동양란,한란,보춘화,난',l:'Cymbidium goeringii',f:'난초과',g:'orchid',k:'grass',d:6,soil:'난석(굵은 난 전용 돌)에 심어요.',water:'난석 겉이 마르면 화분 밑으로 물이 흐를 만큼 흠뻑.',habit:'우리나라 산에 자생하는 난이에요. 이른 봄에 은은한 향의 연두 꽃이 펴요.',pet:OK,safe:1}
+});
+SP.boston.a+=',더피,더피고사리';SP.ardisia.a+=',천냥금';
 const EX={monstera:['tropical','델리시오사,몬스테라'],pothos:['tropical','포토스,스킨,엔조이,마블퀸,골든포토스,에피프레넘'],sansevieria:['dry','스투키,산세베리아,산세비에리아,문샤인,하니,로렌티'],zz:['dry','자미오쿨카스,돈나무,레이븐,zz플랜트'],rubber:['tree','인도고무나무,엘라스티카,버건디,티네케,피쿠스'],schefflera:['tree','쉐플레라,세플레라,홍콩야자수'],chamaedorea:['palm','테이블야자수,파러팜'],areca:['palm','아레카,황야자'],strelitzia:['tree','극락조,여인초,니콜라이,스트렐리치아'],olive:['sun','올리브'],calathea:['humid','오르나타,마코야나,퓨전화이트,화이트스타,진저,루피바르바,메달리온'],succulent:['succ','에케베리아,다육,다육이,세덤,그랍토'],peperomia:['tropical','페페,청페페로미아,수박페페,호프'],dracaena:['tree','드라세나,프라그란스,맛상게아나,행운나무']};
 for(const k in EX){SP[k].g=EX[k][0];SP[k].a=EX[k][1]}
 SP.tillandsia.dm='mount';SP.platycerium.dm='mount';
