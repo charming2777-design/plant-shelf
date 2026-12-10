@@ -1,5 +1,5 @@
 // 식물 선반 오프라인 캐시: 페이지는 새 버전을 먼저 받고, 그림·글꼴은 저장해 둔 것을 먼저 써요.
-const V = 'plant-shelf-v8';
+const V = 'plant-shelf-v9';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'img/hero.webp'];
 
 self.addEventListener('install', e => {

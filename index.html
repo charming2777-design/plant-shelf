@@ -197,6 +197,7 @@ dialog.cald{width:min(900px,calc(100vw - 24px))}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;z-index:9;max-width:calc(100vw - 32px)}
 .toast button{min-height:36px;background:transparent;color:inherit;border-color:currentColor}
 .toast[hidden]{display:none}
+.toast{width:max-content}#tmsg{text-wrap:balance;word-break:keep-all;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.toast button{white-space:nowrap;flex:none}
 footer{font-size:13px;color:var(--muted)}
 .empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--muted)}
 .pests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
@@ -361,7 +362,6 @@ Object.assign(SP,{
  selloum:{n:'셀로움',a:'셀렘,셀로움,필로덴드론 셀로움',l:'Thaumatophyllum bipinnatifidum',g:'tropical',k:'mon',light:'밝은 빛. 반나절 햇빛도 잘 견뎌요.',habit:'깊게 갈라진 큰 잎이 퍼지듯 자라 자리를 넓게 차지해요.',pet:TOX,safe:0},
  brasil:{n:'필로덴드론 브라질',a:'브라질,하트필로덴드론,옥시카르디움,필로덴드론',l:'Philodendron hederaceum ‘Brasil’',g:'tropical',k:'vine',c:['#4f9a46','#2e6e30','#e3d75a'],habit:'하트 잎에 노란 줄무늬, 길게 늘어지며 자라요. 스킨답서스만큼 쉬워요.',pet:TOX,safe:0},
  adansonii:{n:'몬스테라 아단소니',a:'아단소니,구멍몬스테라,몬스테라',l:'Monstera adansonii',g:'tropical',k:'vine',habit:'잎에 구멍이 숭숭 뚫린 덩굴성 몬스테라. 지지대를 타고 오르게 하면 잎이 커져요.',pet:TOX,safe:0},
- albo:{n:'몬스테라 알보',a:'알보,무늬몬스테라,바리에가타,몬스테라',l:'Monstera deliciosa ‘Albo Variegata’',g:'tropical',k:'mon',c:['#3d7f4a','#2a5e35','#f4f4ec'],habit:'흰 무늬는 엽록소가 없어 일반 몬스테라보다 느리게 자라요.',warn:'흰 부분 갈변은 직사광·건조 때문이에요. 습도를 높여 주세요.',pet:TOX,safe:0},
  syngonium:{n:'싱고니움',a:'싱고니움,싱고니엄,네온싱고니움',l:'Syngonium podophyllum',g:'tropical',k:'arrow',c:['#7fb07a','#4f8a4f','#e8f2e4'],habit:'화살촉 잎이 자라면서 갈라진 모양으로 변해요. 덩굴처럼 뻗어요.',pet:TOX,safe:0},
  aglaonema:{n:'아글라오네마',a:'아글라,레드아글라오네마,시암오로라,스노우사파이어',l:'Aglaonema spp.',g:'tropical',k:'oval',c:['#5a8a50','#c4486a','#f0c0cc'],light:'반그늘~밝은 간접광. 붉은 무늬 품종은 빛이 더 필요해요.',habit:'잎 무늬가 화려하고 그늘에 강한 편. 따뜻한 곳을 좋아해요.',pet:TOX,safe:0},
  dieffenbachia:{n:'디펜바키아',a:'디펜바키아,디펜바끼아',l:'Dieffenbachia spp.',g:'tropical',k:'paddle',c:['#4f9a52','#2f6e38','#e6f0d8'],habit:'큰 잎에 흰 반점 무늬. 줄기가 굵게 자라요.',warn:'수액이 입에 닿으면 혀가 붓고 아파요. 만진 뒤 손을 씻으세요.',pet:'반려동물과 아이에게 유독해요. 입이 붓는 증상이 생겨요.',safe:0},
@@ -437,7 +437,6 @@ Object.assign(SP,{
  luciae:{n:'당인',a:'당인,플랩잭,패들플랜트,칼랑코에,루시아에,티르시플로라',l:'Kalanchoe luciae',f:'돌나물과',g:'succ',k:'succ',d:14,habit:'동전처럼 납작하고 둥근 잎이 겹겹이 나요. 햇빛을 받으면 가장자리가 빨갛게 물들어요.',pet:'반려동물에게 유독해요.',safe:0},
  daigremontiana:{n:'천손초',a:'천손초,칼랑코에,다이그레몬티아나,브리오필룸',l:'Kalanchoe daigremontiana',f:'돌나물과',g:'succ',k:'sword',d:12,habit:'잎 가장자리에 작은 새끼 식물이 줄지어 생겨 떨어지면 바로 자라요. 번식력이 아주 강해요.',pet:'반려동물에게 매우 유독해요(심장 독성).',safe:0},
  beharensis:{n:'선녀무',a:'선녀무,칼랑코에,베하렌시스',l:'Kalanchoe beharensis',f:'돌나물과',g:'succ',k:'paddle',d:14,habit:'큰 세모 잎이 갈색 솜털로 덮여 벨벳 같아요. 나무처럼 크게 자라요.',pet:'반려동물에게 유독해요.',safe:0},
- calandiva:{n:'칼란디바 (겹꽃 칼랑코에)',a:'칼란디바,겹꽃칼랑코에,퀸로즈,칼랑코에,칼란코에',l:'Kalanchoe blossfeldiana ‘Calandiva’',f:'돌나물과',g:'succ',k:'pep',d:10,light:'밝은 빛, 직사광도 좋아요.',habit:'장미처럼 겹으로 피는 칼랑코에예요. 밤이 길어지는 가을에 꽃눈이 생겨 겨울~봄에 펴요.',warn:'다시 꽃을 보려면 9월부터 6주쯤 밤에 빛을 가려 하루 14시간 어둡게 해 주세요.',pet:'반려동물에게 유독해요.',safe:0},
  cotyledon:{n:'웅동자',a:'웅동자,곰발,곰발바닥,베어스포,코틸레돈',l:'Cotyledon tomentosa',f:'돌나물과',g:'succ',k:'succ',d:14,habit:'솜털 덮인 통통한 잎 끝에 빨간 톱니가 있어 곰 발바닥 같아요. 여름 더위와 습기에 약해요.',warn:'한여름엔 물을 줄이고 바람이 잘 통하는 곳에 두세요.',pet:'반려동물에게 유독해요.',safe:0},
  aeonium:{n:'흑법사',a:'흑법사,에오니움,아에오니움,쯔바르트코프',l:'Aeonium arboreum ‘Zwartkop’',f:'돌나물과',g:'succ',k:'succ',d:12,habit:'검붉은 잎이 꽃처럼 모여 줄기 끝에 달려요. 서늘한 계절에 자라고 한여름엔 쉬어요(겨울형).',warn:'여름에 잎이 오므라드는 건 휴면이에요. 이때는 물을 줄여요.',pet:UNK,safe:0},
  sempervivum:{n:'셈퍼비붐',a:'셈퍼비붐,셈페르비붐,바위연꽃,하우스릭,거미줄바위솔',l:'Sempervivum spp.',f:'돌나물과',g:'sun',k:'succ',d:10,temp:'추위에 아주 강해 베란다·실외에서 겨울을 나요.',habit:'장미 모양 잎이 모여 나고 옆으로 새끼를 많이 쳐요. 꽃이 핀 포기는 죽고 새끼가 이어 자라요.',pet:OK,safe:1},
@@ -486,7 +485,6 @@ Object.assign(SP,{
 
  scandens:{n:'필로덴드론 하트 (스캔든스)',a:'스캔든스,하트필로,하트잎필로덴드론,헤데라세움,미칸스,필로덴드론',l:'Philodendron hederaceum',f:'천남성과',g:'tropical',k:'vine',d:7,habit:'하트 모양 잎의 덩굴. 스킨답서스와 비슷하지만 잎이 더 얇고 끝이 뾰족해요. 벨벳 잎 품종은 미칸스예요.',pet:TOX,safe:0},
  gloriosum:{n:'필로덴드론 글로리오섬',a:'글로리오섬,필로덴드론,글로리오숨',l:'Philodendron gloriosum',f:'천남성과',g:'humid',k:'oval',d:6,habit:'벨벳 하트 잎에 흰 잎맥. 줄기가 흙 위를 기어가며 자라서 길쭉한 화분이 좋아요.',pet:TOX,safe:0},
- thai:{n:'몬스테라 타이콘스텔레이션',a:'타이콘,타이콘스텔레이션,몬스테라,무늬몬스테라',l:'Monstera deliciosa ‘Thai Constellation’',f:'천남성과',g:'tropical',k:'mon',d:7,habit:'크림색 점무늬가 별자리처럼 흩어져 있어요. 무늬가 안정적이라 알보보다 튼튼해요.',pet:TOX,safe:0},
  tetrasperma:{n:'히메몬스테라',a:'히메몬스테라,미니몬스테라,라피도포라,테트라스페르마',l:'Rhaphidophora tetrasperma',f:'천남성과',g:'tropical',k:'mon',d:7,habit:'몬스테라처럼 갈라진 작은 잎. 몬스테라와는 다른 속이에요. 빨리 자라 지지대가 있으면 좋아요.',pet:TOX,safe:0},
  pictus:{n:'스킨답서스 픽투스',a:'픽투스,실버새틴,새틴포토스,엑소티카,스킨',l:'Scindapsus pictus',f:'천남성과',g:'tropical',k:'vine',d:9,habit:'두꺼운 잎에 은빛 반점. 잎이 안으로 말리면 물 달라는 신호예요.',pet:TOX,safe:0},
  crystallinum:{n:'안스리움 크리스탈리넘',a:'크리스탈리넘,클라리네비움,안스리움,관엽안스리움',l:'Anthurium crystallinum',f:'천남성과',g:'humid',k:'arrow',d:5,soil:'바크 4 : 펄라이트 3 : 배양토 3. 뿌리에 공기가 잘 통하게.',habit:'벨벳 하트 잎에 은빛 잎맥. 꽃보다 잎을 보는 안스리움이에요.',pet:TOX,safe:0},
@@ -622,12 +620,18 @@ SP.tillandsia.dm='mount';SP.platycerium.dm='mount';
 const FAM={'천남성과':'monstera pothos zz frydek polly blackvelvet dragonscale odora birkin pinkprincess congo selloum brasil adansonii albo syngonium aglaonema dieffenbachia spathiphyllum anthurium','비짜루과':'sansevieria dracaena spider luckybamboo marginata compacta','뽕나무과':'rubber lyrata bengal umbellata benjamina','두릅나무과':'schefflera ivy happytree','야자나무과':'chamaedorea areca kentia rhapis','극락조화과':'strelitzia','물푸레나무과':'olive','마란타과':'calathea maranta stromanthe','돌나물과':'succulent jade kalanchoe','후추과':'peperomia','쐐기풀과':'pilea','쥐꼬리망초과':'fittonia','닭의장풀과':'tradescantia','협죽도과':'hoya dischidia','선인장과':'rhipsalis cactus xmascactus','아욱과':'pachira','능소화과':'nokbosu','소철과':'cycas','아스포델루스과':'aloe haworthia','운향과':'lemon','꿀풀과':'rosemary lavender basil','측백나무과':'goldcrest','도금양과':'eucalyptus','줄고사리과':'boston','봉의꼬리과':'adiantum','꼬리고사리과':'asplenium','고란초과':'platycerium','난초과':'phalaenopsis dendrobium','파인애플과':'tillandsia','게스네리아과':'violet','베고니아과':'begonia','앵초과':'cyclamen','쥐손이풀과':'geranium'};
 for(const f in FAM)for(const k of FAM[f].split(' '))if(SP[k])SP[k].f=f;
 SP.tradescantia.n='트라데스칸티아 (기타 품종)';SP.tradescantia.a='트라데스칸티아,달개비,자주달개비';
-SP.kalanchoe.a+=',웨딩칼랑코에,웨딩,블로스펠디아나';SP.kalanchoe.k='pep';
-SP.geranium.k='pep';SP.lavender.k='grass';SP.xmascactus.k='vine';
+SP.kalanchoe.a+=',웨딩칼랑코에,웨딩,블로스펠디아나,칼란디바,겹꽃칼랑코에,퀸로즈';SP.kalanchoe.habit+=' 웨딩칼랑코에·칼란디바(겹꽃) 같은 품종도 같은 방법으로 키워요.';
+SP.monstera.a+=',알보,몬스테라알보,무늬몬스테라,바리에가타,타이콘,타이콘스텔레이션';SP.monstera.habit=(SP.monstera.habit||'')+' 알보·타이콘스텔레이션 같은 무늬 품종도 같은 방법으로 키워요. 흰 무늬가 많을수록 천천히 자라고, 직사광에 무늬가 잘 타요.';
+SP.rubber.a=(SP.rubber.a?SP.rubber.a+',':'')+'무늬고무나무,무늬인도고무나무,멜라니,루비';SP.rubber.habit=(SP.rubber.habit||'')+' 무늬고무나무(티네케·루비)도 같은 방법으로 키워요.';
+const MERGED={calandiva:'kalanchoe',albo:'monstera',thai:'monstera'};
+const KM={"scheff":"fatsia schefflera happytree polyscias","ivy":"ivy","coin":"watercoin","aglao":"birkin pinkprincess aglaonema gloriosum congo dieffenbachia","pistia":"pistia","trad":"tradescantia zebrina nanouk fluminensis pallida callisia gibasis spathacea sillamontana","commelina":"ohiensis commelina","hoya":"hoya dischidia rosary kerrii hoyacompacta mascul","adenium":"adenium","xmas":"xmascactus fishbone epiphyllum","rhipsalis":"rhipsalis","succ":"morganianum","jade":"jade hobbit gollum hummel daigremontiana beharensis","kalan":"kalanchoe","senecio":"rowleyanus radicans dolphin","daisy":"gerbera chrysanthemum marguerite marigold stevia","lettuce":"lettuce","lyrata":"lyrata umbellata fig","benjamin":"benjamina","pumila":"pumila","hope":"hope prostrata","pilea":"pilea cadierei glauca","nepenthes":"nepenthes","cissus":"cissus","trian":"muehlenbeckia","fuchsia":"fuchsia","asparagus":"asparagus","hyacinth":"hyacinth muscari","sword":"aspidistra","aloe":"aloe gasteria attenuata haworthia","amaryllis":"amaryllis clivia","narcissus":"narcissus","scallion":"scallion","brom":"guzmania aechmea","tillandsia":"tillandsia","cycas":"cycas","fern":"boston","davallia":"davallia","papyrus":"cyperus papyrus","staghorn":"platycerium bluestar","avocado":"avocado","citrus":"lemon kumquat murraya","rosemary":"rosemary thyme","herb":"basil coleus mint vicks lemonbalm perilla sage oregano","lavender":"lavender","goldcrest":"goldcrest","eucalyptus":"eucalyptus myrtle","euphorbia":"kaimagyoku milii obesa trigona tirucalli","croton":"croton","poinsettia":"poinsettia","portulacaria":"portulacaria","tomato":"tomato pepper","petunia":"petunia brunfelsia","ardisia":"ardisia coralberry","cyclamen":"cyclamen primula","sophora":"sophora","araucaria":"araucaria","nandina":"nandina","azalea":"azalea","blueberry":"blueberry","bougain":"bougainvillea","pachira":"pachira","hibiscus":"hibiscus","nokbosu":"nokbosu","clusia":"clusia","camellia":"camellia","gardenia":"gardenia coffee","hydrangea":"hydrangea","rose":"rose","strawberry":"strawberry","begonia":"begonia","lithops":"lithops conophytum fenestraria","marimo":"marimo","fittonia":"fittonia hypoestes","adiantum":"adiantum","violet":"violet gloxinia","geranium":"geranium citrosa","oxalis":"oxalis","hyacinthw":"hyacinthw","waterlily":"waterlily","flytrap":"sundew flytrap","parsley":"parsley coriander","impatiens":"impatiens","pansy":"pansy","ranunculus":"ranunculus","asplenium":"asplenium","selaginella":"selaginella","sarracenia":"sarracenia","lemongrass":"lemongrass","moss":"mossball","carnation":"carnation","tulip":"tulip","freesia":"freesia","chunran":"chunran"};
+for(const k in KM)for(const s of KM[k].split(' '))if(SP[s])SP[s].k=k;
 const FEAT=['monstera','pothos','sansevieria','zz','frydek','rubber','lyrata','schefflera','chamaedorea','areca','strelitzia','olive','calathea','succulent','peperomia','dracaena','spathiphyllum','pilea','hoya','phalaenopsis'];
 function S(k){const s=SP[k];if(!s)return null;const g=G[s.g||'tropical'];return {...g,...s,warn:s.warn||g.warn,p:PS[k]||s.p||g.p,k:s.k||g.k}}
-function spOf(p){if(p.sp==='custom'){const g=G[p.cg]||G.tropical;return {...g,n:p.cn||'직접 추가한 식물',l:'목록에 없어 직접 추가한 식물',g:p.cg,habit:`목록에 없는 식물이라 ‘${g.label}’ 유형의 일반 안내를 보여 드려요.`,pet:'반려동물 독성 정보가 없어요. 먹지 않게 주의하세요.',safe:0,c:null}}return S(p.sp)||S('monstera')}
+function spOf(p){if(p.sp==='custom'){const g=G[p.cg]||G.tropical;return {...g,n:p.cn||'직접 추가한 식물',l:'목록에 없어 직접 추가한 식물',g:p.cg,habit:`목록에 없는 식물이라 ‘${g.label}’ 유형의 일반 안내를 보여 드려요.`,pet:'반려동물 독성 정보가 없어요. 먹지 않게 주의하세요.',safe:0,c:null}}return S(MERGED[p.sp]||p.sp)||S('monstera')}
 const nameOf=p=>p.name||spOf(p).n;
+const shortN=p=>nameOf(p).replace(/\s*\(.*?\)\s*/g,'').trim()||nameOf(p);
+const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c<11172?(c%28?a:b):a+'('+b+')')};
 const SY=[
  ['아래쪽 잎부터 노랗게 변해요',{over:3,under:1,dark:1}],
  ['흙이 젖어 있는데 잎이 축 처져요',{over:3}],
@@ -733,7 +737,7 @@ function openDet(){document.documentElement.classList.add('detopen');$('#det').s
 function closeDet(){if(!detOpen())return;if(history.state&&history.state.det)history.back();else document.documentElement.classList.remove('detopen')}
 addEventListener('popstate',()=>{document.documentElement.classList.remove('detopen');if(goHash){const t=document.querySelector(goHash);goHash=null;if(t)t.scrollIntoView({block:'start'})}});
 
-const KINDS=new Set(['mon','vine','sword','zz','round','palm','tree','succ','oval','paddle','pep','cane','arrow','cactus','orchid','flower','grass']);
+const KINDS=new Set(['adenium','adiantum','aglao','aloe','amaryllis','araucaria','ardisia','arrow','asparagus','asplenium','avocado','azalea','begonia','benjamin','blueberry','bougain','brom','cactus','camellia','cane','carnation','chunran','cissus','citrus','clusia','coin','commelina','croton','cycas','cyclamen','daisy','davallia','eucalyptus','euphorbia','fern','fittonia','flower','flytrap','freesia','fuchsia','gardenia','geranium','goldcrest','grass','herb','hibiscus','hope','hoya','hyacinth','hyacinthw','hydrangea','impatiens','ivy','jade','kalan','lavender','lemongrass','lettuce','lithops','lyrata','marimo','mon','moss','nandina','narcissus','nepenthes','nokbosu','orchid','oval','oxalis','pachira','paddle','palm','pansy','papyrus','parsley','pep','petunia','pilea','pistia','poinsettia','portulacaria','pumila','ranunculus','rhipsalis','rose','rosemary','round','sarracenia','scallion','scheff','selaginella','senecio','sophora','staghorn','strawberry','succ','sword','tillandsia','tomato','trad','tree','trian','tulip','vine','violet','waterlily','xmas','zz']);
 const pic=k=>`<img class="pic" src="img/k-${KINDS.has(k)?k:'mon'}.webp" alt="" loading="lazy" decoding="async" width="480" height="480">`;
 function calc(p){
  const s=spOf(p),eff=effDays(s,p),last=p.log&&p.log.length?p.log[0]:p.created;
@@ -843,7 +847,7 @@ function upd(id,fn){
  persist(nw);render();return old;
 }
 let exList=null;const exCur=()=>{if(!exList)exList=examples();return exList};
-function water(id){const old=upd(id,p=>{p.log=[Date.now(),...p.log].slice(0,30);p.snooze=0});if(old){const n=nameOf(old);toast(`${n}에게 물을 줬어요.`,()=>{upd(id,p=>{p.log=old.log;p.snooze=old.snooze})})}}
+function water(id){const old=upd(id,p=>{p.log=[Date.now(),...p.log].slice(0,30);p.snooze=0});if(old){const n=nameOf(old);toast(`${shortN(old)}에게 물을 줬어요`,()=>{upd(id,p=>{p.log=old.log;p.snooze=old.snooze})})}}
 function snooze(id){const old=upd(id,p=>{p.snooze=sod(Date.now())+2*DAY});if(old)toast('이틀 뒤에 다시 알려 드릴게요.',()=>upd(id,p=>{p.snooze=old.snooze}))}
 let tt;function toast(m,u){$('#tmsg').textContent=m;undoFn=u||null;$('#undo').hidden=!u;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,6000)}
 $('#undo').onclick=()=>{if(undoFn)undoFn();undoFn=null;$('#toast').hidden=true};
@@ -872,13 +876,14 @@ const ALLK=Object.keys(SP).sort((a,b)=>SP[a].n.localeCompare(SP[b].n,'ko'));
 const FAMC={};ALLK.forEach(k=>{const f=SP[k].f||'기타';FAMC[f]=(FAMC[f]||0)+1});const FAMN=Object.keys(FAMC).length;
 const FAMK=ALLK.slice().sort((a,b)=>(SP[a].f||'').localeCompare(SP[b].f||'','ko')||SP[a].n.localeCompare(SP[b].n,'ko'));
 $('#cg').innerHTML=Object.entries(G).map(([k,g])=>`<option value="${k}">${g.label}</option>`).join('');
+const hint=(s,q)=>{if(!q||norm(s.n).includes(q))return '';const a=(s.a||'').split(',').find(x=>norm(x).includes(q));return a?` · ${esc(a)}`:''};
 function renderPick(){
  const q=norm($('#q').value.trim());
  const keys=q?ALLK.filter(k=>{const s=SP[k];return norm(s.n+','+(s.a||'')+','+s.l+','+(s.f||'')).includes(q)}):tab==='feat'?FEAT:tab==='fam'?FAMK:ALLK;
  $('#tabF').setAttribute('aria-pressed',!q&&tab==='feat');$('#tabA').setAttribute('aria-pressed',!q&&tab==='all');$('#tabM').setAttribute('aria-pressed',!q&&tab==='fam');
  $('#cnt').textContent=q?`검색 결과 ${keys.length}종 (전체 ${ALLK.length}종 중)`:tab==='feat'?`많이 키우는 ${FEAT.length}종`:tab==='fam'?`${FAMN}개 과, 전체 ${ALLK.length}종`:`전체 ${ALLK.length}종, 가나다순`;
  const raw=$('#q').value.trim();
- let lastF=null;$('#pick').innerHTML=keys.map(k=>{const s=S(k),hd=!q&&tab==='fam'&&s.f!==lastF?`<p class="fh">${s.f} · ${FAMC[s.f]}종</p>`:'';lastF=s.f;return `${hd}<button type="button" data-p="${k}" aria-pressed="${k===picked}">${pic(s.k)}${s.n}${s.f?`<span class="fm">${s.f}</span>`:''}</button>`}).join('')+(q?`${keys.length?'':'<p class="note" style="grid-column:1/-1;margin:0">찾는 식물이 목록에 없어요. 아래에서 직접 추가할 수 있어요.</p>'}<button type="button" class="own" data-p="custom" aria-pressed="${picked==='custom'}">‘${esc(raw)}’ 직접 추가하기</button>`:'');
+ let lastF=null;$('#pick').innerHTML=keys.map(k=>{const s=S(k),hd=!q&&tab==='fam'&&s.f!==lastF?`<p class="fh">${s.f} · ${FAMC[s.f]}종</p>`:'';lastF=s.f;return `${hd}<button type="button" data-p="${k}" aria-pressed="${k===picked}">${pic(s.k)}${s.n}${s.f?`<span class="fm">${s.f}${hint(s,q)}</span>`:''}</button>`}).join('')+(q?`${keys.length?'':'<p class="note" style="grid-column:1/-1;margin:0">찾는 식물이 목록에 없어요. 아래에서 직접 추가할 수 있어요.</p>'}<button type="button" class="own" data-p="custom" aria-pressed="${picked==='custom'}">‘${esc(raw)}’ 직접 추가하기</button>`:'');
  $('#custom').hidden=picked!=='custom';{const ps=picked==='custom'?{g:$('#cg').value}:SP[picked],cur=$('#aMed')&&$('#aMed').dataset.sp===picked?$('#aMed').value:medDef(ps);$('#aMedBox').innerHTML=medSel('aMed',cur,ps);$('#aMed').dataset.sp=picked}
  if(picked==='custom'){const g=G[$('#cg').value]||G.tropical;$('#pickNote').textContent=`${g.label} 유형으로 기본 ${g.d}일 간격 · ${g.water}`}
  else{const s=S(picked);$('#pickNote').textContent=`${s.n}: 기본 ${s.d}일 간격 · ${s.water}`}
@@ -897,7 +902,7 @@ $('#addForm').onsubmit=e=>{
  if(v&&v!==ymd(t)){const [y,m,d]=v.split('-').map(Number);t=new Date(y,m-1,d,12).getTime()}
  const p={id:'p'+Date.now().toString(36)+Math.floor(Math.random()*1e4),sp:picked,name:$('#nick').value.trim().slice(0,20),log:[t],created:Date.now(),snooze:0,med:$('#aMed').value};
  if(picked==='custom'){const cn=$('#cn').value.trim().slice(0,30);if(!cn){$('#cn').focus();return}p.cn=cn;p.cg=$('#cg').value;p.base=G[p.cg].d}else p.base=S(picked).d;
- plants=[...plants,p];sel=p.id;persist(p);if(mode!=='db')persist({});render();$('#dlg').close();toast(`${nameOf(p)}을(를) 선반에 올렸어요.`);
+ plants=[...plants,p];sel=p.id;persist(p);if(mode!=='db')persist({});render();$('#dlg').close();toast(`${josa(shortN(p),'을','를')} 선반에 올렸어요`);
 };
 // diagnosis
 function renderDiag(){
