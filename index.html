@@ -287,6 +287,7 @@ footer.band{background:var(--sky);color:var(--ink);border-top:2.5px solid var(--
     <div><label for="nick" style="font-size:14px;font-weight:600">부르는 이름 (선택)</label><input id="nick" maxlength="20" placeholder="예: 거실 몬몬이"></div>
     <div><label for="last" style="font-size:14px;font-weight:600">마지막으로 물 준 날</label><input id="last" type="date"></div>
   </div>
+  <div><label for="aMed" style="font-size:14px;font-weight:600">심은 곳</label><span id="aMedBox"></span></div>
   <p class="note" id="pickNote" style="margin:0"></p>
   <div class="acts" style="justify-content:flex-end"><button type="button" id="cancel">취소</button><button class="pri" id="save" value="ok">선반에 올리기</button></div>
 </form></dialog>
@@ -542,6 +543,7 @@ Object.assign(SP,{
 });
 const EX={monstera:['tropical','델리시오사,몬스테라'],pothos:['tropical','포토스,스킨,엔조이,마블퀸,골든포토스,에피프레넘'],sansevieria:['dry','스투키,산세베리아,산세비에리아,문샤인,하니,로렌티'],zz:['dry','자미오쿨카스,돈나무,레이븐,zz플랜트'],rubber:['tree','인도고무나무,엘라스티카,버건디,티네케,피쿠스'],schefflera:['tree','쉐플레라,세플레라,홍콩야자수'],chamaedorea:['palm','테이블야자수,파러팜'],areca:['palm','아레카,황야자'],strelitzia:['tree','극락조,여인초,니콜라이,스트렐리치아'],olive:['sun','올리브'],calathea:['humid','오르나타,마코야나,퓨전화이트,화이트스타,진저,루피바르바,메달리온'],succulent:['succ','에케베리아,다육,다육이,세덤,그랍토'],peperomia:['tropical','페페,청페페로미아,수박페페,호프'],dracaena:['tree','드라세나,프라그란스,맛상게아나,행운나무']};
 for(const k in EX){SP[k].g=EX[k][0];SP[k].a=EX[k][1]}
+SP.tillandsia.dm='mount';SP.platycerium.dm='mount';
 const FAM={'천남성과':'monstera pothos zz frydek polly blackvelvet dragonscale odora birkin pinkprincess congo selloum brasil adansonii albo syngonium aglaonema dieffenbachia spathiphyllum anthurium','비짜루과':'sansevieria dracaena spider luckybamboo marginata compacta','뽕나무과':'rubber lyrata bengal umbellata benjamina','두릅나무과':'schefflera ivy happytree','야자나무과':'chamaedorea areca kentia rhapis','극락조화과':'strelitzia','물푸레나무과':'olive','마란타과':'calathea maranta stromanthe','돌나물과':'succulent jade kalanchoe','후추과':'peperomia','쐐기풀과':'pilea','쥐꼬리망초과':'fittonia','닭의장풀과':'tradescantia','협죽도과':'hoya dischidia','선인장과':'rhipsalis cactus xmascactus','아욱과':'pachira','능소화과':'nokbosu','소철과':'cycas','아스포델루스과':'aloe haworthia','운향과':'lemon','꿀풀과':'rosemary lavender basil','측백나무과':'goldcrest','도금양과':'eucalyptus','줄고사리과':'boston','봉의꼬리과':'adiantum','꼬리고사리과':'asplenium','고란초과':'platycerium','난초과':'phalaenopsis dendrobium','파인애플과':'tillandsia','게스네리아과':'violet','베고니아과':'begonia','앵초과':'cyclamen','쥐손이풀과':'geranium'};
 for(const f in FAM)for(const k of FAM[f].split(' '))if(SP[k])SP[k].f=f;
 SP.tradescantia.n='트라데스칸티아 (기타 품종)';SP.tradescantia.a='트라데스칸티아,달개비,자주달개비';
@@ -631,7 +633,21 @@ const HDEF={light:'normal',hum:'normal',temp:'normal',air:'normal',pot:'plastic'
 let home={...HDEF};
 const hf=()=>{let f=1;for(const k in ENV){const o=ENV[k].opts.find(x=>x[0]===home[k]);if(o&&typeof o[3]==='number')f*=o[3]}return Math.min(1.5,Math.max(.65,Math.round(f*100)/100))};
 const sf=(s,t)=>{if(home.season==='off')return 1;const m=new Date(t||Date.now()).getMonth(),dry=['dry','succ'].includes(s.g)||['succ','sword','zz'].includes(s.k);if([11,0,1].includes(m))return dry?2:1.5;if([10,2].includes(m))return dry?1.5:1.25;return 1};
-const effDays=(s,p,t)=>Math.max(1,Math.round(p.base*sf(s,t)*hf()));
+const MED={
+ soil:{n:'흙 (화분)',f:1,w:''},
+ bark:{n:'바크·난석',f:.7,w:'바크는 물을 잘 머금지 않아 빨리 말라요. 겉의 바크가 마르고 화분이 가벼워지면 화분째 물에 15~20분 담갔다 빼요.'},
+ moss:{n:'수태',f:1.2,w:'수태는 물을 오래 머금어요. 겉이 바삭하게 마르고 손으로 눌렀을 때 물기가 거의 없을 때 흠뻑 줘요. 늘 젖어 있으면 뿌리가 썩어요.'},
+ mount:{n:'목부작·석부작 (나무·돌에 붙임)',f:.45,w:'뿌리를 감싼 수태가 마르면 통째로 물에 10~20분 담그거나 흠뻑 분무해요. 여름이나 건조한 날엔 거의 매일 필요할 수 있어요.'},
+ semi:{n:'하이드로볼·세미수경',f:1.3,w:'아래 물받이(저수조)가 비면 높이의 1/3 정도만 채워요. 물이 다 마른 뒤 하루 이틀 비워 두면 뿌리가 숨을 쉬어요.'},
+ hydro:{n:'수경재배 (물꽂이)',f:0,w:'흙에 주는 물 대신 병의 물을 갈아 줘요. 뿌리가 잠길 만큼만 새 물로 갈고, 병 안쪽 물때를 씻어 주세요. 줄어든 물은 그때그때 채워요.'}
+};
+const medDef=s=>s.dm||(s.g==='orchid'?'bark':'soil');
+const medOf=(p,s)=>MED[p.med]?p.med:medDef(s);
+const mf=(s,p)=>{const m=medOf(p,s),d=medDef(s);return m===d||m==='hydro'?1:Math.min(1.8,Math.max(.4,MED[m].f/MED[d].f))};
+const isHydro=(p,s)=>medOf(p,s)==='hydro';
+const effDays=(s,p,t)=>isHydro(p,s)?([5,6,7].includes(new Date(t||Date.now()).getMonth())?5:7):Math.max(1,Math.round(p.base*sf(s,t)*hf()*mf(s,p)));
+const wLabel=p=>isHydro(p,spOf(p))?'물 갈았어요':'물 줬어요';
+const medSel=(id,cur,s)=>`<select id="${id}">${Object.entries(MED).map(([k,m])=>`<option value="${k}" ${k===cur?'selected':''}>${m.n}${k===medDef(s)?' · 기본':''}</option>`).join('')}</select>`;
 let plants=[],mode='wait',sel=null,col=null,picked='monstera',undoFn=null,sympt=new Set(),delArm=false;
 // 설치한 앱으로 열었을 때만: 카드를 누르면 상세 화면으로 넘어가요 (?app=1 로도 볼 수 있어요)
 const APP=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||/[?&]app=1\b/.test(location.search);
@@ -659,7 +675,7 @@ function render(){
  const nNow=L.filter(x=>x.c.left<=0).length,nWeek=L.filter(x=>x.c.left>0&&x.c.left<=7).length;
  $('#sum').innerHTML=`<div class="pill ${nNow?'hot':''}"><b>${nNow}</b>오늘 물 줄 식물</div><div class="pill"><b>${nWeek}</b>이번 주 안에</div><div class="pill"><b>${L.length}</b>선반 위 식물</div>`;
  $('#exb').innerHTML=!plants.length&&mode!=='wait'?'<div class="exb">아래는 예시 식물이에요. ‘식물 추가’로 내 식물을 올리면 예시는 사라져요.</div>':'';
- $('#shelf').innerHTML=L.length?L.map(({p,c})=>`<div class="pc ${c.cls} ${p.id===sel?'sel':''}" data-id="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(p.name||c.s.n)} 자세히 보기"><div class="pa">${pic(c.s.k)}</div><div><div class="tag">${esc(p.name||c.s.n)}</div><div class="sp">${esc(c.s.n)} · ${c.eff}일 간격</div></div><div class="gauge" title="흙 수분 예상"><i style="width:${Math.round(c.frac*100)}%"></i></div><div class="st"><span>${label(c)}</span><span style="font-weight:400;color:var(--muted)">${short(c.due)}</span></div><button class="w" data-w="${esc(p.id)}">물 줬어요</button></div>`).join(''):'<div class="empty">불러오는 중…</div>';
+ $('#shelf').innerHTML=L.length?L.map(({p,c})=>`<div class="pc ${c.cls} ${p.id===sel?'sel':''}" data-id="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(p.name||c.s.n)} 자세히 보기"><div class="pa">${pic(c.s.k)}</div><div><div class="tag">${esc(p.name||c.s.n)}</div><div class="sp">${esc(c.s.n)} · ${c.eff}일 간격</div></div><div class="gauge" title="흙 수분 예상"><i style="width:${Math.round(c.frac*100)}%"></i></div><div class="st"><span>${label(c)}</span><span style="font-weight:400;color:var(--muted)">${short(c.due)}</span></div><button class="w" data-w="${esc(p.id)}">${wLabel(p)}</button></div>`).join(''):'<div class="empty">불러오는 중…</div>';
  renderDet(L.find(x=>x.p.id===sel));
  renderPests();
  renderEnv();
@@ -677,7 +693,7 @@ function renderEnv(){
 function renderSet(){
  $('#setG').innerHTML=Object.entries(ENV).map(([k,e])=>`<fieldset class="seg"><legend>${e.label}</legend><div class="opts">${e.opts.map(o=>`<button type="button" data-hk="${k}" data-hv="${o[0]}" aria-pressed="${home[k]===o[0]}">${o[1]}<small>${o[2]}</small></button>`).join('')}</div></fieldset>`).join('');
  const f=hf(),L=list().slice(0,5);
- $('#setP').innerHTML=`<b class="big">×${f}</b>${fWord(f)}${L.length?`<ul>${L.map(p=>{const s=spOf(p);return `<li>${esc(nameOf(p))}: 기본 ${p.base}일 → 지금 ${effDays(s,p)}일마다</li>`}).join('')}</ul>`:''}<p class="note" style="margin:6px 0 0">보정은 대략적인 값이에요. 물 주기 전에 흙을 만져 보는 습관이 가장 정확해요.</p>`;
+ $('#setP').innerHTML=`<b class="big">×${f}</b>${fWord(f)}${L.length?`<ul>${L.map(p=>{const s=spOf(p);return `<li>${esc(nameOf(p))}: ${isHydro(p,s)?`수경 · ${effDays(s,p)}일마다 물 갈기`:`기본 ${p.base}일 → 지금 ${effDays(s,p)}일마다`}</li>`}).join('')}</ul>`:''}<p class="note" style="margin:6px 0 0">보정은 대략적인 값이에요. 물 주기 전에 흙을 만져 보는 습관이 가장 정확해요.</p>`;
 }
 function applyHome(o){const h={...HDEF};if(o&&typeof o==='object')for(const k in ENV)if(ENV[k].opts.some(x=>x[0]===o[k]))h[k]=o[k];home=h}
 function saveHome(){try{localStorage.setItem(LH,JSON.stringify(home))}catch(e){}if(homeDoc)homeDoc.set({...home}).catch(()=>toast('환경 설정을 저장하지 못했어요.'))}
@@ -732,17 +748,17 @@ $('#calD').onclick=e=>{const b=e.target.closest('[data-tg]');if(!b)return;const 
  upd(b.dataset.tg,p=>{if(p.log.some(t=>sod(t)===day))p.log=p.log.filter(t=>sod(t)!==day);else{p.log=[...p.log,isToday?Date.now():day+12*36e5].sort((a,b)=>b-a).slice(0,30);p.snooze=0}})};
 function renderDet(x){
  const el=$('#det'),bar=APP?'<div class="dbar"><button type="button" class="back" data-back>← 선반으로</button></div>':'';if(!x){el.innerHTML=bar+'<p class="note">식물을 추가하면 여기에 돌봄 안내가 나와요.</p>';return}
- const {p,c}=x,s=c.s,f=sf(s);el.className=c.cls;
+ const {p,c}=x,s=c.s,f=sf(s),md=medOf(p,s),hy=md==='hydro',m=mf(s,p);el.className=c.cls;
  el.innerHTML=bar+`<div class="ah">${pic(s.k)}<div><h3>${esc(p.name||s.n)}</h3><div class="sp">${esc(s.n)}${s.f?` · ${esc(s.f)}`:''} · <i>${esc(s.l)}</i></div></div></div>
- <div class="due"><b>${c.left<=0?(c.left<0?`물 줄 날이 ${-c.left}일 지났어요`:'오늘 물 줄 차례예요'):`${fmt(c.due)}에 물 주기`}</b>마지막으로 준 날 ${fmt(c.last)}<br>지금 간격 ${c.eff}일${f!==1||hf()!==1?` (기본 ${p.base}일${f!==1?` × 계절 ${f}`:''}${hf()!==1?` × 우리 집 ${hf()}`:''})`:''}</div>
- <div class="acts"><button class="pri" data-w="${esc(p.id)}">물 줬어요</button><button data-z="${esc(p.id)}">흙이 아직 촉촉해요 · 2일 미루기</button></div>
- <dl class="care"><dt>빛</dt><dd>${s.light}</dd><dt>온도</dt><dd>${s.temp}</dd><dt>습도</dt><dd>${s.hum}</dd><dt>흙</dt><dd>${s.soil}</dd><dt>물 주는 법</dt><dd>${s.water}</dd><dt>습성</dt><dd>${s.habit}</dd><dt>이럴 땐</dt><dd>${s.warn}</dd><dt>반려동물</dt><dd class="${s.safe?'':'bad'}">${s.pet}</dd><dt>해충</dt><dd>${s.p.map(k=>`<a href="#pest-${k}" data-pest="${k}" aria-expanded="false">${PE[k].n}</a>`).join(', ')}. 잎 뒷면과 잎겨드랑이를 주 1회 살펴보세요. 이름을 누르면 바로 아래에 설명이 펼쳐져요.</dd></dl><div id="detPest"></div>
+ <div class="due"><b>${hy?(c.left<=0?(c.left<0?`물 갈 날이 ${-c.left}일 지났어요`:'오늘 물 갈 차례예요'):`${fmt(c.due)}에 물 갈기`):(c.left<=0?(c.left<0?`물 줄 날이 ${-c.left}일 지났어요`:'오늘 물 줄 차례예요'):`${fmt(c.due)}에 물 주기`)}</b>마지막으로 ${hy?'물 간':'준'} 날 ${fmt(c.last)}<br>심은 곳 ${MED[md].n}<br>${hy?`물 갈기 간격 ${c.eff}일 (여름엔 5일)`:`지금 간격 ${c.eff}일${f!==1||hf()!==1||m!==1?` (기본 ${p.base}일${f!==1?` × 계절 ${f}`:''}${hf()!==1?` × 우리 집 ${hf()}`:''}${m!==1?` × 심은 곳 ${Math.round(m*100)/100}`:''})`:''}`}</div>
+ <div class="acts"><button class="pri" data-w="${esc(p.id)}">${wLabel(p)}</button>${hy?'':`<button data-z="${esc(p.id)}">아직 촉촉해요 · 2일 미루기</button>`}</div>
+ <dl class="care"><dt>빛</dt><dd>${s.light}</dd><dt>온도</dt><dd>${s.temp}</dd><dt>습도</dt><dd>${s.hum}</dd><dt>흙</dt><dd>${s.soil}</dd><dt>물 주는 법</dt><dd>${MED[md].w&&md!==medDef(s)?`<b>${MED[md].n}:</b> ${MED[md].w}${hy&&['succ','dry'].includes(s.g)?' 다육·건조형 식물은 물속에서 오래 버티지 못해 뿌리가 나면 흙에 옮겨 심는 게 좋아요.':''}<br><span class="note">${s.d?'흙·기본 기준: ':''}${s.water}</span>`:s.water}</dd><dt>습성</dt><dd>${s.habit}</dd><dt>이럴 땐</dt><dd>${s.warn}</dd><dt>반려동물</dt><dd class="${s.safe?'':'bad'}">${s.pet}</dd><dt>해충</dt><dd>${s.p.map(k=>`<a href="#pest-${k}" data-pest="${k}" aria-expanded="false">${PE[k].n}</a>`).join(', ')}. 잎 뒷면과 잎겨드랑이를 주 1회 살펴보세요. 이름을 누르면 바로 아래에 설명이 펼쳐져요.</dd></dl><div id="detPest"></div>
  <div><b style="font-size:15px">물 준 기록</b><ul class="log">${(p.log||[]).slice(0,12).map(t=>`<li>${short(t)}</li>`).join('')||'<li>아직 없어요</li>'}</ul></div>
- ${p.ex?'':`<div class="ed"><div class="row"><div><label for="eName">부르는 이름</label><input id="eName" maxlength="20" value="${esc(p.name||'')}"></div><div><label for="eBase">기본 간격 <span id="eBv">${p.base}</span>일</label><input id="eBase" type="range" min="2" max="40" value="${p.base}"></div></div><div><label for="eMemo">내 메모</label><textarea id="eMemo" maxlength="500" rows="3" placeholder="분갈이한 날, 산 곳, 잎 상태 등 자유롭게 적어 두세요">${esc(p.memo||'')}</textarea></div><p class="note" style="margin:0">집 환경은 ‘환경 설정’에서 모든 식물에 한 번에 반영돼요. 이 식물만 유난히 빨리 마르거나 늦게 마르면 기본 간격을 직접 맞춰 주세요. 도감 기본값은 ${s.d}일이에요.</p><div class="acts"><button id="del">${delArm?'정말 삭제할까요?':'선반에서 빼기'}</button></div></div>`}`;
+ ${p.ex?'':`<div class="ed"><div class="row"><div><label for="eName">부르는 이름</label><input id="eName" maxlength="20" value="${esc(p.name||'')}"></div><div><label for="eBase">기본 간격 <span id="eBv">${p.base}</span>일</label><input id="eBase" type="range" min="2" max="40" value="${p.base}"></div></div><div><label for="eMed">심은 곳</label>${medSel('eMed',md,s)}</div><div><label for="eMemo">내 메모</label><textarea id="eMemo" maxlength="500" rows="3" placeholder="분갈이한 날, 산 곳, 잎 상태 등 자유롭게 적어 두세요">${esc(p.memo||'')}</textarea></div><p class="note" style="margin:0">집 환경은 ‘환경 설정’에서 모든 식물에 한 번에 반영돼요. 이 식물만 유난히 빨리 마르거나 늦게 마르면 기본 간격을 직접 맞춰 주세요. 도감 기본값은 ${s.d}일이에요.</p><div class="acts"><button id="del">${delArm?'정말 삭제할까요?':'선반에서 빼기'}</button></div></div>`}`;
 }
 function persist(p){
  if(p&&p.ex)return;
- if(mode==='db'&&col){const o={sp:p.sp,name:p.name||'',base:p.base,log:(p.log||[]).slice(0,30),created:p.created,snooze:p.snooze||0,memo:p.memo||''};if(p.cn){o.cn=p.cn;o.cg=p.cg}col.doc(p.id).set(o).catch(()=>toast('저장하지 못했어요. 잠시 후 다시 시도해 주세요.'))}
+ if(mode==='db'&&col){const o={sp:p.sp,name:p.name||'',base:p.base,log:(p.log||[]).slice(0,30),created:p.created,snooze:p.snooze||0,memo:p.memo||'',med:p.med||''};if(p.cn){o.cn=p.cn;o.cg=p.cg}col.doc(p.id).set(o).catch(()=>toast('저장하지 못했어요. 잠시 후 다시 시도해 주세요.'))}
  else{try{localStorage.setItem(LS,JSON.stringify(plants))}catch(e){}}
 }
 function removeP(id){plants=plants.filter(p=>p.id!==id);if(mode==='db'&&col)col.doc(id).delete().catch(()=>{});else persist({});render()}
@@ -770,6 +786,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&APP&&detOpen()&&!do
 document.addEventListener('change',e=>{
  if(e.target.id==='eName')upd(sel,p=>p.name=e.target.value.trim().slice(0,20));
  if(e.target.id==='eBase')upd(sel,p=>p.base=+e.target.value);
+ if(e.target.id==='eMed')upd(sel,p=>{p.med=e.target.value;p.snooze=0});
  if(e.target.id==='eMemo')upd(sel,p=>p.memo=e.target.value.slice(0,500));
 });
 document.addEventListener('input',e=>{if(e.target.id==='eBase')$('#eBv').textContent=e.target.value});
@@ -787,7 +804,7 @@ function renderPick(){
  $('#cnt').textContent=q?`검색 결과 ${keys.length}종 (전체 ${ALLK.length}종 중)`:tab==='feat'?`많이 키우는 ${FEAT.length}종`:tab==='fam'?`${FAMN}개 과, 전체 ${ALLK.length}종`:`전체 ${ALLK.length}종, 가나다순`;
  const raw=$('#q').value.trim();
  let lastF=null;$('#pick').innerHTML=keys.map(k=>{const s=S(k),hd=!q&&tab==='fam'&&s.f!==lastF?`<p class="fh">${s.f} · ${FAMC[s.f]}종</p>`:'';lastF=s.f;return `${hd}<button type="button" data-p="${k}" aria-pressed="${k===picked}">${pic(s.k)}${s.n}${s.f?`<span class="fm">${s.f}</span>`:''}</button>`}).join('')+(q?`${keys.length?'':'<p class="note" style="grid-column:1/-1;margin:0">찾는 식물이 목록에 없어요. 아래에서 직접 추가할 수 있어요.</p>'}<button type="button" class="own" data-p="custom" aria-pressed="${picked==='custom'}">‘${esc(raw)}’ 직접 추가하기</button>`:'');
- $('#custom').hidden=picked!=='custom';
+ $('#custom').hidden=picked!=='custom';{const ps=picked==='custom'?{g:$('#cg').value}:SP[picked],cur=$('#aMed')&&$('#aMed').dataset.sp===picked?$('#aMed').value:medDef(ps);$('#aMedBox').innerHTML=medSel('aMed',cur,ps);$('#aMed').dataset.sp=picked}
  if(picked==='custom'){const g=G[$('#cg').value]||G.tropical;$('#pickNote').textContent=`${g.label} 유형으로 기본 ${g.d}일 간격 · ${g.water}`}
  else{const s=S(picked);$('#pickNote').textContent=`${s.n}: 기본 ${s.d}일 간격 · ${s.water}`}
 }
@@ -803,8 +820,8 @@ $('#cancel').onclick=()=>$('#dlg').close();
 $('#addForm').onsubmit=e=>{
  e.preventDefault();const v=$('#last').value;let t=Date.now();
  if(v&&v!==ymd(t)){const [y,m,d]=v.split('-').map(Number);t=new Date(y,m-1,d,12).getTime()}
- const p={id:'p'+Date.now().toString(36)+Math.floor(Math.random()*1e4),sp:picked,name:$('#nick').value.trim().slice(0,20),log:[t],created:Date.now(),snooze:0};
- if(picked==='custom'){const cn=$('#cn').value.trim().slice(0,30);if(!cn){$('#cn').focus();return}p.cn=cn;p.cg=$('#cg').value;p.base=G[p.cg].d}else p.base=SP[picked].d;
+ const p={id:'p'+Date.now().toString(36)+Math.floor(Math.random()*1e4),sp:picked,name:$('#nick').value.trim().slice(0,20),log:[t],created:Date.now(),snooze:0,med:$('#aMed').value};
+ if(picked==='custom'){const cn=$('#cn').value.trim().slice(0,30);if(!cn){$('#cn').focus();return}p.cn=cn;p.cg=$('#cg').value;p.base=G[p.cg].d}else p.base=S(picked).d;
  plants=[...plants,p];sel=p.id;persist(p);if(mode!=='db')persist({});render();$('#dlg').close();toast(`${nameOf(p)}을(를) 선반에 올렸어요.`);
 };
 // diagnosis
@@ -846,7 +863,8 @@ $('#instBtn').onclick=async()=>{
  $('#instNote').textContent=isIOS?'Safari 아래 공유 버튼(네모에 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요.':'브라우저 주소창 오른쪽의 설치 아이콘이나 메뉴의 ‘앱 설치’를 눌러 주세요.';
 };
 // storage
-function loadLocal(){try{const a=JSON.parse(localStorage.getItem(LS)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+const fixBase=a=>{a.forEach(p=>{if(!(p.base>0))p.base=spOf(p).d});return a};
+function loadLocal(){try{const a=JSON.parse(localStorage.getItem(LS)||'[]');return Array.isArray(a)?fixBase(a):[]}catch(e){return[]}}
 function goLocal(){if(mode==='db')return;mode='local';plants=loadLocal();$('#foot').textContent='이 기기에만 저장돼요. 다른 기기에서는 보이지 않아요.';render();askName()}
 render();
 (async()=>{
@@ -862,7 +880,7 @@ render();
   col.onSnapshot(snap=>{
    if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
    clearTimeout(timer);const pending=mode==='local'?plants.slice():loadLocal();
-   mode='db';plants=snap.docs.map(d=>({...d.data(),id:d.id}));
+   mode='db';plants=fixBase(snap.docs.map(d=>({...d.data(),id:d.id})));
    if(!plants.length&&!(snap.metadata&&snap.metadata.fromCache)&&pending.length){plants=pending;pending.forEach(persist);try{localStorage.removeItem(LS)}catch(e){}}
    $('#foot').textContent='내 계정에 저장돼요. 다른 기기에서 열어도 같은 선반이 보여요. 다른 사람에게는 보이지 않아요.';render();
   },()=>{clearTimeout(timer);mode='wait';goLocal()});
